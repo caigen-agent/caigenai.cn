@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="菜根谈 AI 标志">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#25282e"/>
+      <stop offset="0.55" stop-color="#15171b"/>
+      <stop offset="1" stop-color="#090a0c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#e96b45" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e96b45" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip"><rect x="2" y="2" width="124" height="124" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="128" height="128" fill="url(#bg)"/>
+    <circle cx="104" cy="22" r="56" fill="url(#glow)"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27" fill="none" stroke="#3a3e47" stroke-width="1.5"/>
+    <text x="57" y="96" text-anchor="middle" font-family="'Songti SC','STSong','Noto Serif SC',serif" font-weight="900" font-size="79" fill="#f5efe2">菜</text>
+    <path d="M101 16 L104.4 27.6 L116 31 L104.4 34.4 L101 46 L97.6 34.4 L86 31 L97.6 27.6 Z" fill="#ff7a50"/>
+    <text x="115" y="113" text-anchor="end" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="1.2" fill="#ffb198">AI</text>
+  </g>
+</svg>
