@@ -9,10 +9,14 @@
     (function () {
       var path = location.pathname.replace(/\/+$/, '').toLowerCase();
       var sections = {
-        '/courses': '#courses',
+        '/about': '#about',
         '/articles': '#articles',
-        '/weibo': '#weibo',
-        '/visuals': '#visuals'
+        '/books': '#books',
+        '/contact': '#contact',
+        '/courses': '#courses',
+        '/lab': '#lab',
+        '/videos': '#videos',
+        '/weibo': '#weibo'
       };
       location.replace('/' + (sections[path] || ''));
     })();
