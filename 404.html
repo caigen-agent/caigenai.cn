@@ -10,12 +10,9 @@
       var path = location.pathname.replace(/\/+$/, '').toLowerCase();
       var sections = {
         '/courses': '#courses',
-        '/videos': '#videos',
         '/articles': '#articles',
-        '/faq': '#faq',
-        '/about': '#about',
-        '/powers': '#powers',
-        '/ai-five-powers': '#powers'
+        '/weibo': '#weibo',
+        '/visuals': '#visuals'
       };
       location.replace('/' + (sections[path] || ''));
     })();
