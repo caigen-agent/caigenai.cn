@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面未找到 · 陈菜根</title>
+  <script>
+    (function () {
+      var path = location.pathname.replace(/\/+$/, '').toLowerCase();
+      var sections = {
+        '/courses': '#courses',
+        '/videos': '#videos',
+        '/articles': '#articles',
+        '/faq': '#faq',
+        '/about': '#about',
+        '/powers': '#powers',
+        '/ai-five-powers': '#powers'
+      };
+      location.replace('/' + (sections[path] || ''));
+    })();
+  </script>
+</head>
+<body>
+  <p>正在前往 <a href="/">caigenai.cn</a> …</p>
+</body>
+</html>
