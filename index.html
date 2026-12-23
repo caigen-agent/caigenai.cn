@@ -205,15 +205,32 @@
     }
     .page-cover.soft-warm { background: linear-gradient(120deg, #f7f4ec 0%, #f1e3d3 55%, #f7ebe5 100%); }
     .page-cover.soft-slate { background: linear-gradient(120deg, #23262b 0%, #31353c 60%, #4b3831 100%); }
-    .page-cover.has-img { height: 210px; background: var(--surface-soft); }
-    .page-cover.has-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    .page-cover.has-img::after {
-      background: linear-gradient(to bottom, rgba(20,18,16,0.02) 45%, rgba(20,18,16,0.22) 100%);
-      background-image: linear-gradient(to bottom, rgba(20,18,16,0.02) 45%, rgba(20,18,16,0.22) 100%);
-      background-size: 100% 100%; opacity: 1; pointer-events: none;
+    .page-cover.quote-cover {
+      height: 150px; width: 100%; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 28px; box-sizing: border-box;
+      background: linear-gradient(125deg, #24211e 0%, #3d2c24 52%, #b65336 100%);
     }
-    [data-theme="dark"] .page-cover.has-img img { filter: brightness(0.86) contrast(1.03); }
-    @media (max-width: 768px) { .page-cover.has-img { height: 138px; } }
+    .page-cover.quote-cover::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 22px 22px; opacity: 0.45;
+    }
+    .page-cover-quote {
+      position: relative; z-index: 1; text-align: center;
+      font-family: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      color: #f7f2ea;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.28);
+      max-width: 960px;
+    }
+    @media (max-width: 768px) {
+      .page-cover.quote-cover { height: 116px; padding: 0 18px; }
+      .page-cover-quote { font-size: clamp(18px, 5vw, 24px); letter-spacing: 0.05em; }
+    }
     .cover-brand-inner {
       position: relative; z-index: 1; height: 100%; max-width: 900px;
       margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
@@ -646,6 +663,7 @@
       .pain-grid, .offer-grid, .step-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" />
 </head>
 <body>
   <div class="app-shell">
@@ -706,7 +724,7 @@
 
       <!-- HOME -->
       <section class="page-view active" id="page-home">
-        <div class="page-cover has-img"><img src="assets/covers/cover-home.jpg" alt="菜根AI 空间 — 首页总览" loading="eager" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">工具会过时，方法不会；人管判断和责任，AI 管执行。</span></div>
         <div class="page-cover">
           <div class="cover-brand-inner">
             <div style="min-width:0;">
@@ -818,7 +836,7 @@
 
       <!-- ABOUT -->
       <section class="page-view" id="page-about">
-        <div class="page-cover has-img"><img src="assets/covers/cover-about.jpg" alt="讲师与客户 — 信任背书" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">只讲验证过的方法，只交用得起来的系统。</span></div>
         <main class="page-canvas">
           <div class="page-header">
             <div class="page-icon">🏢</div>
@@ -871,7 +889,7 @@
 
       <!-- ARTICLES -->
       <section class="page-view" id="page-articles">
-        <div class="page-cover has-img"><img src="assets/covers/cover-articles.jpg" alt="深度洞察 — AI 经济与组织" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">拍板投入之前，先算清 AI 的经济账与组织账。</span></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">📖</div>
@@ -894,7 +912,7 @@
 
       <!-- VIDEOS -->
       <section class="page-view" id="page-videos">
-        <div class="page-cover has-img"><img src="assets/covers/cover-videos.jpg" alt="视频拆解 — 观点与避坑" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">三分钟看清本质，少走半年试错弯路。</span></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🎬</div>
@@ -921,7 +939,7 @@
 
       <!-- BOOKS -->
       <section class="page-view" id="page-books">
-        <div class="page-cover has-img"><img src="assets/covers/cover-books.jpg" alt="体系著作 — 四部底层教材" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">从孩子到老板，搭起四层穿透的 AI 底层框架。</span></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">📚</div>
@@ -942,7 +960,7 @@
 
       <!-- COURSES -->
       <section class="page-view" id="page-courses">
-        <div class="page-cover has-img"><img src="assets/covers/cover-courses.jpg" alt="方案与课程 — OneX 3+2+1" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">不追工具热闹，把真实业务跑成带得走的工作流。</span></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🎯</div>
@@ -1034,7 +1052,7 @@
 
       <!-- LAB -->
       <section class="page-view" id="page-lab">
-        <div class="page-cover has-img"><img src="assets/covers/cover-lab.jpg" alt="数字员工与私有化部署" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">数据留本地，成本算得清，岗位直接能用。</span></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🤖</div>
@@ -1074,7 +1092,7 @@
 
       <!-- SKILLS -->
       <section class="page-view" id="page-skills">
-        <div class="page-cover has-img"><img src="assets/covers/cover-skills.jpg" alt="Skill 工具包 — 原创可复用" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">把一次跑通的经验，封成随时调用的武器。</span></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🧩</div>
@@ -1115,7 +1133,7 @@
 
       <!-- WEIBO -->
       <section class="page-view" id="page-weibo">
-        <div class="page-cover has-img"><img src="assets/covers/cover-weibo.jpg" alt="一线实测 — @有数Agent" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">亲自踩过的坑，才配写进实测记录。</span></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">⚡</div>
@@ -1146,7 +1164,7 @@
 
       <!-- CONTACT -->
       <section class="page-view" id="page-contact">
-        <div class="page-cover has-img"><img src="assets/covers/cover-contact.jpg" alt="预约诊断 — 合作与联系" loading="lazy" /></div>
+        <div class="page-cover quote-cover"><span class="page-cover-quote">聊清一个真问题，比听十场概念课更有用。</span></div>
         <main class="page-canvas">
           <div class="page-header">
             <div class="page-icon">📅</div>
