@@ -205,6 +205,15 @@
     }
     .page-cover.soft-warm { background: linear-gradient(120deg, #f7f4ec 0%, #f1e3d3 55%, #f7ebe5 100%); }
     .page-cover.soft-slate { background: linear-gradient(120deg, #23262b 0%, #31353c 60%, #4b3831 100%); }
+    .page-cover.has-img { height: 210px; background: var(--surface-soft); }
+    .page-cover.has-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .page-cover.has-img::after {
+      background: linear-gradient(to bottom, rgba(20,18,16,0.02) 45%, rgba(20,18,16,0.22) 100%);
+      background-image: linear-gradient(to bottom, rgba(20,18,16,0.02) 45%, rgba(20,18,16,0.22) 100%);
+      background-size: 100% 100%; opacity: 1; pointer-events: none;
+    }
+    [data-theme="dark"] .page-cover.has-img img { filter: brightness(0.86) contrast(1.03); }
+    @media (max-width: 768px) { .page-cover.has-img { height: 138px; } }
     .cover-brand-inner {
       position: relative; z-index: 1; height: 100%; max-width: 900px;
       margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
@@ -697,6 +706,7 @@
 
       <!-- HOME -->
       <section class="page-view active" id="page-home">
+        <div class="page-cover has-img"><img src="assets/covers/cover-home.jpg" alt="菜根AI 空间 — 首页总览" loading="eager" /></div>
         <div class="page-cover">
           <div class="cover-brand-inner">
             <div style="min-width:0;">
@@ -808,7 +818,7 @@
 
       <!-- ABOUT -->
       <section class="page-view" id="page-about">
-        <div class="page-cover soft-warm"></div>
+        <div class="page-cover has-img"><img src="assets/covers/cover-about.jpg" alt="讲师与客户 — 信任背书" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header">
             <div class="page-icon">🏢</div>
@@ -861,6 +871,7 @@
 
       <!-- ARTICLES -->
       <section class="page-view" id="page-articles">
+        <div class="page-cover has-img"><img src="assets/covers/cover-articles.jpg" alt="深度洞察 — AI 经济与组织" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">📖</div>
@@ -883,6 +894,7 @@
 
       <!-- VIDEOS -->
       <section class="page-view" id="page-videos">
+        <div class="page-cover has-img"><img src="assets/covers/cover-videos.jpg" alt="视频拆解 — 观点与避坑" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🎬</div>
@@ -909,6 +921,7 @@
 
       <!-- BOOKS -->
       <section class="page-view" id="page-books">
+        <div class="page-cover has-img"><img src="assets/covers/cover-books.jpg" alt="体系著作 — 四部底层教材" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">📚</div>
@@ -929,6 +942,7 @@
 
       <!-- COURSES -->
       <section class="page-view" id="page-courses">
+        <div class="page-cover has-img"><img src="assets/covers/cover-courses.jpg" alt="方案与课程 — OneX 3+2+1" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🎯</div>
@@ -1020,6 +1034,7 @@
 
       <!-- LAB -->
       <section class="page-view" id="page-lab">
+        <div class="page-cover has-img"><img src="assets/covers/cover-lab.jpg" alt="数字员工与私有化部署" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🤖</div>
@@ -1059,6 +1074,7 @@
 
       <!-- SKILLS -->
       <section class="page-view" id="page-skills">
+        <div class="page-cover has-img"><img src="assets/covers/cover-skills.jpg" alt="Skill 工具包 — 原创可复用" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">🧩</div>
@@ -1099,6 +1115,7 @@
 
       <!-- WEIBO -->
       <section class="page-view" id="page-weibo">
+        <div class="page-cover has-img"><img src="assets/covers/cover-weibo.jpg" alt="一线实测 — @有数Agent" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header no-cover">
             <div class="page-icon">⚡</div>
@@ -1129,7 +1146,7 @@
 
       <!-- CONTACT -->
       <section class="page-view" id="page-contact">
-        <div class="page-cover soft-slate"></div>
+        <div class="page-cover has-img"><img src="assets/covers/cover-contact.jpg" alt="预约诊断 — 合作与联系" loading="lazy" /></div>
         <main class="page-canvas">
           <div class="page-header">
             <div class="page-icon">📅</div>
