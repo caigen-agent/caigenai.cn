@@ -1126,7 +1126,13 @@
     }
     function closeModal() {
       const v = document.querySelector('#modalContent video');
-      if (v) v.pause();
+      if (v) {
+        v.pause();
+        v.removeAttribute('src');
+        v.querySelectorAll('source').forEach(s => s.remove());
+        v.load();
+      }
+      if (window._videoLoadTimer) { clearTimeout(window._videoLoadTimer); window._videoLoadTimer = null; }
       document.getElementById('modalBackdrop').classList.remove('open');
     }
 
@@ -1196,13 +1202,50 @@ function renderBooks() {
       if (v.src) {
         openModal(`
           <h3>${v.title}</h3>
-          <div class="modal-sub">${v.cat} · ${v.date} · 陈菜根视频观点</div>
-          <div style="margin-top:14px; background:#000; border-radius:14px; overflow:hidden; text-align:center;">
-            <video controls autoplay playsinline poster="${v.cover}" style="max-height:66vh; width:100%; display:block; margin:0 auto;">
-              <source src="${v.src}" type="video/mp4" />
-            </video>
+          <div class="modal-sub">${v.cat} · ${v.date} · 陈菜根视频观点（轻量流式版）</div>
+          <div id="videoWrap" style="position:relative; margin-top:14px; background:#000; border-radius:14px; overflow:hidden; text-align:center;">
+            <video id="activeVideo" controls autoplay playsinline webkit-playsinline preload="auto" poster="${v.cover}" src="${v.src}" style="max-height:66vh; width:100%; display:block; margin:0 auto;"></video>
+            <div id="videoStatus" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,15,15,0.45); color:#fff; font-size:13.5px; pointer-events:none; transition:opacity .2s;">正在加载视频…</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:10px; font-size:12.5px; color:var(--ink-3); flex-wrap:wrap;">
+            <span id="videoHint">已启用快速起播优化</span>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <button type="button" id="videoRetry" style="background:none; border:1px solid var(--line); color:var(--ink-2); padding:4px 10px; border-radius:999px; font-size:12px; cursor:pointer;">重新加载</button>
+              <a href="${v.src}" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">新窗口打开 / 下载 ↗</a>
+            </div>
           </div>
         `);
+        const el = document.getElementById('activeVideo');
+        const st = document.getElementById('videoStatus');
+        const hint = document.getElementById('videoHint');
+        const hideStatus = () => {
+          if (window._videoLoadTimer) { clearTimeout(window._videoLoadTimer); window._videoLoadTimer = null; }
+          if (st) st.style.display = 'none';
+          if (hint) hint.textContent = '已启用快速起播优化';
+        };
+        const showSlowOrErr = (msg) => {
+          if (st) { st.style.display = 'flex'; st.textContent = msg; }
+          if (hint) hint.textContent = '若网络较慢，可点右侧新窗口打开或稍后重试';
+        };
+        el.addEventListener('canplay', hideStatus);
+        el.addEventListener('playing', hideStatus);
+        el.addEventListener('loadeddata', hideStatus);
+        el.addEventListener('waiting', () => {
+          if (st) { st.style.display = 'flex'; st.textContent = '缓冲中…'; }
+        });
+        el.addEventListener('error', () => showSlowOrErr('视频加载失败，请点击「重新加载」或新窗口打开'));
+        if (window._videoLoadTimer) clearTimeout(window._videoLoadTimer);
+        window._videoLoadTimer = setTimeout(() => {
+          if (el.readyState < 2) showSlowOrErr('当前网络加载较慢，仍在缓冲中…');
+        }, 8000);
+        document.getElementById('videoRetry').addEventListener('click', () => {
+          if (st) { st.style.display = 'flex'; st.textContent = '正在重新加载…'; }
+          el.load();
+          el.play().catch(() => {});
+        });
+        el.play().catch(() => {
+          if (el.readyState >= 2) hideStatus();
+        });
       } else {
         openModal(`
           <h3>${v.title}</h3>
