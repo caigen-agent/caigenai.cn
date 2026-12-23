@@ -672,22 +672,22 @@
     }
 
     /* --- DECLUTTER & BREATHING ROOM --- */
-    .page-canvas { padding: 38px 56px 96px; }
-    .h2 { margin: 44px 0 16px; }
-    .hero-value { font-size: 16.5px; line-height: 1.7; margin: 12px 0 0; }
-    .offer-grid, .skills-grid, .course-grid { gap: 18px; }
-    .offer-card, .skill-card, .course-card { padding: 20px; }
+    .page-canvas { max-width: 920px; padding: 0 40px 88px; }
+    .h2 { margin: 40px 0 14px; }
+    .hero-value { font-size: 16px; line-height: 1.68; margin: 12px 0 0; }
+    .offer-grid, .skills-grid, .course-grid { gap: 16px; }
+    .offer-card, .skill-card, .course-card { padding: 18px 20px; }
     .skill-desc, .course-desc {
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      line-height: 1.6;
+      line-height: 1.58;
     }
-    .cta-banner { margin-top: 32px; padding: 20px 24px; }
+    .cta-banner { margin-top: 30px; padding: 18px 22px; }
     @media (max-width: 768px) {
-      .page-canvas { padding: 24px 18px 72px; }
-      .h2 { margin: 32px 0 12px; }
+      .page-canvas { padding: 0 18px 64px; }
+      .h2 { margin: 30px 0 12px; }
     }
   </style>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" />
@@ -735,7 +735,22 @@
     <div class="main-wrap">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-btn" id="b<section class="page-view active" id="page-home">
+          <button class="icon-btn" id="btnOpenSidebar" type="button" title="打开侧栏">☰</button>
+          <div class="breadcrumb">
+            <button type="button" data-go="home">菜根AI 空间</button>
+            <span style="color:var(--ink-3);">/</span>
+            <span class="bc-cur" id="bcCurrent">首页 · 总览</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="tb-btn tb-hide-sm" type="button" id="btnTopSearch">🔍 搜索 <span class="kbd">⌘K</span></button>
+          <button class="tb-btn" type="button" id="btnCopyUrl">分享</button>
+          <button class="tb-btn primary" type="button" data-go="contact">预约免费诊断</button>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section class="page-view active" id="page-home">
         <div class="page-cover quote-cover"><span class="page-cover-quote">工具会过时，方法不会；人管判断和责任，<span class="quote-en">AI</span> 管执行。</span></div>
         <main class="page-canvas">
           <div class="page-header">
@@ -808,19 +823,6 @@
           </div>
 
           <div class="page-footer"><span>© 菜根AI 空间 · Caigen's AI Space · caigenai.cn</span><span>微信：<strong>sagecode</strong> · 邮箱：<strong>328608137@qq.com</strong></span></div>
-        </main>
-      </section>实测笔记（@有数Agent）</span><button class="btn btn-sm" type="button" data-go="weibo">查看全部 86 条 →</button></h2>
-          <div class="weibo-grid" id="homeWeibo"></div>
-
-          <div class="cta-banner">
-            <div class="cta-banner-text">
-              <strong>不确定 AI 应该先在公司哪个部门试点？</strong>
-              <span>发封邮件说说你的行业与团队规模，我们免费帮你梳理 1–2 个高 ROI 试点场景与大致交付周期。</span>
-            </div>
-            <button class="btn btn-accent" type="button" data-go="contact">预约免费诊断 →</button>
-          </div>
-
-          <div class="page-footer"><span>© 菜根AI 空间 · Caigen's AI Space · caigenai.cn</span><span>商务合作邮箱：<strong>328608137@qq.com</strong></span></div>
         </main>
       </section>
 
