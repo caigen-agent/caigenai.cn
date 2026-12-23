@@ -1893,9 +1893,7 @@
       document.getElementById('btnThemeToggle').addEventListener('click', () => {
         applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
-      document.getElementById('btnCopyEmail').addEventListener('click', () => copyText('328608137@qq.com', '已复制邮箱：328608137@qq.com')); } catch (e) {} }
-        storeState.user = null; storeState.owned = []; renderSkills(); showToast('已退出登录');
-      });
+      document.getElementById('btnCopyEmail').addEventListener('click', () => copyText('328608137@qq.com', '已复制邮箱：328608137@qq.com'));
       const tplBtn = document.getElementById('btnCopyTpl');
       if (tplBtn) tplBtn.addEventListener('click', () => copyText(document.getElementById('emailTpl').textContent, '已复制邮件启动模板'));
       document.getElementById('btnCopyUrl').addEventListener('click', () => copyText('https://caigenai.cn/' + (state.page === 'home' ? '' : '#' + state.page), '已复制当前页面链接'));
