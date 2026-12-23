@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>菜根谈 AI · caigenai.cn — 陈菜根 | AI 五力模型 · 著作 · 视频 · 课程 · Agent 实验室</title>
-  <meta name="description" content="菜根谈 AI（caigenai.cn）：陈菜根（OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人）的个人官网。涵盖 AI 深度文章、86 条微博 AI 实测短评、四部体系著作与目录、可播放视频观点、企业内训与青少年 AI 课程、Agent 实验室。" />
-  <link rel="icon" type="image/svg+xml" href="assets/brand/caigenai-mark.svg" />
+  <title>菜根AI 空间 · Caigen's AI Space — caigenai.cn</title>
+  <meta name="description" content="菜根AI 空间 · Caigen's AI Space（caigenai.cn）：陈菜根（OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人）的个人官网。涵盖 AI 深度文章、86 条微博 AI 实测短评、四部体系著作与目录、可播放视频观点、企业内训与青少年 AI 课程、Agent 实验室。" />
+  <link rel="icon" type="image/png" href="assets/brand/caigens-ai-space-mark.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
-  <meta property="og:title" content="菜根谈 AI · caigenai.cn" />
+  <meta property="og:title" content="菜根AI 空间 · Caigen's AI Space" />
   <meta property="og:description" content="陈菜根的 AI 文章、微博短评与实战方法论" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://caigenai.cn/" />
@@ -510,6 +510,52 @@
       .clients-grid, .course-grid, .lab-grid, .gallery-grid { grid-template-columns: 1fr; }
       .tb-hide-sm { display: none; }
     }
+
+    /* Caigen's AI Space Handwritten Brand Logos */
+    .logo-on-dark { display: none; }
+    .logo-on-light { display: block; }
+    html[data-theme="dark"] .logo-on-light { display: none; }
+    html[data-theme="dark"] .logo-on-dark { display: block; }
+    .sig-wordmark {
+      height: 54px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .page-icon.brand-mark-icon {
+      padding: 8px;
+    }
+    .page-icon.brand-mark-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .cover-sig {
+      height: 58px;
+      width: auto;
+      max-width: 62%;
+      object-fit: contain;
+      opacity: 0.96;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.22));
+    }
+    .home-sig-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .home-sig-sub {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink-2);
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 640px) {
+      .cover-sig { height: 42px; max-width: 78%; }
+      .sig-wordmark { height: 40px; }
+    }
   </style>
 </head>
 <body>
@@ -517,8 +563,9 @@
     <aside class="sidebar" id="sidebar" aria-label="工作空间导航">
       <div class="sidebar-header">
         <button class="ws-btn" type="button" data-go="home">
-          <img class="ws-logo" src="assets/brand/caigenai-mark.svg" alt="菜根谈 AI Logo" />
-          <span class="ws-title">菜根谈 AI</span>
+          <img class="ws-logo logo-on-light" src="assets/brand/caigens-ai-space-mark.png" alt="Caigen's AI Space" />
+          <img class="ws-logo logo-on-dark" src="assets/brand/caigens-ai-space-mark-light.png" alt="Caigen's AI Space" />
+          <span class="ws-title">菜根AI 空间</span>
         </button>
         <button class="icon-btn" id="btnCollapseSidebar" type="button" title="收起侧栏">«</button>
       </div>
@@ -555,7 +602,7 @@
         <div class="topbar-left">
           <button class="icon-btn" id="btnOpenSidebar" type="button" title="打开侧栏">☰</button>
           <div class="breadcrumb">
-            <button type="button" data-go="home">菜根谈 AI</button>
+            <button type="button" data-go="home">菜根AI 空间</button>
             <span style="color:var(--ink-3);">/</span>
             <span class="bc-cur" id="bcCurrent">首页 Home</span>
           </div>
@@ -572,18 +619,26 @@
       <section class="page-view active" id="page-home">
         <div class="page-cover">
           <div class="cover-brand-inner">
-            <div>
+            <div style="min-width:0;">
               <div class="c-tag">CAIGENAI.CN · AI FIVE POWERS &amp; AGENT WORKSPACE</div>
-              <div style="font-size:20px; font-weight:700; margin-top:4px;">把 AI 用成手艺，让知识成为资产</div>
+              <img class="cover-sig" src="assets/brand/caigens-ai-space-logo-light.png" alt="Caigen's AI Space" style="margin-top:6px;" />
             </div>
-            <img src="assets/brand/caigenai-mark-light.svg" alt="" />
+            <img src="assets/brand/caigens-ai-space-mark-light.png" alt="C." style="height:56px; width:56px; opacity:0.9;" />
           </div>
         </div>
         <main class="page-canvas">
           <div class="page-header">
-            <div class="page-icon"><img src="assets/brand/caigenai-mark.svg" alt="菜根谈 AI" /></div>
-            <h1 class="page-title">菜根谈 AI · 陈菜根</h1>
-            <p class="page-subtitle">OneX 联合创始人 · 全国工商联 AI 讲师 · 微博 @有数Agent（15.8 万粉）</p>
+            <div class="page-icon brand-mark-icon">
+              <img class="logo-on-light" src="assets/brand/caigens-ai-space-mark.png" alt="Caigen's AI Space" />
+              <img class="logo-on-dark" src="assets/brand/caigens-ai-space-mark-light.png" alt="Caigen's AI Space" />
+            </div>
+            <h1 class="page-title">菜根AI 空间</h1>
+            <div class="home-sig-row">
+              <span class="home-sig-sub">Caigen's AI Space</span>
+              <span class="pill">OneX 联合创始人</span>
+              <span class="pill">全国工商联 AI 讲师</span>
+              <span class="pill accent">微博 @有数Agent · 15.8 万粉</span>
+            </div>
           </div>
           <div class="callout warm">
             <div class="callout-icon">💡</div>
@@ -613,7 +668,7 @@
           <h2 class="h2"><span class="h2-title">✨ 最新 AI 微博（@有数Agent）</span><button class="btn btn-sm" type="button" data-go="weibo">查看全部 86 条 →</button></h2>
           <div class="weibo-grid" id="homeWeibo"></div>
 
-          <div class="page-footer"><span>© 菜根谈 AI · caigenai.cn</span><span>联系邮箱：<strong>328608137@qq.com</strong></span></div>
+          <div class="page-footer"><span>© 菜根AI 空间 · Caigen's AI Space · caigenai.cn</span><span>联系邮箱：<strong>328608137@qq.com</strong></span></div>
         </main>
       </section>
 
@@ -874,7 +929,7 @@
           <details class="notion-toggle" open><summary>企业 AI 内训支持哪些形式？</summary><div class="toggle-body">支持 2 天线下小班实战训练营（每期上限 80 人）、半天/1 天高管一号位研修，以及围绕业务知识库、多模态内容和岗位 Agent 的定制工作坊。</div></details>
           <details class="notion-toggle"><summary>邮件联系时建议附上哪些信息？</summary><div class="toggle-body">团队规模、行业背景、期望解决的 1–2 个具体业务场景、期望时间与城市，方便快速评估课程大纲与交付节奏。</div></details>
           <details class="notion-toggle"><summary>如何获取另外 5 条高清原片视频或课程完整资料？</summary><div class="toggle-body">发送邮件至 <code>328608137@qq.com</code> 说明对应标题即可。</div></details>
-          <div class="page-footer"><span>© 菜根谈 AI · caigenai.cn</span><button class="btn btn-sm" type="button" data-go="home">返回首页 ↑</button></div>
+          <div class="page-footer"><span>© 菜根AI 空间 · Caigen's AI Space · caigenai.cn</span><button class="btn btn-sm" type="button" data-go="home">返回首页 ↑</button></div>
         </main>
       </section>
     </div>
