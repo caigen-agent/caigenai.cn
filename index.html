@@ -685,6 +685,19 @@
       line-height: 1.58;
     }
     .cta-banner { margin-top: 30px; padding: 18px 22px; }
+
+    .lab-card, .client-card, .step-card { padding: 18px 20px; }
+    .lab-grid, .client-grid, .step-grid { gap: 16px; }
+    .lab-desc, .client-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.58;
+    }
+    .article-summary { line-height: 1.62; }
+    .wb-text { line-height: 1.68; }
+
     @media (max-width: 768px) {
       .page-canvas { padding: 0 18px 64px; }
       .h2 { margin: 30px 0 12px; }
@@ -833,7 +846,7 @@
           <div class="page-header">
             <div class="page-icon">🏢</div>
             <h1 class="page-title">讲师与客户 · Trust</h1>
-            <p class="page-subtitle">为什么 12+ 家企业与机构愿意找我们交付？因为只讲验证过的方法，只交用得起来的系统。</p>
+            <p class="page-subtitle">12+ 企业与机构验证，只交用得起来的系统。</p>
           </div>
           <table class="props-table">
             <tr><td class="prop-k">🏷 主讲与顾问</td><td><strong>陈菜根</strong> · OneX 联合创始人</td></tr>
@@ -841,11 +854,12 @@
             <tr><td class="prop-k">🧭 方法体系</td><td>AI 五力模型（KPMEC）、人机协作四象限、双层组织（判权知责）</td></tr>
             <tr><td class="prop-k">📦 交付方式</td><td>双师协同 · 2 天小班上限 80 人 · 现场产出可复用工作流与知识库</td></tr>
             <tr><td class="prop-k">📈 累计规模</td><td>1,000+ 参训实战学员 · 12+ 企业、央企政务、高校与公益机构交付</td></tr>
+            <tr><td class="prop-k">💬 联系微信</td><td><code>sagecode</code></td></tr>
             <tr><td class="prop-k">✉️ 合作邮箱</td><td><code>328608137@qq.com</code></td></tr>
           </table>
           <div class="callout">
             <div class="callout-icon">🎯</div>
-            <div class="callout-body"><p>长期深耕企业 AI 组织转型、Agent 数字员工、企业知识库与一人公司方法论。2007 年毕业于四川大学图书情报学专业，具备渠道管理、私域与新媒体咨询、天使投资及科技媒体一线背景 —— <strong>懂商业账，也懂业务一线怎么落地。</strong>核心主张：工具会过时，方法不会；人管判断和责任，AI 管执行。</p></div>
+            <div class="callout-body"><p>2007 年毕业于四川大学图书情报学专业，历任渠道管理、私域咨询、天使投资与科技媒体——<strong>懂商业账，也懂业务怎么落地。</strong></p></div>
           </div>
 
           <h2 class="h2"><span class="h2-title">⚖️ 帮老板划清分工边界：人机协作四象限</span><span class="h2-meta">点击格子查看企业落地建议</span></h2>
@@ -870,8 +884,8 @@
 
           <div class="cta-banner">
             <div class="cta-banner-text">
-              <strong>想看看类似贵司行业的交付案例与课表？</strong>
-              <span>发邮件告知所在行业，我们可提供匹配的脱敏参考大纲。</span>
+              <strong>想看同行业交付案例与课表？</strong>
+              <span>加微信 sagecode 或发邮件获取脱敏大纲。</span>
             </div>
             <button class="btn btn-accent" type="button" data-go="contact">预约咨询 →</button>
           </div>
@@ -886,7 +900,7 @@
           <div class="page-header no-cover">
             <div class="page-icon">📖</div>
             <h1 class="page-title">深度洞察 · Insights</h1>
-            <p class="page-subtitle">在拍板投入预算前，先帮管理层算清 AI 经济账、组织账与平台风险账。</p>
+            <p class="page-subtitle">投入预算前，先算清 AI 经济账与组织账。</p>
           </div>
           <div class="toolbar">
             <div class="filter-bar" id="articleFilters">
@@ -909,7 +923,7 @@
           <div class="page-header no-cover">
             <div class="page-icon">🎬</div>
             <h1 class="page-title">视频拆解 · Videos</h1>
-            <p class="page-subtitle">3 分钟看懂老板用 AI 的关键规矩、大厂组织动作与落地避坑。前 5 条已完成轻量流式优化，点击即播。</p>
+            <p class="page-subtitle">3 分钟看懂落地避坑。前 5 条支持秒开即播。</p>
           </div>
           <div class="callout accent">
             <div class="callout-icon">⚡</div>
@@ -936,7 +950,7 @@
           <div class="page-header no-cover">
             <div class="page-icon">📚</div>
             <h1 class="page-title">体系著作 · Books</h1>
-            <p class="page-subtitle">我们卖的不是零散技巧，而是覆盖「青少年层 · 个人层 · 岗位层 · 组织层」的 4 部成体系底层教材。点击封面查看完整目录。</p>
+            <p class="page-subtitle">覆盖四层的底层教材，点击封面查看完整目录。</p>
           </div>
           <div class="books-grid" id="booksGrid"></div>
           <div class="cta-banner">
@@ -1049,7 +1063,7 @@
           <div class="page-header no-cover">
             <div class="page-icon">🤖</div>
             <h1 class="page-title">数字员工 · Agents</h1>
-            <p class="page-subtitle">拒绝停留在演示里的炫技 Demo。这里只展示数据留本地、成本算得清、岗位直接能用的 Agent 与部署方案。</p>
+            <p class="page-subtitle">不做炫技 Demo，只展示数据留本地、岗位直接能用的方案。</p>
           </div>
           <div class="lab-grid">
             <div class="lab-card"><div class="lab-num">01 · 咨询配套</div><div class="lab-title">AI 五力诊断 Skill</div><div class="lab-desc">输入业务方向，自动输出五力评分、知识库方案、MVP 构想、内容矩阵与 3–6 个月落地计划。</div><div class="lab-meta">适合：业务负责人 / 内部教练</div></div>
@@ -1073,12 +1087,12 @@
           </div>
           <div class="cta-banner">
             <div class="cta-banner-text">
-              <strong>想给公司定制专属品牌、数据留本地的私有化 Agent？</strong>
-              <span>支持白标定制（Logo、名称与桌面端）及配套岗位工作流装配。</span>
+              <strong>想定制私有化企业 Agent？</strong>
+              <span>支持品牌白标与配套岗位工作流装配。</span>
             </div>
             <button class="btn btn-accent" type="button" data-go="contact">预约部署沟通 →</button>
           </div>
-          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="skills">下一页：免费工具包 →</button><span>caigenai.cn / agents</span></div>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="skills">下一页：Skill 工具包 →</button><span>caigenai.cn / agents</span></div>
         </main>
       </section>
 
@@ -1130,7 +1144,7 @@
           <div class="page-header no-cover">
             <div class="page-icon">⚡</div>
             <h1 class="page-title">一线实测 · @有数Agent</h1>
-            <p class="page-subtitle">不是纸上谈兵的二手观点：汇总真实付费测试、模型选型与企业一线踩坑记录，支持关键词搜索与按热度排序。</p>
+            <p class="page-subtitle">真实付费测试与企业一线踩坑记录，支持搜索排序。</p>
           </div>
           <div class="callout">
             <div class="callout-icon">🗂️</div>
@@ -1161,20 +1175,20 @@
           <div class="page-header">
             <div class="page-icon">📅</div>
             <h1 class="page-title">预约诊断 · Contact</h1>
-            <p class="page-subtitle">不确定 AI 应该先在哪个部门试点？给我们发一封简短邮件，免费帮你梳理 1–2 个高 ROI 场景与交付路径。</p>
+            <p class="page-subtitle">发一条微信或邮件，30 分钟帮你梳理 1–2 个高 ROI 试点场景。</p>
           </div>
 
           <h2 class="h2"><span class="h2-title">合作怎么开始？（三步透明流程）</span></h2>
           <div class="step-grid">
-            <div class="step-card"><div class="step-num">STEP 01</div><div class="step-title">发邮件说明痛点</div><div class="step-desc">告诉我们行业、团队规模与最想解决的 1–2 个问题（可直接复制下方模板）。</div></div>
-            <div class="step-card"><div class="step-num">STEP 02</div><div class="step-title">30 分钟免费诊断</div><div class="step-desc">对齐预期、筛选试点岗位与工具环境，给出匹配的方案与大致预算区间。</div></div>
-            <div class="step-card"><div class="step-num">STEP 03</div><div class="step-title">小班落地与验收</div><div class="step-desc">按约定完成内训或私有化部署，以现场作品、前后测打分或业务数据验收。</div></div>
+            <div class="step-card"><div class="step-num">STEP 01</div><div class="step-title">发消息说明痛点</div><div class="step-desc">行业、人数与最想解决的 1–2 个问题。</div></div>
+            <div class="step-card"><div class="step-num">STEP 02</div><div class="step-title">30 分钟诊断</div><div class="step-desc">对齐试点岗位、方案与大致预算区间。</div></div>
+            <div class="step-card"><div class="step-num">STEP 03</div><div class="step-title">小班落地验收</div><div class="step-desc">按现场作品、前后测打分或数据验收。</div></div>
           </div>
 
           <div class="callout warm" style="align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px;">
             <div style="flex:1; min-width:240px;">
               <p style="margin:0 0 6px;"><strong>💬 方式一：扫码加微信（最快，适合买 Skill / 约诊断）</strong></p>
-              <p style="margin:0 0 10px; font-size:13.5px; color:var(--ink-2);">扫码添加陈菜根微信（微信号：<code>sagecode</code>），备注「购买 Skill」或「公司名称 + AI 诊断」，私信沟通并发送安装包或定制方案。</p>
+              <p style="margin:0 0 10px; font-size:13.5px; color:var(--ink-2);">微信号：<code>sagecode</code>，备注「买 Skill」或「公司 + 诊断」。</p>
               <p style="margin:0;"><strong>📬 方式二：商务邮箱</strong> · <code>328608137@qq.com</code></p>
               <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-accent btn-sm" id="btnCopyWechat" type="button">复制微信号 sagecode</button>
