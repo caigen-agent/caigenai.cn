@@ -1,0 +1,40 @@
+name: Sync Weibo AI Notes
+
+on:
+  schedule:
+    # 每 6 小时自动同步一次（UTC 时间，对应北京时间 00/06/12/18 点）
+    - cron: "0 */6 * * *"
+  workflow_dispatch: # 也支持在 GitHub Actions 页面手动点按钮立即同步
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync AI posts from Weibo
+        env:
+          WEIBO_COOKIE: ${{ secrets.WEIBO_COOKIE }}
+          WEIBO_UID: ${{ vars.WEIBO_UID }}
+        run: python3 scripts/sync_weibo.py
+
+      - name: Commit and push updated weibo_ai.json
+        run: |
+          if git diff --quiet assets/weibo_ai.json; then
+            echo "No changes to assets/weibo_ai.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/weibo_ai.json
+          git commit -m "chore: auto-sync latest Weibo AI posts"
+          git push
