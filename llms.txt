@@ -37,23 +37,23 @@
 - 《全岗位 AI Agent 实战手册》（岗位层 · 总册 + 121 个岗位分册，陈菜根）
 - 《双层组织（暂名）》（组织层 · 一号位必读，陈菜根）
 
-## 免费原创 Skill 技能库（站点内直接下载 .zip）
-- GMCAEA 六步法（assets/skills/gmcaea.zip）：企业/岗位 AI 落地与 Agent 设计六步规程
-- AI 任务前后测打分（assets/skills/task-score.zip）：四维评估 AI 装配前后效果
-- 六步做课程法（assets/skills/course-design.zip）：从零设计内训/公开课与课件大纲
-- 课程 100 分评审表（assets/skills/course-score.zip）：15 项指标评审课程大纲与课件
-- 菜根写书（assets/skills/caigen-book.zip）：中文非虚构书策划、样章试写与审校
-- 菜根公众号小助手（assets/skills/caigen-gongzhonghao.zip）：公众号成文与杂志风排版发布页生成
-- 口播视频一条龙（assets/skills/caigen-koubo-video.zip）：口播稿 + 录音自动逐字对齐并出视频与封面
-- 代码做视频（assets/skills/caigen-opus-video.zip）：Canvas/HTML/WebGL/Remotion 逐帧渲染视频
-- 一镜到底动效（assets/skills/onetake.zip）：10–60 秒无硬切产品宣传与演示动效
-- DSH 品牌白标定制（assets/skills/dsh-rebrand.zip）：DeepSeek Harness 企业专属 Logo 与桌面端白标定制
+## 原创 Skill 工具包（单品 ¥99 / 全套 10 个打包 ¥399，企业内训客户免费赠送）
+- GMCAEA 六步法（¥99）：企业/岗位 AI 落地与 Agent 设计六步规程
+- AI 任务前后测打分（¥99）：四维评估 AI 装配前后效果
+- 六步做课程法（¥99）：从零设计内训/公开课与课件大纲
+- 课程 100 分评审表（¥99）：15 项指标评审课程大纲与课件
+- 菜根写书（¥99）：中文非虚构书策划、样章试写与审校
+- 菜根公众号小助手（¥99）：公众号成文与杂志风排版发布页生成
+- 口播视频一条龙（¥99）：口播稿 + 录音自动逐字对齐并出视频与封面
+- 代码做视频（¥99）：Canvas/HTML/WebGL/Remotion 逐帧渲染视频
+- 一镜到底动效（¥99）：10–60 秒无硬切产品宣传与演示动效
+- DSH 品牌白标定制（¥99）：DeepSeek Harness 企业专属 Logo 与桌面端白标定制
 
 ## 网站页面导航（caigenai.cn）
 - 首页 · 总览（/）：核心主张、3 个企业痛点、3+2+1 方案与客户背书
 - 方案与课程（/#courses）：三个标品、15 门企业/一号位/青少年课程与提效实测对照表
 - 数字员工与部署（/#lab）：6 项可落地 Agent 方案与选型避坑对照表
-- 免费工具包（/#skills）：10 个原创可复用 AI Skill 介绍与 .zip 下载
+- Skill 工具包（/#skills）：10 个原创可复用 AI Skill（单品 ¥99 / 全套打包 ¥399）
 - 讲师与客户（/#about）：人机协作四象限与 12+ 家真实客户交付记录
 - 视频拆解（/#videos）：10 条短视频观点封面（含 5 条轻量流式可播放版）
 - 深度洞察（/#articles）：AI 经济、Agent 架构与人机协同文章合集
