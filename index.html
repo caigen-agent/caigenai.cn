@@ -16,739 +16,748 @@
   <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
-      --bg: #faf9f6;
+      --bg: #ffffff;
+      --sidebar-bg: #f7f6f3;
+      --hover-bg: rgba(55, 53, 47, 0.06);
+      --active-bg: rgba(55, 53, 47, 0.09);
       --surface: #ffffff;
-      --surface-soft: #f2f0ea;
-      --ink: #141517;
-      --ink-2: #4b5059;
-      --ink-3: #7a808b;
-      --line: #e6e3da;
-      --line-strong: #d3cec2;
+      --surface-soft: #f7f6f3;
+      --callout-bg: #f1f1ef;
+      --callout-warm: #fbf3db;
+      --callout-accent: #fdf0eb;
+      --ink: #37352f;
+      --ink-2: #6b6860;
+      --ink-3: #9b9a97;
+      --line: #e9e9e7;
+      --line-strong: #d9d8d4;
       --accent: #d95d39;
       --accent-soft: #fdf0eb;
-      --dark: #141517;
-      --dark-line: #2b2e35;
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-sm: 0 2px 10px rgba(20, 21, 23, 0.04);
-      --shadow-md: 0 12px 32px rgba(20, 21, 23, 0.08);
-      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --blue: #2383e2;
+      --blue-soft: #e7f3f8;
+      --sidebar-w: 248px;
+      --topbar-h: 46px;
+      --radius: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 15, 15, 0.14);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html[data-theme="dark"] {
+      --bg: #191919;
+      --sidebar-bg: #202020;
+      --hover-bg: rgba(255, 255, 255, 0.055);
+      --active-bg: rgba(255, 255, 255, 0.1);
+      --surface: #202020;
+      --surface-soft: #252525;
+      --callout-bg: #252525;
+      --callout-warm: #362e1e;
+      --callout-accent: #38241e;
+      --ink: rgba(255, 255, 255, 0.88);
+      --ink-2: rgba(255, 255, 255, 0.62);
+      --ink-3: rgba(255, 255, 255, 0.42);
+      --line: rgba(255, 255, 255, 0.095);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --accent: #e57a59;
+      --accent-soft: #3a231c;
+      --blue: #529cca;
+      --blue-soft: #1d2d37;
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
-      font-family: var(--font-sans);
+      margin: 0;
       background: var(--bg);
       color: var(--ink);
+      font-family: var(--font);
+      font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font-family: inherit; color: inherit; }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .app-shell { display: flex; min-height: 100vh; width: 100%; }
 
-    /* Floating Glass Pill Navbar */
-    .nav-wrap {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
-      padding: 0 14px;
-      margin-bottom: 18px;
+    /* Notion Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex: 0 0 var(--sidebar-w);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--line);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      display: flex; flex-direction: column;
+      z-index: 40;
+      transition: transform 0.2s ease;
+      user-select: none;
     }
-    .nav {
-      max-width: 1152px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 10px 7px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
+    body.sidebar-collapsed .sidebar { transform: translateX(-100%); pointer-events: none; }
+    .sidebar-header {
+      height: var(--topbar-h);
+      padding: 0 10px 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
+    .ws-btn {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+      padding: 4px 6px; border-radius: 6px; border: none; background: transparent;
+      cursor: pointer; font-weight: 600; font-size: 14px;
     }
-    .brand-logo { width: 28px; height: 28px; border-radius: 8px; flex: none; }
-    .brand-domain {
-      font-family: var(--font-mono); font-size: 11px; color: var(--ink-3);
-      padding: 2px 7px; background: var(--surface-soft); border-radius: 999px;
+    .ws-btn:hover { background: var(--hover-bg); }
+    .ws-logo { width: 22px; height: 22px; border-radius: 5px; flex: 0 0 22px; }
+    .ws-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .icon-btn {
+      width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+      border: none; background: transparent; border-radius: 6px; cursor: pointer;
+      color: var(--ink-2); font-size: 14px; flex: 0 0 28px;
     }
-    .nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
-    .nav-links a {
-      font-size: 13px; font-weight: 600; color: var(--ink-2);
-      padding: 6px 10px; border-radius: 999px; transition: all 0.16s; white-space: nowrap;
+    .icon-btn:hover { background: var(--hover-bg); color: var(--ink); }
+
+    .sidebar-search {
+      margin: 4px 10px 8px; padding: 6px 8px; border-radius: 6px;
+      border: 1px solid transparent; background: transparent;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13.5px; color: var(--ink-2); cursor: pointer;
+      width: calc(100% - 20px); text-align: left;
     }
-    .nav-links a:hover { background: var(--surface-soft); color: var(--ink); }
-    .nav-actions { display: flex; align-items: center; gap: 6px; }
+    .sidebar-search:hover { background: var(--hover-bg); color: var(--ink); }
+    .kbd {
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3);
+      border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 4px; line-height: 1.5;
+    }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 2px 8px 16px; }
+    .nav-group-label {
+      font-size: 11px; font-weight: 600; color: var(--ink-3);
+      letter-spacing: 0.04em; padding: 12px 8px 4px; text-transform: uppercase;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      padding: 5px 8px; border-radius: 6px; border: none; background: transparent;
+      color: var(--ink-2); font-size: 13.5px; font-weight: 500; text-align: left;
+      cursor: pointer; margin-bottom: 1px; transition: background 0.12s ease;
+    }
+    .nav-item:hover { background: var(--hover-bg); color: var(--ink); }
+    .nav-item.active { background: var(--active-bg); color: var(--ink); font-weight: 600; }
+    .nav-emoji { width: 20px; text-align: center; font-size: 15px; flex: 0 0 20px; }
+    .nav-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-badge { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+
+    .sidebar-footer { border-top: 1px solid var(--line); padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+    .sidebar-meta {
+      padding: 6px 8px 2px; font-size: 11.5px; color: var(--ink-3);
+      font-family: var(--font-mono); display: flex; justify-content: space-between;
+    }
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 15, 15, 0.35); z-index: 35; }
+
+    /* Main Workspace */
+    .main-wrap {
+      flex: 1; min-width: 0; margin-left: var(--sidebar-w);
+      display: flex; flex-direction: column; min-height: 100vh;
+      transition: margin-left 0.2s ease;
+    }
+    body.sidebar-collapsed .main-wrap { margin-left: 0; }
+
+    .topbar {
+      height: var(--topbar-h); position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink-2);
+      min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .breadcrumb button {
+      border: none; background: transparent; padding: 3px 6px; border-radius: 5px;
+      cursor: pointer; color: var(--ink-2); font-size: 13.5px;
+    }
+    .breadcrumb button:hover { background: var(--hover-bg); color: var(--ink); }
+    .breadcrumb .bc-cur { color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .tb-btn {
+      height: 28px; padding: 0 9px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--ink-2); font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .tb-btn:hover { background: var(--hover-bg); color: var(--ink); }
+    .tb-btn.primary { background: var(--accent); color: #fff; font-weight: 500; }
+    .tb-btn.primary:hover { filter: brightness(0.95); }
+    #btnOpenSidebar { display: none; }
+    body.sidebar-collapsed #btnOpenSidebar { display: inline-flex; }
+
+    /* Cover Banner */
+    .page-cover {
+      height: 150px; width: 100%; position: relative; overflow: hidden;
+      background: linear-gradient(125deg, #24211e 0%, #3d2c24 52%, #b65336 100%);
+    }
+    .page-cover::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 22px 22px; opacity: 0.45;
+    }
+    .page-cover.soft-warm { background: linear-gradient(120deg, #f7f4ec 0%, #f1e3d3 55%, #f7ebe5 100%); }
+    .page-cover.soft-slate { background: linear-gradient(120deg, #23262b 0%, #31353c 60%, #4b3831 100%); }
+    .cover-brand-inner {
+      position: relative; z-index: 1; height: 100%; max-width: 900px;
+      margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between;
+      color: rgba(255,255,255,0.92);
+    }
+    .cover-brand-inner .c-tag { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; opacity: 0.85; }
+    .cover-brand-inner img { height: 46px; width: 46px; opacity: 0.92; }
+
+    /* Page Canvas */
+    .page-canvas { max-width: 900px; width: 100%; margin: 0 auto; padding: 0 32px 72px; flex: 1; }
+    .page-header { margin-top: -34px; position: relative; z-index: 2; margin-bottom: 22px; }
+    .page-header.no-cover { margin-top: 32px; }
+    .page-icon {
+      width: 68px; height: 68px; border-radius: 14px; background: var(--bg);
+      border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 36px; margin-bottom: 14px;
+    }
+    .page-icon img { width: 42px; height: 42px; }
+    .page-title { margin: 0 0 8px; font-size: 34px; line-height: 1.22; font-weight: 700; letter-spacing: -0.02em; }
+    .page-subtitle { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+    .page-view { display: none; animation: fadeIn 0.16s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .callout {
+      background: var(--callout-bg); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;
+      margin: 18px 0; font-size: 14.5px; color: var(--ink);
+    }
+    .callout.warm { background: var(--callout-warm); }
+    .callout.accent { background: var(--callout-accent); }
+    .callout-icon { font-size: 18px; line-height: 1.4; flex: 0 0 auto; }
+    .callout-body { flex: 1; min-width: 0; }
+    .callout-body p { margin: 0; }
+
+    .h2 {
+      font-size: 20px; font-weight: 700; letter-spacing: -0.015em;
+      margin: 30px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .h2-title { display: flex; align-items: center; gap: 8px; }
+    .h2-meta { font-size: 12.5px; font-weight: 400; color: var(--ink-3); font-family: var(--font-mono); }
+
+    .props-table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 14px; }
+    .props-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .props-table td.prop-k { width: 136px; color: var(--ink-3); white-space: nowrap; }
+    .props-table tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px;
+      font-size: 12px; background: var(--surface-soft); border: 1px solid var(--line);
+      color: var(--ink-2); white-space: nowrap;
+    }
+    .pill.accent { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--accent); font-weight: 500; }
+    .pill.blue { background: var(--blue-soft); border-color: color-mix(in srgb, var(--blue) 25%, transparent); color: var(--blue); font-weight: 500; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 22px; }
+    .kpi-card { background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+    .kpi-num { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .kpi-label { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 22px; }
+    .page-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+    }
+    .page-card:hover { background: var(--surface-soft); border-color: var(--line-strong); transform: translateY(-1px); }
+    .page-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .page-card-emoji { font-size: 20px; }
+    .page-card-title { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .page-card-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0 16px; }
+    .filter-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      font-size: 12.5px; padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: all 0.12s ease;
+    }
+    .chip:hover { background: var(--hover-bg); color: var(--ink); }
+    .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
+    .search-input {
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      border-radius: 6px; padding: 5px 10px; font-size: 13px; min-width: 210px; outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-soft); }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border-radius: 999px; font-size: 13px; font-weight: 600;
-      padding: 8px 15px; transition: transform 0.15s, background 0.15s, border-color 0.15s; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px;
+      font-size: 13.5px; font-weight: 500; cursor: pointer;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      text-decoration: none; transition: background 0.12s ease;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-dark { background: var(--dark); color: #fff; }
-    .btn-dark:hover { background: #2b2e35; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { background: #c24e2d; }
-    .btn-ghost { background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
-    .btn-ghost:hover { border-color: var(--ink); }
-    .btn-sm { padding: 5px 11px; font-size: 12px; }
-    .btn-menu {
-      display: none; width: 34px; height: 34px; border-radius: 999px;
-      border: 1px solid var(--line); align-items: center; justify-content: center; font-size: 15px;
-    }
-    .mobile-drawer {
-      display: none; max-width: 1152px; margin: 8px auto 0;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-      padding: 12px; box-shadow: var(--shadow-md); flex-direction: column; gap: 4px;
-    }
-    .mobile-drawer.open { display: flex; }
-    .mobile-drawer a { padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; }
-    .mobile-drawer a:hover { background: var(--surface-soft); }
+    .btn:hover { background: var(--surface-soft); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.95); background: var(--accent); }
+    .btn-sm { padding: 4px 10px; font-size: 12.5px; }
 
-    /* Hero */
-    .hero { padding: 8px 0 36px; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 18px; align-items: stretch; }
-    .hero-left {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
-      padding: 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    .article-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .article-card {
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 16px;
+      background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 700; color: var(--accent);
-      background: var(--accent-soft); padding: 5px 12px; border-radius: 999px; width: fit-content;
-    }
-    .hero-title {
-      font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.03em;
-      font-weight: 800; margin-top: 14px;
-    }
-    .hero-title span { color: var(--accent); }
-    .hero-sub { font-size: 14.5px; color: var(--ink-2); margin-top: 12px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-      padding-top: 18px; border-top: 1px solid var(--line);
-    }
-    .stat-num { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-    .stat-label { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+    .article-card:hover { background: var(--surface-soft); border-color: var(--line-strong); }
+    .article-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
+    .article-title { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+    .article-summary { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; flex: 1; }
+    .article-foot { font-size: 12.5px; color: var(--accent); font-weight: 500; }
 
-    .hero-brand {
-      position: relative; overflow: hidden; isolation: isolate;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-      min-height: 420px; padding: 34px 36px;
-      border-radius: var(--radius-lg); border: 1px solid #2b2e35;
-      background:
-        radial-gradient(90% 90% at 100% 0%, rgba(217, 93, 57, .34) 0%, rgba(217, 93, 57, 0) 62%),
-        linear-gradient(155deg, #1d2026 0%, #0e0f12 100%);
-      color: #f7f3e9;
+    .books-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .book-card {
+      border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+      background: var(--surface); cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .hero-brand::before {
-      content: ""; position: absolute; inset: 0; z-index: -1;
-      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
-    }
-    .hero-brand-top { display: flex; align-items: center; gap: 12px; }
-    .hero-brand-mark { width: 58px; height: 58px; border-radius: 14px; flex: none; }
-    .hero-brand-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; color: #aaa497; }
-    .hero-brand-word {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-weight: 900; font-size: clamp(50px, 5.4vw, 76px); line-height: 1.05; letter-spacing: -.02em;
-    }
-    .hero-brand-word em { font-style: normal; color: #ff8a66; font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -.02em; margin-left: 8px; }
-    .hero-brand-tag { font-size: 15px; color: #d5cfc3; line-height: 1.75; }
-    .hero-brand-tag b { color: #ff8a66; font-weight: 700; }
-    .hero-brand-foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.13); font-family: var(--font-mono); font-size: 11px; color: #938c7e; letter-spacing: .04em; }
+    .book-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+    .book-cover { aspect-ratio: 3 / 4; background: var(--surface-soft); overflow: hidden; border-bottom: 1px solid var(--line); }
+    .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .book-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .book-layer { font-size: 11px; color: var(--accent); font-weight: 600; font-family: var(--font-mono); }
+    .book-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+    .book-meta { font-size: 12px; color: var(--ink-3); margin-top: auto; padding-top: 4px; }
 
-    /* Section Header */
-    section { padding: 38px 0; }
-    .sec-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+    .video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .video-card {
+      border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+      background: var(--surface); cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .sec-kicker {
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 3px;
+    .video-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+    .video-poster { position: relative; aspect-ratio: 3 / 4; background: #141517; overflow: hidden; }
+    .video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-cat { position: absolute; top: 7px; left: 7px; background: rgba(15,15,15,0.72); color: #fff; font-size: 10.5px; padding: 2px 6px; border-radius: 4px; }
+    .play-pill {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
-    .sec-title { font-size: clamp(22px, 2.6vw, 29px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
-    .sec-desc { font-size: 13.5px; color: var(--ink-3); margin-top: 4px; }
+    .play-pill.muted { background: rgba(15,15,15,0.72); font-weight: 500; }
+    .video-info { padding: 9px 10px; }
+    .video-title { font-size: 12.5px; font-weight: 600; line-height: 1.38; margin-bottom: 3px; }
+    .video-date { font-size: 11px; color: var(--ink-3); font-family: var(--font-mono); }
 
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .chip {
-      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); transition: all 0.15s;
-    }
-    .chip:hover { border-color: var(--ink); color: var(--ink); }
-    .chip.active { background: var(--dark); border-color: var(--dark); color: #fff; }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius-lg); padding: 24px;
-    }
-
-    /* About + Clients + 4-Quadrant */
-    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; margin-bottom: 20px; }
-    .bio-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .bio-point {
-      background: var(--surface-soft); border-radius: 12px; padding: 12px 14px;
-      font-size: 13px; color: var(--ink-2);
-    }
-    .bio-point strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
-
-    .quad-box {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column;
-    }
-    .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; flex: 1; }
+    .quad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
     .quad-cell {
-      border-radius: 14px; padding: 14px; border: 1px solid var(--line);
-      background: var(--bg); cursor: pointer; transition: all 0.16s;
-      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+      background: var(--surface); cursor: pointer; transition: all 0.12s ease;
     }
-    .quad-cell:hover, .quad-cell.active { border-color: var(--accent); background: var(--accent-soft); }
-    .quad-cell.dark.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .quad-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--accent); }
-    .quad-cell.dark.active .quad-badge { color: #ff8e6d; }
+    .quad-cell:hover { border-color: var(--line-strong); background: var(--surface-soft); }
+    .quad-cell.active { border-color: var(--accent); background: var(--accent-soft); }
+    .quad-cell.dark { background: #262523; color: #fff; border-color: #3a3834; }
+    .quad-cell.dark .quad-axis, .quad-cell.dark .quad-rule { color: rgba(255,255,255,0.75); }
+    .quad-cell.dark.active { border-color: var(--accent); background: #362621; }
+    .quad-badge { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; }
     .quad-char {
-      display: inline-grid; place-items: center; width: 26px; height: 26px;
-      border-radius: 7px; background: var(--dark); color: #fff; font-size: 14px; font-weight: 800;
+      width: 24px; height: 24px; border-radius: 5px; background: var(--accent); color: #fff;
+      font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
     }
-    .quad-cell.active .quad-char { background: var(--accent); }
-    .quad-axis { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); margin-top: 4px; }
-    .quad-cell.dark.active .quad-axis { color: #aeb4c0; }
-    .quad-rule { font-size: 12px; color: var(--ink-2); margin-top: 6px; line-height: 1.45; }
-    .quad-cell.dark.active .quad-rule { color: #d6dae2; }
+    .quad-axis { font-size: 12px; color: var(--ink-3); margin-top: 6px; font-family: var(--font-mono); }
+    .quad-rule { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
     .quad-detail {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      background: var(--surface-soft); font-size: 12.5px; color: var(--ink-2);
+      border: 1px solid var(--line); background: var(--callout-bg);
+      border-radius: var(--radius); padding: 12px 14px; font-size: 13.5px; color: var(--ink-2);
     }
 
-    .clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .client-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 13px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 6px;
     }
-    .client-logo-wrap { height: 44px; display: flex; align-items: center; gap: 10px; }
-    .client-logo-wrap img { max-height: 36px; max-width: 120px; object-fit: contain; }
+    .client-logo-wrap { display: flex; align-items: center; gap: 9px; }
+    .client-logo-wrap img { height: 26px; width: auto; max-width: 72px; object-fit: contain; border-radius: 4px; }
     .client-monogram {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: var(--dark); color: #fff; font-weight: 800; font-size: 13px;
-      display: grid; place-items: center; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 6px; background: #2f2e2b; color: #fff;
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 26px;
     }
     .client-monogram.alt { background: var(--accent); }
-    .client-name { font-size: 14px; font-weight: 700; }
-    .client-desc { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+    .client-name { font-size: 14px; font-weight: 600; }
+    .client-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .gallery-item {
-      border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
-      background: var(--surface); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .gallery-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .gallery-cap { padding: 8px 11px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
-
-    /* Books */
-    .books-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .book-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
-      padding: 16px; display: flex; flex-direction: column; gap: 12px;
-      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-    .book-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-    .book-cover-wrap {
-      border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
-      aspect-ratio: 3 / 4; background: var(--surface-soft);
-    }
-    .book-cover-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .book-layer {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-      color: var(--accent); background: var(--accent-soft); padding: 3px 8px;
-      border-radius: 999px; width: fit-content;
-    }
-    .book-title { font-size: 16px; font-weight: 800; line-height: 1.3; }
-    .book-meta { font-size: 12px; color: var(--ink-3); }
-    .book-cta { margin-top: auto; font-size: 12.5px; font-weight: 700; color: var(--accent); }
-
-    /* Videos */
-    .video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-    .video-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-      display: flex; flex-direction: column;
-    }
-    .video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .video-poster { position: relative; aspect-ratio: 3 / 4; background: #141517; overflow: hidden; }
-    .video-poster img { width: 100%; height: 100%; object-fit: cover; }
-    .play-pill {
-      position: absolute; bottom: 10px; right: 10px;
-      background: rgba(217, 93, 57, 0.94); color: #fff;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .play-pill.muted { background: rgba(20, 21, 23, 0.78); }
-    .video-cat {
-      position: absolute; top: 10px; left: 10px;
-      background: rgba(20, 21, 23, 0.78); color: #fff;
-      font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
-    }
-    .video-info { padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; }
-    .video-title { font-size: 13px; font-weight: 700; line-height: 1.35; }
-    .video-date { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
-
-    /* Articles */
-    .article-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .article-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-      padding: 20px 22px; display: flex; flex-direction: column; gap: 8px;
-      cursor: pointer; transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
-    }
-    .article-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .article-top { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; }
-    .tag {
-      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
-      border-radius: 999px; background: var(--surface-soft); color: var(--ink-2);
-    }
-    .tag.accent { background: var(--accent-soft); color: var(--accent); }
-    .article-title { font-size: 17px; font-weight: 800; line-height: 1.35; }
-    .article-summary { font-size: 13.5px; color: var(--ink-2); }
-    .article-foot { margin-top: auto; padding-top: 8px; font-size: 12px; font-weight: 700; color: var(--accent); }
-
-    /* Courses + Flowchart + Tables */
-    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .course-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 6px;
     }
-    .course-card.dark { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .course-card.dark .course-desc { color: #b6bcc8; }
-    .course-name { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
-    .course-desc { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
-    .course-meta { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--ink-3); }
+    .course-title { font-size: 14px; font-weight: 600; line-height: 1.38; }
+    .course-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; flex: 1; }
+    .course-meta { font-size: 11.5px; color: var(--ink-3); font-family: var(--font-mono); }
 
-    .diagram-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
-      padding: 22px; margin-bottom: 18px;
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 12px 0; }
+    table.notion-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.notion-table th {
+      text-align: left; padding: 8px 12px; background: var(--surface-soft);
+      border-bottom: 1px solid var(--line); color: var(--ink-2); font-weight: 600; font-size: 12.5px; white-space: nowrap;
     }
-    .diagram-tabs { display: flex; gap: 6px; background: var(--surface-soft); padding: 4px; border-radius: 999px; }
-    .d-tab { padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
-    .d-tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
-    .flow-stage { width: 100%; overflow-x: auto; padding: 6px 0; }
-    .flow-stage svg { width: 100%; min-width: 720px; height: auto; display: block; }
+    table.notion-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.notion-table tr:last-child td { border-bottom: none; }
+    .td-strong { font-weight: 600; }
+    .td-accent { color: var(--accent); font-weight: 600; }
+
+    .flow-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px; margin: 16px 0; }
+    .flow-stage { overflow-x: auto; margin-top: 10px; }
+    .flow-stage svg { width: 100%; min-width: 680px; height: auto; display: block; }
     .flow-node { cursor: pointer; }
-    .flow-detail-bar {
-      margin-top: 10px; padding: 11px 15px; background: var(--surface-soft); border-radius: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px;
-    }
-    .flow-detail-bar strong { color: var(--accent); margin-right: 6px; }
+    .flow-detail-bar { margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: var(--callout-bg); font-size: 13px; color: var(--ink-2); }
 
-    .tables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th { text-align: left; font-size: 11px; color: var(--ink-3); padding: 8px 9px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
-    td { padding: 9px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
-    .td-strong { font-weight: 700; }
-    .td-accent { font-family: var(--font-mono); font-weight: 700; color: var(--accent); white-space: nowrap; }
-
-    /* Agent Lab */
-    .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 18px; }
     .lab-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 20px; display: flex; flex-direction: column; gap: 8px;
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 6px;
     }
-    .lab-icon {
-      width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft);
-      color: var(--accent); font-family: var(--font-mono); font-size: 12px; font-weight: 800;
-      display: grid; place-items: center;
-    }
-    .lab-title { font-size: 15.5px; font-weight: 800; }
-    .lab-desc { font-size: 13px; color: var(--ink-2); }
-    .lab-meta { margin-top: auto; padding-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+    .lab-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 700; }
+    .lab-title { font-size: 14.5px; font-weight: 600; }
+    .lab-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; flex: 1; }
+    .lab-meta { font-size: 11.5px; color: var(--ink-3); }
 
-    /* Weibo */
-    .weibo-controls {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      justify-content: space-between; margin-bottom: 14px;
+    .weibo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .wb-card {
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 14px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 8px;
     }
-    .weibo-search {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
-      background: var(--surface); font-size: 13px; min-width: 220px; font-family: inherit;
-    }
-    .weibo-banner {
-      background: var(--dark); color: #fff; border-radius: 14px; padding: 12px 18px;
-      margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 10px; font-size: 12.5px;
-    }
-    .weibo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .weibo-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    .weibo-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .weibo-read { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink-2); }
-    .weibo-text { font-size: 13.5px; line-height: 1.6; color: var(--ink); word-break: break-word; }
-    .weibo-foot {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 9px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--ink-3);
-    }
-    .mini-btn {
-      font-size: 11.5px; font-weight: 600; color: var(--ink-2);
-      padding: 3px 8px; border-radius: 6px; background: var(--surface-soft);
-    }
-    .mini-btn:hover { background: var(--dark); color: #fff; }
-    .load-more-wrap { text-align: center; margin-top: 18px; }
+    .wb-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); font-family: var(--font-mono); }
+    .wb-text { font-size: 13.5px; color: var(--ink); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .wb-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--ink-3); font-family: var(--font-mono); margin-top: auto; }
 
-    /* Footer */
-    .footer-cta {
-      background: var(--dark); color: #fff; border-radius: var(--radius-lg);
-      padding: 34px; margin: 20px 0 28px; display: flex;
-      align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-    }
-    .footer-cta h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    .footer-cta p { font-size: 14px; color: #b4bac6; margin-top: 6px; }
-    .email-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.1); border: 1px solid #353942;
-      padding: 8px 14px; border-radius: 999px; font-family: var(--font-mono);
-      font-size: 13.5px; color: #fff; margin-top: 10px;
-    }
-    .footer-bottom {
-      padding-bottom: 40px; display: flex; justify-content: space-between;
-      flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-3);
+    details.notion-toggle { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 8px 0; background: var(--surface); }
+    details.notion-toggle summary { cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; display: flex; align-items: center; gap: 8px; }
+    details.notion-toggle summary::before { content: "▸"; color: var(--ink-3); transition: transform 0.15s ease; }
+    details.notion-toggle[open] summary::before { transform: rotate(90deg); }
+    details.notion-toggle .toggle-body { margin-top: 8px; padding-left: 20px; font-size: 13.5px; color: var(--ink-2); }
+
+    .page-footer {
+      margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3);
     }
 
-    /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(20, 21, 23, 0.65);
-      backdrop-filter: blur(4px); display: none; align-items: center;
-      justify-content: center; padding: 18px; z-index: 90;
+      display: none; position: fixed; inset: 0; background: rgba(15,15,15,0.55);
+      z-index: 80; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface); border-radius: 20px; max-width: 720px; width: 100%;
-      max-height: 88vh; overflow-y: auto; padding: 26px; position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    .modal-box {
+      background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 12px; max-width: 760px; width: 100%; max-height: 88vh;
+      overflow-y: auto; padding: 22px 24px; position: relative; box-shadow: var(--shadow-md);
     }
     .modal-close {
-      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
-      border-radius: 999px; background: var(--surface-soft); font-size: 16px;
-      display: grid; place-items: center; z-index: 2;
+      position: absolute; top: 14px; right: 14px; width: 30px; height: 30px;
+      border-radius: 6px; border: 1px solid var(--line); background: var(--surface-soft);
+      cursor: pointer; color: var(--ink-2);
     }
-    .modal-close:hover { background: var(--dark); color: #fff; }
-    .modal h3 { font-size: 20px; font-weight: 800; padding-right: 40px; line-height: 1.3; }
-    .modal-sub { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-top: 5px; }
-    .modal-quote {
-      margin: 14px 0; padding: 11px 15px; border-left: 3px solid var(--accent);
-      background: var(--accent-soft); font-weight: 600; font-size: 14px; border-radius: 0 10px 10px 0;
+    .modal-close:hover { background: var(--hover-bg); color: var(--ink); }
+    .modal-sub { font-size: 12.5px; color: var(--ink-3); font-family: var(--font-mono); margin-top: 4px; }
+    .modal-box h3 { margin: 0 36px 0 0; font-size: 20px; }
+    .llms-pre {
+      background: var(--surface-soft); border: 1px solid var(--line); border-radius: 8px;
+      padding: 12px; font-family: var(--font-mono); font-size: 12px;
+      white-space: pre-wrap; word-break: break-word; max-height: 55vh; overflow-y: auto;
     }
-    .toc-list { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .toc-row { padding: 8px 13px; border-bottom: 1px solid var(--line); font-size: 13px; }
-    .toc-row.part { background: var(--surface-soft); font-weight: 800; color: var(--ink); }
-    .toc-row:last-child { border-bottom: none; }
-    pre.llms-pre {
-      background: var(--dark); color: #e6e9ef; padding: 14px; border-radius: 12px;
-      font-family: var(--font-mono); font-size: 12px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap;
+    .toc-list { margin: 14px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+    .toc-list li { margin-bottom: 5px; }
+    .toc-part { list-style: none; margin: 12px 0 6px -18px; font-weight: 700; color: var(--ink); font-size: 13.5px; }
+
+    .cmd-box { max-width: 580px; padding: 0; overflow: hidden; }
+    .cmd-input-wrap { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .cmd-input { flex: 1; border: none; background: transparent; font-size: 15px; color: var(--ink); outline: none; }
+    .cmd-results { max-height: 400px; overflow-y: auto; padding: 6px; }
+    .cmd-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px;
+      border: none; background: transparent; border-radius: 6px; cursor: pointer; text-align: left; font-size: 13.5px;
     }
+    .cmd-item:hover { background: var(--hover-bg); }
+    .cmd-item-sub { font-size: 11.5px; color: var(--ink-3); }
+
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(18px);
-      background: var(--dark); color: #fff; padding: 9px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 120;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #2f2e2b; color: #fff; font-size: 13px; padding: 8px 16px;
+      border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 100;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 1024px) {
-      .hero-grid, .about-grid, .tables-grid { grid-template-columns: 1fr; }
-      .books-grid, .clients-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .video-grid { grid-template-columns: repeat(3, 1fr); }
-      .course-grid, .lab-grid, .weibo-grid { grid-template-columns: repeat(2, 1fr); }
+      .books-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 720px) {
-      .nav-links, .brand-domain { display: none; }
-      .btn-menu { display: inline-flex; }
-      .hero-left { padding: 22px; }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .hero-brand { min-height: 300px; padding: 26px; }
-      .article-grid, .books-grid, .clients-grid, .gallery-grid, .video-grid, .course-grid, .lab-grid, .weibo-grid, .bio-points {
-        grid-template-columns: 1fr;
-      }
-      .footer-cta { padding: 24px 20px; }
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
+      body.mobile-nav-open .sidebar { transform: translateX(0); pointer-events: auto; }
+      body.mobile-nav-open .sidebar-backdrop { display: block; }
+      .main-wrap { margin-left: 0 !important; }
+      #btnOpenSidebar { display: inline-flex !important; }
+      .page-canvas { padding: 0 18px 56px; }
+      .cover-brand-inner { padding: 0 18px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .article-list, .weibo-grid, .quad-grid { grid-template-columns: 1fr; }
+      .clients-grid, .course-grid, .lab-grid { grid-template-columns: repeat(2, 1fr); }
+      .page-title { font-size: 27px; }
+    }
+    @media (max-width: 520px) {
+      .video-grid { grid-template-columns: repeat(2, 1fr); }
+      .clients-grid, .course-grid, .lab-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .tb-hide-sm { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <div class="nav-wrap">
-    <nav class="nav" aria-label="主导航">
-      <a href="#top" class="brand">
-        <img class="brand-logo" src="assets/brand/caigenai-mark.svg" alt="" width="28" height="28" />
-        <span>菜根谈 AI</span>
-        <span class="brand-domain">caigenai.cn</span>
-      </a>
-      <div class="nav-links">
-        <a href="#about">关于我</a>
-        <a href="#books">著作</a>
-        <a href="#videos">视频</a>
-        <a href="#articles">文章</a>
-        <a href="#courses">课程</a>
-        <a href="#lab">Agent实验室</a>
-        <a href="#weibo">微博</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="工作空间导航">
+      <div class="sidebar-header">
+        <button class="ws-btn" type="button" data-go="home">
+          <img class="ws-logo" src="assets/brand/caigenai-mark.svg" alt="菜根谈 AI Logo" />
+          <span class="ws-title">菜根谈 AI</span>
+        </button>
+        <button class="icon-btn" id="btnCollapseSidebar" type="button" title="收起侧栏">«</button>
       </div>
-      <div class="nav-actions">
-        <button class="btn btn-ghost btn-sm" id="btnLlms" type="button">llms.txt</button>
-        <a href="#contact" class="btn btn-dark btn-sm">联系我</a>
-        <button class="btn-menu" id="btnMenu" type="button" aria-label="菜单">☰</button>
-      </div>
-    </nav>
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#about">关于我 · 客户与四象限</a>
-      <a href="#books">我的著作（4部封面与目录）</a>
-      <a href="#videos">视频观点（分类播放）</a>
-      <a href="#articles">AI 文章合集</a>
-      <a href="#courses">全套课程与课件</a>
-      <a href="#lab">Agent 实验室</a>
-      <a href="#weibo">微博 AI 短内容</a>
-      <a href="#contact">联系方式</a>
-    </div>
-  </div>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <div>
-            <span class="eyebrow">陈菜根 · OneX 联合创始人 · 微博 @有数Agent</span>
-            <h1 class="hero-title">菜根谈 AI：<br />把 AI 用成<span>手艺</span>，<br />让知识成为资产。</h1>
-            <p class="hero-sub">专注企业 AI 组织落地、AI 五力模型（KPMEC）与 Agent 工作流。不炫技、只交付真实能跑起来的系统。</p>
-          </div>
-          <div>
-            <div class="hero-cta">
-              <a href="#videos" class="btn btn-accent">观看视频观点 ▶</a>
-              <a href="#books" class="btn btn-ghost">翻看 4 部著作</a>
-              <a href="#weibo" class="btn btn-ghost">刷 86 条微博短评</a>
-            </div>
-            <div class="hero-stats">
-              <div><div class="stat-num">15.8万</div><div class="stat-label">微博 @有数Agent</div></div>
-              <div><div class="stat-num">1000+</div><div class="stat-label">线下实战学员</div></div>
-              <div><div class="stat-num">4 部</div><div class="stat-label">AI 体系著作</div></div>
-              <div><div class="stat-num">12+</div><div class="stat-label">企业与机构客户</div></div>
-            </div>
+      <button class="sidebar-search" id="btnQuickSearch" type="button">
+        <span>🔍 Search 搜索…</span>
+        <span class="kbd">⌘K</span>
+      </button>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-go="home"><span class="nav-emoji">🏠</span><span class="nav-label">首页 Home</span></button>
+        <div class="nav-group-label">Private</div>
+        <button class="nav-item" type="button" data-go="about"><span class="nav-emoji">👋</span><span class="nav-label">关于我 About</span></button>
+        <button class="nav-item" type="button" data-go="articles"><span class="nav-emoji">📖</span><span class="nav-label">文章合集 Blogs</span><span class="nav-badge" id="navCntArticles">7</span></button>
+        <button class="nav-item" type="button" data-go="videos"><span class="nav-emoji">🎬</span><span class="nav-label">视频观点 Videos</span><span class="nav-badge" id="navCntVideos">10</span></button>
+        <button class="nav-item" type="button" data-go="books"><span class="nav-emoji">📚</span><span class="nav-label">我的著作 Books</span><span class="nav-badge">4</span></button>
+        <button class="nav-item" type="button" data-go="courses"><span class="nav-emoji">🎓</span><span class="nav-label">课程与内训 Courses</span><span class="nav-badge" id="navCntCourses">15</span></button>
+        <button class="nav-item" type="button" data-go="lab"><span class="nav-emoji">🔥</span><span class="nav-label">Agent 实验室 Lab</span><span class="nav-badge">6</span></button>
+        <button class="nav-item" type="button" data-go="weibo"><span class="nav-emoji">✨</span><span class="nav-label">AI 短评 Weibo</span><span class="nav-badge" id="navCntWeibo">86</span></button>
+        <button class="nav-item" type="button" data-go="contact"><span class="nav-emoji">✉️</span><span class="nav-label">联系方式 Contact</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" type="button" id="btnLlmsSide"><span class="nav-emoji">🤖</span><span class="nav-label">GEO · llms.txt</span></button>
+        <button class="nav-item" type="button" id="btnThemeToggle"><span class="nav-emoji" id="themeIcon">🌙</span><span class="nav-label" id="themeLabel">深色模式</span></button>
+        <div class="sidebar-meta"><span>caigenai.cn</span><span>Notion 版</span></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="btnOpenSidebar" type="button" title="打开侧栏">☰</button>
+          <div class="breadcrumb">
+            <button type="button" data-go="home">菜根谈 AI</button>
+            <span style="color:var(--ink-3);">/</span>
+            <span class="bc-cur" id="bcCurrent">首页 Home</span>
           </div>
         </div>
-
-        <div class="hero-brand" aria-label="菜根谈 AI 品牌标识">
-          <div class="hero-brand-top">
-            <img class="hero-brand-mark" src="assets/brand/caigenai-mark-light.svg" alt="" width="58" height="58" />
-            <span class="hero-brand-kicker">CAIGEN TALKS · AI</span>
-          </div>
-          <div class="hero-brand-word">菜根谈<em>AI</em></div>
-          <div class="hero-brand-tag">把 AI 用成<b>手艺</b>，<br />让知识成为资产。</div>
-          <div class="hero-brand-foot"><span>caigenai.cn</span><span>AI 五力模型</span></div>
+        <div class="topbar-right">
+          <button class="tb-btn tb-hide-sm" type="button" id="btnTopSearch">🔍 搜索 <span class="kbd">⌘K</span></button>
+          <button class="tb-btn" type="button" id="btnCopyUrl">分享</button>
+          <button class="tb-btn tb-hide-sm" type="button" id="btnLlmsTop">llms.txt</button>
+          <button class="tb-btn primary" type="button" data-go="contact">合作联系</button>
         </div>
-      </div>
-    </section>
+      </header>
 
-    <!-- 01. About Me + 4-Quadrant + Clients -->
-    <section id="about">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">01 · ABOUT ME &amp; CORE VIEWPOINT</div>
-          <h2 class="sec-title">关于我 · 服务客户与人机协作四象限</h2>
-          <p class="sec-desc">用媒体人的敏感度识别趋势，用创业者的方式验证产品，用讲师和顾问的方式交付系统。</p>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="card">
-          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-            <img src="assets/logos/logo_onex.png" alt="OneX Logo" style="height:36px; object-fit:contain;" />
+      <!-- HOME -->
+      <section class="page-view active" id="page-home">
+        <div class="page-cover">
+          <div class="cover-brand-inner">
             <div>
-              <div style="font-size:18px; font-weight:800;">陈菜根</div>
-              <div style="font-size:12.5px; color:var(--ink-3);">OneX 联合创始人 · 全国工商联 AI 讲师 · 微博 AI 前 50 名博主</div>
+              <div class="c-tag">CAIGENAI.CN · AI FIVE POWERS &amp; AGENT WORKSPACE</div>
+              <div style="font-size:20px; font-weight:700; margin-top:4px;">把 AI 用成手艺，让知识成为资产</div>
             </div>
-          </div>
-          <p style="font-size:14px; color:var(--ink-2); line-height:1.7;">
-            长期深耕 AIGC、AI Agent、企业知识库、数字员工与一人公司方法论。2007 年毕业于四川大学图书情报学专业，曾历任渠道管理、私域与新媒体咨询、天使投资及科技媒体工作。在 AI 领域提出并持续迭代<strong>「AI 五力模型（KPMEC）」</strong>与<strong>「双层组织 / 一岗两层」</strong>理论，已累计培训近千名学员，完成 10+ 家企业、高校与公益机构的内训与方案交付。
-          </p>
-          <div class="bio-points">
-            <div class="bio-point"><strong>代表理论</strong>AI 五力模型（KPMEC）、人机协作四象限、双层组织（判权知责）</div>
-            <div class="bio-point"><strong>传播阵地</strong>微博 @有数Agent（15.8 万粉）、公众号、视频号、小报童专栏</div>
-            <div class="bio-point"><strong>核心主张</strong>工具会过时，方法不会；人管判断和责任，AI 管执行</div>
-            <div class="bio-point"><strong>交付标准</strong>2 天线下小班上限 80 人，每期现场产出可复用工作流与知识库</div>
+            <img src="assets/brand/caigenai-mark-light.svg" alt="" />
           </div>
         </div>
-
-        <div class="quad-box">
-          <div>
-            <div style="font-size:16px; font-weight:800;">AI 核心观点：人机协作四象限图</div>
-            <div style="font-size:12px; color:var(--ink-3);">出自《AI 五力》第 3 章 · 点击格子查看分工原则（每个季度重画一次）</div>
+        <main class="page-canvas">
+          <div class="page-header">
+            <div class="page-icon"><img src="assets/brand/caigenai-mark.svg" alt="菜根谈 AI" /></div>
+            <h1 class="page-title">菜根谈 AI · 陈菜根</h1>
+            <p class="page-subtitle">OneX 联合创始人 · 全国工商联 AI 讲师 · 微博 @有数Agent（15.8 万粉）</p>
           </div>
+          <div class="callout warm">
+            <div class="callout-icon">💡</div>
+            <div class="callout-body"><p>专注企业 AI 组织落地、<strong>AI 五力模型（KPMEC）</strong>与 <strong>Agent 工作流</strong>。不炫技、只交付真实能跑起来的系统。点击下方卡片或左侧目录切换页面，按 <code>⌘K</code> 全站秒搜。</p></div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-num">15.8万</div><div class="kpi-label">微博 @有数Agent</div></div>
+            <div class="kpi-card"><div class="kpi-num">1000+</div><div class="kpi-label">线下实战学员</div></div>
+            <div class="kpi-card"><div class="kpi-num">4 部</div><div class="kpi-label">AI 体系著作</div></div>
+            <div class="kpi-card"><div class="kpi-num">12+</div><div class="kpi-label">企业与机构客户</div></div>
+          </div>
+          <h2 class="h2"><span class="h2-title">Today · 页面索引</span><span class="h2-meta">点击直接进入</span></h2>
+          <div class="gallery-grid">
+            <button class="page-card" type="button" data-go="about"><div class="page-card-top"><span class="page-card-emoji">👋</span><span class="pill">介绍</span></div><div class="page-card-title">关于我</div><div class="page-card-desc">AI 实践简介、客户 Logo 墙与人机协作四象限图</div></button>
+            <button class="page-card" type="button" data-go="articles"><div class="page-card-top"><span class="page-card-emoji">📖</span><span class="pill accent">7 篇</span></div><div class="page-card-title">文章合集</div><div class="page-card-desc">AI 经济、人机协同、Agent 架构与行业趋势</div></button>
+            <button class="page-card" type="button" data-go="videos"><div class="page-card-top"><span class="page-card-emoji">🎬</span><span class="pill accent">5 可播</span></div><div class="page-card-title">视频观点</div><div class="page-card-desc">10 个分类封面，5 条轻量流式版点击即播</div></button>
+            <button class="page-card" type="button" data-go="books"><div class="page-card-top"><span class="page-card-emoji">📚</span><span class="pill">4 本</span></div><div class="page-card-title">我的著作</div><div class="page-card-desc">四本书真实封面，点击查看完整目录</div></button>
+            <button class="page-card" type="button" data-go="courses"><div class="page-card-top"><span class="page-card-emoji">🎓</span><span class="pill">15 门</span></div><div class="page-card-title">课程与内训</div><div class="page-card-desc">企业内训、一号位研修、青少年课与流程图</div></button>
+            <button class="page-card" type="button" data-go="lab"><div class="page-card-top"><span class="page-card-emoji">🔥</span><span class="pill">6 项</span></div><div class="page-card-title">Agent 实验室</div><div class="page-card-desc">Skill、私有化工作台与长任务实测表</div></button>
+            <button class="page-card" type="button" data-go="weibo"><div class="page-card-top"><span class="page-card-emoji">✨</span><span class="pill blue">86 条</span></div><div class="page-card-title">AI 短评</div><div class="page-card-desc">@有数Agent 本地归档 AI 实测微博</div></button>
+            <button class="page-card" type="button" data-go="contact"><div class="page-card-top"><span class="page-card-emoji">✉️</span><span class="pill">合作</span></div><div class="page-card-title">联系方式</div><div class="page-card-desc">内训预约、咨询邮箱与 GEO 索引</div></button>
+          </div>
+
+          <h2 class="h2"><span class="h2-title">📖 精选 AI 文章</span><button class="btn btn-sm" type="button" data-go="articles">查看全部 →</button></h2>
+          <div class="article-list" id="homeArticles"></div>
+
+          <h2 class="h2"><span class="h2-title">✨ 最新 AI 微博（@有数Agent）</span><button class="btn btn-sm" type="button" data-go="weibo">查看全部 86 条 →</button></h2>
+          <div class="weibo-grid" id="homeWeibo"></div>
+
+          <div class="page-footer"><span>© 菜根谈 AI · caigenai.cn</span><span>联系邮箱：<strong>328608137@qq.com</strong></span></div>
+        </main>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="page-view" id="page-about">
+        <div class="page-cover soft-warm"></div>
+        <main class="page-canvas">
+          <div class="page-header">
+            <div class="page-icon">👋</div>
+            <h1 class="page-title">关于我 · About</h1>
+            <p class="page-subtitle">用媒体人的敏感度识别趋势，用创业者的方式验证产品，用讲师和顾问的方式交付系统。</p>
+          </div>
+          <table class="props-table">
+            <tr><td class="prop-k">🏷 称呼</td><td><strong>陈菜根</strong></td></tr>
+            <tr><td class="prop-k">🏢 身份</td><td>OneX 联合创始人 · 全国工商联 AI 讲师 · 微博 AI 前 50 名博主</td></tr>
+            <tr><td class="prop-k">🧠 代表理论</td><td>AI 五力模型（KPMEC）、人机协作四象限、双层组织（判权知责）</td></tr>
+            <tr><td class="prop-k">📡 传播阵地</td><td>微博 @有数Agent（15.8 万粉）、公众号、视频号、小报童专栏</td></tr>
+            <tr><td class="prop-k">✉️ 联系邮箱</td><td><code>328608137@qq.com</code></td></tr>
+            <tr><td class="prop-k">🎓 交付标准</td><td>2 天线下小班上限 80 人，每期现场产出可复用工作流与知识库</td></tr>
+          </table>
+          <div class="callout">
+            <div class="callout-icon">🧭</div>
+            <div class="callout-body"><p>长期深耕 AIGC、AI Agent、企业知识库、数字员工与一人公司方法论。2007 年毕业于四川大学图书情报学专业，曾历任渠道管理、私域与新媒体咨询、天使投资及科技媒体工作。已累计培训近千名学员，完成 10+ 家企业、高校与公益机构的内训与方案交付。核心主张：<strong>工具会过时，方法不会；人管判断和责任，AI 管执行。</strong></p></div>
+          </div>
+
+          <h2 class="h2"><span class="h2-title">⚖️ AI 核心观点：人机协作四象限</span><span class="h2-meta">点击格子查看分工原则</span></h2>
           <div class="quad-grid" id="quadGrid"></div>
           <div class="quad-detail" id="quadDetail"></div>
-        </div>
-      </div>
 
-      <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">服务客户与内训机构（含实测交付）</h3>
-      <div class="clients-grid">
-        <div class="client-card">
-          <div class="client-logo-wrap"><img src="assets/logos/logo_aifenbei.png" alt="爱的分贝 Logo" /><span class="client-name">爱的分贝</span></div>
-          <div class="client-desc">公益基金会 AI 内训（广州一期 + 2026.11 二期 + 2027 初笋学堂），落地公众号与内容提效。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><img src="assets/logos/logo_shanshan.png" alt="山山互联 Logo" /><span class="client-name">山山互联</span></div>
-          <div class="client-desc">北京企业 AI 内训（2026.06），聚焦业务知识库搭建与团队人机协同流程升级。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram alt">深</span><span class="client-name">深圳国际公益学院</span></div>
-          <div class="client-desc">面向公益机构管理者开展 AI 战略与办公提效内训（2026.10），配现场实操工作坊。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram">广</span><span class="client-name">广西宣传部电影处</span></div>
-          <div class="client-desc">AI 知识库实操课，围绕公文处理、信息检索与素材沉淀开展专题辅导。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram alt">志</span><span class="client-name">志虎达集团</span></div>
-          <div class="client-desc">合肥企业 AI 五力模型实操课（2026.09），拆解岗位流程与业务落地场景。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram">青</span><span class="client-name">中国国际青年交流中心</span></div>
-          <div class="client-desc">北京 AI 赋能内训（2026.08），提升国际交流、宣传与日常办公效率。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram">灵</span><span class="client-name">灵羲科技</span></div>
-          <div class="client-desc">深圳两天深度内训（2026.09），聚焦 AI 工作流定制与团队提效闭环。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram">化</span><span class="client-name">中化六建 / 通州街道办</span></div>
-          <div class="client-desc">央企工程与政务公务员 AI 办公专场内训（2026.11–12），强调合规与实操。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram alt">阿</span><span class="client-name">阿里千问</span></div>
-          <div class="client-desc">AI 大模型产品合作与一线应用实战场景共创。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram">网</span><span class="client-name">网易 / 可灵</span></div>
-          <div class="client-desc">内容生态与多模态 AI 视频工具应用实战合作。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram">高</span><span class="client-name">高德地图 / 学而思</span></div>
-          <div class="client-desc">出行与教育场景下的 AI 工具普及与课程实践合作。</div>
-        </div>
-        <div class="client-card">
-          <div class="client-logo-wrap"><span class="client-monogram">巨</span><span class="client-name">巨东传媒 / 太平洋旅行社</span></div>
-          <div class="client-desc">传媒内容与文旅行业 AI 实操课及业务提效咨询。</div>
-        </div>
-      </div>
-
-
-    </section>
-
-    <!-- 02. Four Books -->
-    <section id="books">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">02 · MY BOOKS / 体系化著作矩阵</div>
-          <h2 class="sec-title">我的著作（4 部完整封面与目录）</h2>
-          <p class="sec-desc">青少年 → 个人 → 岗位 → 组织，四本书连成一条完整的人机协作产品线。点击封面查看完整目录。</p>
-        </div>
-      </div>
-      <div class="books-grid" id="booksGrid"></div>
-    </section>
-
-    <!-- 03. Video Opinions -->
-    <section id="videos">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">03 · VIDEO OPINIONS / 短视频作品</div>
-          <h2 class="sec-title">视频观点（分类浏览 · 点击播放）</h2>
-          <p class="sec-desc">带橙色「▶ 播放」标识的视频已内置成片，点击即可直接播放。</p>
-        </div>
-        <div class="filter-bar" id="videoFilters">
-          <button class="chip active" data-vcat="all" type="button">全部 (10)</button>
-          <button class="chip" data-vcat="老板用 AI" type="button">老板用 AI</button>
-          <button class="chip" data-vcat="AI 方法论" type="button">AI 方法论</button>
-          <button class="chip" data-vcat="组织创新" type="button">组织创新</button>
-          <button class="chip" data-vcat="财经热点" type="button">财经热点</button>
-        </div>
-      </div>
-      <div class="video-grid" id="videoGrid"></div>
-    </section>
-
-    <!-- 04. AI Articles -->
-    <section id="articles">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">04 · AI ESSAYS / 本地公众号与专题原稿</div>
-          <h2 class="sec-title">AI 文章合集</h2>
-        </div>
-        <div class="filter-bar" id="articleFilters">
-          <button class="chip active" data-cat="all" type="button">全部 (7)</button>
-          <button class="chip" data-cat="AI 经济" type="button">AI 经济</button>
-          <button class="chip" data-cat="人机协同" type="button">人机协同</button>
-          <button class="chip" data-cat="Agent 架构" type="button">Agent 架构</button>
-          <button class="chip" data-cat="行业趋势" type="button">行业趋势</button>
-        </div>
-      </div>
-      <div class="article-grid" id="articleGrid"></div>
-    </section>
-
-    <!-- 05. Courses & Courseware -->
-    <section id="courses">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">05 · COURSES &amp; COURSEWARE / 全部课件总览</div>
-          <h2 class="sec-title">课程（企业内训 · 一号位 · 青少年）</h2>
-        </div>
-        <div class="filter-bar" id="courseFilters">
-          <button class="chip active" data-ccat="all" type="button">全部课件</button>
-          <button class="chip" data-ccat="企业内训" type="button">企业内训</button>
-          <button class="chip" data-ccat="一号位/老板" type="button">一号位/老板</button>
-          <button class="chip" data-ccat="青少年培训" type="button">青少年培训</button>
-          <button class="chip" data-ccat="专题与通用" type="button">专题与通用</button>
-        </div>
-      </div>
-      <div class="course-grid" id="courseGrid"></div>
-
-      <div class="diagram-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <div>
-            <div style="font-size:16px; font-weight:800;" id="diagramTitle">AI 五力模型落地流程图（KPMEC）</div>
-            <div style="font-size:12px; color:var(--ink-3);">点击任意节点查看方法动作与现场交付物</div>
+          <h2 class="h2"><span class="h2-title">🏢 服务客户与内训机构</span><span class="h2-meta">12+ 家实测交付</span></h2>
+          <div class="clients-grid">
+            <div class="client-card"><div class="client-logo-wrap"><img src="assets/logos/logo_aifenbei.png" alt="爱的分贝 Logo" /><span class="client-name">爱的分贝</span></div><div class="client-desc">公益基金会 AI 内训（广州一期 + 2026.11 二期 + 2027 初笋学堂），落地公众号与内容提效。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><img src="assets/logos/logo_shanshan.png" alt="山山互联 Logo" /><span class="client-name">山山互联</span></div><div class="client-desc">北京企业 AI 内训（2026.06），聚焦业务知识库搭建与团队人机协同流程升级。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><img src="assets/logos/logo_onex.png" alt="OneX Logo" /><span class="client-name">OneX</span></div><div class="client-desc">联合发起的企业 AI 组织转型与人才实训体系：三个标品、两个内训及最佳实践大赛。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram alt">深</span><span class="client-name">深圳国际公益学院</span></div><div class="client-desc">面向公益机构管理者开展 AI 战略与办公提效内训（2026.10），配现场实操工作坊。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram">广</span><span class="client-name">广西宣传部电影处</span></div><div class="client-desc">AI 知识库实操课，围绕公文处理、信息检索与素材沉淀开展专题辅导。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram alt">志</span><span class="client-name">志虎达集团</span></div><div class="client-desc">合肥企业 AI 五力模型实操课（2026.09），拆解岗位流程与业务落地场景。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram">青</span><span class="client-name">中国国际青年交流中心</span></div><div class="client-desc">北京 AI 赋能内训（2026.08），提升国际交流、宣传与日常办公效率。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram">灵</span><span class="client-name">灵羲科技</span></div><div class="client-desc">深圳两天深度内训（2026.09），聚焦 AI 工作流定制与团队提效闭环。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram">化</span><span class="client-name">中化六建 / 通州街道办</span></div><div class="client-desc">央企工程与政务公务员 AI 办公专场内训（2026.11–12），强调合规与实操。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram alt">阿</span><span class="client-name">阿里千问</span></div><div class="client-desc">AI 大模型产品合作与一线应用实战场景共创。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram">网</span><span class="client-name">网易 / 可灵</span></div><div class="client-desc">内容生态与多模态 AI 视频工具应用实战合作。</div></div>
+            <div class="client-card"><div class="client-logo-wrap"><span class="client-monogram">高</span><span class="client-name">高德地图 / 学而思 / 巨东传媒</span></div><div class="client-desc">出行、教育、传媒与文旅场景下的 AI 工具普及、实操课及咨询合作。</div></div>
           </div>
-          <div class="diagram-tabs" id="diagramTabs">
-            <button class="d-tab active" data-flow="kpmec" type="button">AI 五力模型流程</button>
-            <button class="d-tab" data-flow="onex" type="button">OneX 企业转型路径</button>
-          </div>
-        </div>
-        <div class="flow-stage" id="flowStage"></div>
-        <div class="flow-detail-bar" id="flowDetailBar"></div>
-      </div>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="articles">下一页：文章合集 →</button><span>caigenai.cn / about</span></div>
+        </main>
+      </section>
 
-      <div class="tables-grid">
-        <div class="card">
-          <div style="font-size:15.5px; font-weight:800; margin-bottom:10px;">传统工作流 vs AI 工作流实测提效表</div>
+      <!-- ARTICLES -->
+      <section class="page-view" id="page-articles">
+        <main class="page-canvas">
+          <div class="page-header no-cover">
+            <div class="page-icon">📖</div>
+            <h1 class="page-title">文章合集 · Blogs</h1>
+            <p class="page-subtitle">聚焦 AI 经济、人机协同、Agent 架构与行业趋势深度文章。</p>
+          </div>
+          <div class="toolbar">
+            <div class="filter-bar" id="articleFilters">
+              <button class="chip active" type="button" data-acat="all">全部</button>
+              <button class="chip" type="button" data-acat="AI 经济">AI 经济</button>
+              <button class="chip" type="button" data-acat="Agent 架构">Agent 架构</button>
+              <button class="chip" type="button" data-acat="人机协同">人机协同</button>
+              <button class="chip" type="button" data-acat="行业趋势">行业趋势</button>
+            </div>
+          </div>
+          <div class="article-list" id="articleGrid"></div>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="videos">下一页：视频观点 →</button><span>caigenai.cn / articles</span></div>
+        </main>
+      </section>
+
+      <!-- VIDEOS -->
+      <section class="page-view" id="page-videos">
+        <main class="page-canvas">
+          <div class="page-header no-cover">
+            <div class="page-icon">🎬</div>
+            <h1 class="page-title">视频观点 · Videos</h1>
+            <p class="page-subtitle">分门别类的短视频观点库。前 5 条已完成轻量流式转码（总计 17.9 MB，moov 前置），点击即播。</p>
+          </div>
+          <div class="callout accent">
+            <div class="callout-icon">⚡</div>
+            <div class="callout-body"><p>已启用快速起播优化：5 条可播放视频从 154.5 MB 压缩至 17.9 MB（缩减 88.4%），支持加载提示、慢网重试与新窗口打开。</p></div>
+          </div>
+          <div class="toolbar">
+            <div class="filter-bar" id="videoFilters">
+              <button class="chip active" type="button" data-vcat="all">全部</button>
+              <button class="chip" type="button" data-vcat="AI 方法论">AI 方法论</button>
+              <button class="chip" type="button" data-vcat="组织创新">组织创新</button>
+              <button class="chip" type="button" data-vcat="老板用 AI">老板用 AI</button>
+              <button class="chip" type="button" data-vcat="财经热点">财经热点</button>
+            </div>
+          </div>
+          <div class="video-grid" id="videoGrid"></div>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="books">下一页：我的著作 →</button><span>caigenai.cn / videos</span></div>
+        </main>
+      </section>
+
+      <!-- BOOKS -->
+      <section class="page-view" id="page-books">
+        <main class="page-canvas">
+          <div class="page-header no-cover">
+            <div class="page-icon">📚</div>
+            <h1 class="page-title">我的著作 · Books</h1>
+            <p class="page-subtitle">覆盖「青少年层 · 个人层 · 岗位层 · 组织层」的四部体系化著作，点击任意封面查看完整目录。</p>
+          </div>
+          <div class="books-grid" id="booksGrid"></div>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="courses">下一页：课程与内训 →</button><span>caigenai.cn / books</span></div>
+        </main>
+      </section>
+
+      <!-- COURSES -->
+      <section class="page-view" id="page-courses">
+        <main class="page-canvas">
+          <div class="page-header no-cover">
+            <div class="page-icon">🎓</div>
+            <h1 class="page-title">课程与内训 · Courses</h1>
+            <p class="page-subtitle">汇总企业内训、一号位研修、线上课与青少年 AI 训练营课件及交付流程图。</p>
+          </div>
+          <div class="toolbar">
+            <div class="filter-bar" id="courseFilters">
+              <button class="chip active" type="button" data-ccat="all">全部课程</button>
+              <button class="chip" type="button" data-ccat="一号位/老板">一号位/老板</button>
+              <button class="chip" type="button" data-ccat="专题与通用">专题与通用</button>
+              <button class="chip" type="button" data-ccat="企业内训">企业内训</button>
+              <button class="chip" type="button" data-ccat="青少年培训">青少年培训</button>
+            </div>
+          </div>
+          <div class="course-grid" id="courseGrid"></div>
+
+          <h2 class="h2"><span class="h2-title">🗺 核心方法论流程图</span><span class="h2-meta">点击节点查看详情</span></h2>
+          <div class="flow-card">
+            <div class="toolbar" style="margin:0;">
+              <strong id="diagramTitle">AI 五力模型落地流程图（KPMEC）</strong>
+              <div class="filter-bar" id="diagramTabs">
+                <button class="chip active" type="button" data-diag="kpmec">AI 五力模型</button>
+                <button class="chip" type="button" data-diag="onex">OneX 企业交付</button>
+              </div>
+            </div>
+            <div class="flow-stage" id="flowStage"></div>
+            <div class="flow-detail-bar" id="flowDetailBar"></div>
+          </div>
+
+          <h2 class="h2"><span class="h2-title">📊 实测提效与三阶段对照表</span></h2>
           <div class="table-wrap">
-            <table>
+            <table class="notion-table">
               <thead><tr><th>业务场景</th><th>传统耗时</th><th>AI 落地后</th></tr></thead>
               <tbody>
                 <tr><td class="td-strong">7 天全渠道内容排期</td><td>4–6 小时 / 天</td><td class="td-accent">约 2 小时 / 周</td></tr>
@@ -759,11 +768,8 @@
               </tbody>
             </table>
           </div>
-        </div>
-        <div class="card">
-          <div style="font-size:15.5px; font-weight:800; margin-bottom:10px;">古 · 辅 · 原：人机协作三阶段对照表</div>
           <div class="table-wrap">
-            <table>
+            <table class="notion-table">
               <thead><tr><th>阶段</th><th>谁干主体</th><th>写周报示例</th></tr></thead>
               <tbody>
                 <tr><td class="td-strong">古 · 纯人工</td><td>人从头干到尾</td><td>自己回忆、自己写、自己排版</td></tr>
@@ -772,136 +778,128 @@
               </tbody>
             </table>
           </div>
-        </div>
-      </div>
-    </section>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="lab">下一页：Agent 实验室 →</button><span>caigenai.cn / courses</span></div>
+        </main>
+      </section>
 
-    <!-- 06. Agent Lab -->
-    <section id="lab">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">06 · AGENT LAB / 工具 · Skill · 私有化工作台</div>
-          <h2 class="sec-title">Agent 实验室</h2>
-          <p class="sec-desc">正在打磨与实际交付的 AI Skill、私有化工作台与 Agent 实验项目。</p>
-        </div>
-      </div>
-      <div class="lab-grid">
-        <div class="lab-card">
-          <div class="lab-icon">01</div>
-          <div class="lab-title">AI 五力模型 Skill</div>
-          <div class="lab-desc">输入一个话题，自动生成五力评分、知识库方案、产品 MVP、内容矩阵、变现路径与 3–6 个月计划。</div>
-          <div class="lab-meta">状态：课程配套交付</div>
-        </div>
-        <div class="lab-card">
-          <div class="lab-icon">02</div>
-          <div class="lab-title">DSH-OneX 品牌工作台</div>
-          <div class="lab-desc">基于开源 DeepSeek Harness 定制企业专属 Logo 的私有化 Agent，上下文留本地，1 亿 token 约 5 元。</div>
-          <div class="lab-meta">状态：已部署运行</div>
-        </div>
-        <div class="lab-card">
-          <div class="lab-icon">03</div>
-          <div class="lab-title">全岗位 Agent 设定卡（GMCAEA）</div>
-          <div class="lab-desc">覆盖 14 个职能、121 个岗位的统一操作规程：目标 · 记忆 · 上下文 · 行动 · 评测 · 资产。</div>
-          <div class="lab-meta">状态：手册 v1.0 已完成</div>
-        </div>
-        <div class="lab-card">
-          <div class="lab-icon">04</div>
-          <div class="lab-title">OneX 职业 AI 助手课堂</div>
-          <div class="lab-desc">面向 100 个职业、300 个高频需求的双版本课堂（DeepSeek 版 &amp; WorkBuddy 版）。</div>
-          <div class="lab-meta">状态：线上课矩阵</div>
-        </div>
-        <div class="lab-card">
-          <div class="lab-icon">05</div>
-          <div class="lab-title">AI 夜校 · 100 个 AI 实践卡</div>
-          <div class="lab-desc">把零散技巧拆解为可即插即用的 100 张实践卡，覆盖办公、内容、调研、营销与生活。</div>
-          <div class="lab-meta">状态：持续迭代中</div>
-        </div>
-        <div class="lab-card">
-          <div class="lab-icon">06</div>
-          <div class="lab-title">多模态内容树流水线</div>
-          <div class="lab-desc">一口气接通视频号、抖音、快手与微博的工作台，一个观点衍生全渠道内容矩阵。</div>
-          <div class="lab-meta">状态：日更实战验证</div>
-        </div>
-      </div>
+      <!-- LAB -->
+      <section class="page-view" id="page-lab">
+        <main class="page-canvas">
+          <div class="page-header no-cover">
+            <div class="page-icon">🔥</div>
+            <h1 class="page-title">Agent 实验室 · Lab</h1>
+            <p class="page-subtitle">正在打磨与实际交付的 AI Skill、私有化工作台与 Agent 实验项目。</p>
+          </div>
+          <div class="lab-grid">
+            <div class="lab-card"><div class="lab-num">01</div><div class="lab-title">AI 五力模型 Skill</div><div class="lab-desc">输入一个话题，自动生成五力评分、知识库方案、产品 MVP、内容矩阵、变现路径与 3–6 个月计划。</div><div class="lab-meta">状态：课程配套交付</div></div>
+            <div class="lab-card"><div class="lab-num">02</div><div class="lab-title">DSH-OneX 品牌工作台</div><div class="lab-desc">基于开源 DeepSeek Harness 定制企业专属 Logo 的私有化 Agent，上下文留本地，1 亿 token 约 5 元。</div><div class="lab-meta">状态：已部署运行</div></div>
+            <div class="lab-card"><div class="lab-num">03</div><div class="lab-title">全岗位 Agent 设定卡（GMCAEA）</div><div class="lab-desc">覆盖 14 个职能、121 个岗位的统一操作规程：目标 · 记忆 · 上下文 · 行动 · 评测 · 资产。</div><div class="lab-meta">状态：手册 v1.0 已完成</div></div>
+            <div class="lab-card"><div class="lab-num">04</div><div class="lab-title">OneX 职业 AI 助手课堂</div><div class="lab-desc">面向 100 个职业、300 个高频需求的双版本课堂（DeepSeek 版 &amp; WorkBuddy 版）。</div><div class="lab-meta">状态：线上课矩阵</div></div>
+            <div class="lab-card"><div class="lab-num">05</div><div class="lab-title">AI 夜校 · 100 个 AI 实践卡</div><div class="lab-desc">把零散技巧拆解为可即插即用的 100 张实践卡，覆盖办公、内容、调研、营销与生活。</div><div class="lab-meta">状态：持续迭代中</div></div>
+            <div class="lab-card"><div class="lab-num">06</div><div class="lab-title">多模态内容树流水线</div><div class="lab-desc">一口气接通视频号、抖音、快手与微博的工作台，一个观点衍生全渠道内容矩阵。</div><div class="lab-meta">状态：日更实战验证</div></div>
+          </div>
+          <h2 class="h2"><span class="h2-title">🧪 Agent 选型与长任务实测对照表</span><span class="h2-meta">@有数Agent 实测</span></h2>
+          <div class="table-wrap">
+            <table class="notion-table">
+              <thead><tr><th>组合方案</th><th>长任务步数</th><th>成本与特点</th><th>推荐场景</th></tr></thead>
+              <tbody>
+                <tr><td class="td-strong">Claude Harness + Opus 5.5</td><td class="td-accent">300+ 步</td><td>效果最强、长任务稳定</td><td>重度研发与复杂分析</td></tr>
+                <tr><td class="td-strong">Claude Harness + DS 4.1 Flash</td><td class="td-accent">100+ 步</td><td>20 天 10 亿 token 约 70 元</td><td>个人高性价比主力</td></tr>
+                <tr><td class="td-strong">DeepSeek Harness + Flash</td><td class="td-accent">50+ 步</td><td>开源私有化、上下文留本地</td><td>企业定制与数据安全</td></tr>
+                <tr><td class="td-strong">WorkBuddy（鹅厂生态）</td><td class="td-accent">30 步</td><td>合规易上手、生态完善</td><td>企业培训与入门普及</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="weibo">下一页：AI 短评 →</button><span>caigenai.cn / lab</span></div>
+        </main>
+      </section>
 
-      <div class="card">
-        <div style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Agent 选型与长任务实测对照表（@有数Agent 实测）</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>组合方案</th><th>长任务步数</th><th>成本与特点</th><th>推荐场景</th></tr></thead>
-            <tbody>
-              <tr><td class="td-strong">Claude Harness + Opus 5.5</td><td class="td-accent">300+ 步</td><td>效果最强、长任务稳定</td><td>重度研发与复杂分析</td></tr>
-              <tr><td class="td-strong">Claude Harness + DS 4.1 Flash</td><td class="td-accent">100+ 步</td><td>20 天 10 亿 token 约 70 元</td><td>个人高性价比主力</td></tr>
-              <tr><td class="td-strong">DeepSeek Harness + Flash</td><td class="td-accent">50+ 步</td><td>开源私有化、上下文留本地</td><td>企业定制与数据安全</td></tr>
-              <tr><td class="td-strong">WorkBuddy（鹅厂生态）</td><td class="td-accent">30 步</td><td>合规易上手、生态完善</td><td>企业培训与入门普及</td></tr>
-            </tbody>
+      <!-- WEIBO -->
+      <section class="page-view" id="page-weibo">
+        <main class="page-canvas">
+          <div class="page-header no-cover">
+            <div class="page-icon">✨</div>
+            <h1 class="page-title">AI 短评 · @有数Agent</h1>
+            <p class="page-subtitle">只收录 AI 相关微博短内容，支持主题筛选、关键词搜索与按热度/时间排序。</p>
+          </div>
+          <div class="callout">
+            <div class="callout-icon">🗂️</div>
+            <div class="callout-body"><p>当前本地归档导出窗口为 <strong>2026-11-03 至 2026-12-03</strong>，共筛选出 <strong id="wbCount">86</strong> 条 AI 相关内容。后续将近 3 个月导出数据放入本地归档后即可继续扩展。</p></div>
+          </div>
+          <div class="toolbar">
+            <div class="filter-bar" id="weiboFilters">
+              <button class="chip active" type="button" data-wtopic="all">全部主题</button>
+              <button class="chip" type="button" data-wtopic="AI 公司/产业">AI 公司/产业</button>
+              <button class="chip" type="button" data-wtopic="AI 工具/实操">AI 工具/实操</button>
+              <button class="chip" type="button" data-wtopic="AI 洞察">AI 洞察</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input class="search-input" id="weiboSearch" type="search" placeholder="搜关键词（如 DeepSeek / Agent）" />
+              <button class="chip" id="wbSortBtn" type="button">按时间最新 ↓</button>
+            </div>
+          </div>
+          <div class="weibo-grid" id="weiboGrid"></div>
+          <div style="text-align:center; margin-top:18px;"><button class="btn" id="btnWbToggle" type="button">展开全部 AI 微博</button></div>
+          <div class="page-footer"><button class="btn btn-sm" type="button" data-go="contact">下一页：联系方式 →</button><span>caigenai.cn / weibo</span></div>
+        </main>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="page-view" id="page-contact">
+        <div class="page-cover soft-slate"></div>
+        <main class="page-canvas">
+          <div class="page-header">
+            <div class="page-icon">✉️</div>
+            <h1 class="page-title">联系方式 · Contact</h1>
+            <p class="page-subtitle">企业 AI 内训、一号位咨询、青少年 AI 课程、联名工具共创或媒体合作。</p>
+          </div>
+          <div class="callout warm">
+            <div class="callout-icon">📬</div>
+            <div class="callout-body">
+              <p>合作联系邮箱：<strong>328608137@qq.com</strong></p>
+              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-accent btn-sm" id="btnCopyEmail" type="button">复制邮箱地址</button>
+                <a class="btn btn-sm" href="mailto:328608137@qq.com">发起邮件 ↗</a>
+                <button class="btn btn-sm" id="btnLlmsContact" type="button">查看 GEO llms.txt</button>
+              </div>
+            </div>
+          </div>
+          <table class="props-table">
+            <tr><td class="prop-k">🌐 官方网站</td><td><code>https://caigenai.cn</code></td></tr>
+            <tr><td class="prop-k">🐦 微博账号</td><td><code>@有数Agent</code>（15.8 万粉）</td></tr>
+            <tr><td class="prop-k">✉️ 商务邮箱</td><td><code>328608137@qq.com</code></td></tr>
+            <tr><td class="prop-k">🤖 GEO 索引</td><td><code>caigenai.cn/llms.txt</code></td></tr>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07. Weibo AI Full Posts -->
-    <section id="weibo">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">07 · WEIBO ARCHIVE / @有数Agent · 只列 AI 内容</div>
-          <h2 class="sec-title">微博 AI 短内容合集（完整正文）</h2>
-          <p class="sec-desc">当前已同步本地完整备份窗口（2026-11-03 ~ 2026-12-03）内的全部 86 条 AI 相关微博，后续每月导出可自动补齐近 3 个月。</p>
-        </div>
-      </div>
-
-      <div class="weibo-banner">
-        <div><strong>微博 @有数Agent</strong> · 15.8 万粉丝 · 仅筛选 AI 工具/实操、AI 产业与 AI 组织洞察</div>
-        <div style="font-family:var(--font-mono); font-size:12px;">共收录 <strong id="wbCount">86</strong> 条 · 支持关键词搜索与排序</div>
-      </div>
-
-      <div class="weibo-controls">
-        <div class="filter-bar" id="weiboFilters">
-          <button class="chip active" data-wt="all" type="button">全部</button>
-          <button class="chip" data-wt="AI 工具/实操" type="button">AI 工具/实操</button>
-          <button class="chip" data-wt="AI 公司/产业" type="button">AI 公司/产业</button>
-          <button class="chip" data-wt="AI 洞察" type="button">AI 洞察</button>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <input class="weibo-search" id="weiboSearch" type="search" placeholder="搜关键词（如 DeepSeek / Agent）" />
-          <button class="chip" id="wbSortBtn" type="button">按时间最新 ↓</button>
-        </div>
-      </div>
-
-      <div class="weibo-grid" id="weiboGrid"></div>
-      <div class="load-more-wrap">
-        <button class="btn btn-ghost" id="btnWbToggle" type="button">展开全部 AI 微博</button>
-      </div>
-    </section>
-
-    <!-- Contact & Footer -->
-    <div id="contact" class="footer-cta">
-      <div>
-        <h2>联系我 · 企业内训 / 演讲 / 合作咨询</h2>
-        <p>菜根谈 AI（caigenai.cn）· 陈菜根（OneX 联合创始人 / 微博 @有数Agent）</p>
-        <div class="email-pill">
-          <span>✉ 328608137@qq.com</span>
-          <button class="mini-btn" id="btnCopyEmail" type="button" style="background:#d95d39; color:#fff;">复制邮箱</button>
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="mailto:328608137@qq.com" class="btn btn-accent">发送邮件联系</a>
-        <button class="btn btn-ghost" id="btnLlmsFooter" style="background:transparent; color:#fff; border-color:#3a3e47;" type="button">查看 llms.txt</button>
-      </div>
+          <h2 class="h2"><span class="h2-title">❓ 常见合作问题</span></h2>
+          <details class="notion-toggle" open><summary>企业 AI 内训支持哪些形式？</summary><div class="toggle-body">支持 2 天线下小班实战训练营（每期上限 80 人）、半天/1 天高管一号位研修，以及围绕业务知识库、多模态内容和岗位 Agent 的定制工作坊。</div></details>
+          <details class="notion-toggle"><summary>邮件联系时建议附上哪些信息？</summary><div class="toggle-body">团队规模、行业背景、期望解决的 1–2 个具体业务场景、期望时间与城市，方便快速评估课程大纲与交付节奏。</div></details>
+          <details class="notion-toggle"><summary>如何获取另外 5 条高清原片视频或课程完整资料？</summary><div class="toggle-body">发送邮件至 <code>328608137@qq.com</code> 说明对应标题即可。</div></details>
+          <div class="page-footer"><span>© 菜根谈 AI · caigenai.cn</span><button class="btn btn-sm" type="button" data-go="home">返回首页 ↑</button></div>
+        </main>
+      </section>
     </div>
+  </div>
 
-    <footer class="footer-bottom">
-      <div>© 2026 菜根谈 AI · caigenai.cn · 陈菜根</div>
-      <div>邮箱：328608137@qq.com · 已内置 llms.txt GEO 规范</div>
-    </footer>
-  </main>
-
+  <!-- General Modal -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal">
+    <div class="modal-box">
       <button class="modal-close" id="modalClose" type="button" aria-label="关闭">✕</button>
       <div id="modalContent"></div>
     </div>
   </div>
+
+  <!-- Cmd+K Quick Search -->
+  <div class="modal-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box cmd-box">
+      <div class="cmd-input-wrap">
+        <span>🔍</span>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="搜索文章、视频、著作、课程、微博…" autocomplete="off" />
+        <button class="chip" id="cmdClose" type="button">Esc</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">已复制</div>
 
   <script>
@@ -1090,7 +1088,20 @@
     const WEIBO_AI = [{"date": "2026-12-03", "time": "09:46", "topic": "AI 工具/实操", "form": "图文", "reads": 15069, "reposts": 6, "comments": 3, "likes": 10, "text": "把 DeepSeek Harness 改成品牌 logo 命名的agent，企业就有了自己的agent，成本只有 1 亿 token，总共 5 块钱。", "url": "https://weibo.com/detail/5371976199440942"}, {"date": "2026-12-03", "time": "00:44", "topic": "AI 工具/实操", "form": "纯文字", "reads": 2994, "reposts": 2, "comments": 0, "likes": 10, "text": "提示词被大模型的意图理解替代了，skill和context被不断接入的知识库替代了，垂直 agent 被模型的通用能力替代了。大道至简，“模型吞噬一切”的定理依然凑效。本地留住高质量知识库，外部接通脚手架，竞争又回到了价值捕获和卖货上。", "url": "https://weibo.com/detail/5371839692146473"}, {"date": "2026-12-03", "time": "00:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 12751, "reposts": 26, "comments": 4, "likes": 75, "text": "难怪唱空 workbuddy、千问办公、豆包工作等办公 agent 的越来越多了，用开源的 DeepSeek Harness，调用最具性价比的国产模型，把上下文留在本地，数据安全、效率极佳和定制化等三者兼顾，才是企业 agent 的刚需。", "url": "https://weibo.com/detail/5371836043101286"}, {"date": "2026-12-03", "time": "00:14", "topic": "AI 工具/实操", "form": "图文", "reads": 91246, "reposts": 146, "comments": 7, "likes": 215, "text": "DeepSeek Harness一口气接通了视频号、抖音、快手和微博，以后做内容运营就多了个强力助手。号是前端，DSH是工作台，剩下就靠大脑发挥了。", "url": "https://weibo.com/detail/5371832166256880"}, {"date": "2026-12-02", "time": "19:31", "topic": "AI 公司/产业", "form": "图文", "reads": 6576, "reposts": 5, "comments": 1, "likes": 12, "text": "硬杠Anthropic的国产模型，必须是DeepSeek，开源VS闭源，LLM+Harness，看谁笑到最后。", "url": "https://weibo.com/detail/5371761021420166"}, {"date": "2026-12-02", "time": "10:55", "topic": "AI 工具/实操", "form": "图文", "reads": 189287, "reposts": 21, "comments": 3, "likes": 41, "text": "有了优质的知识库，做个垂直 agent就so easy 了。不必按照传统思维一板一眼的学，把vibe coding 的思想发挥到极致，AI 是用来简化产品开发路径的。", "url": "https://weibo.com/detail/5371631052524853"}, {"date": "2026-12-02", "time": "09:34", "topic": "AI 公司/产业", "form": "纯文字", "reads": 10053, "reposts": 5, "comments": 1, "likes": 22, "text": "2008 年 9 月，雷曼倒下的那个月，他用 8 港元买了比亚迪。17 年，38 倍。 今年 11 月 16 日，他最后一封公开信里没谈估值，没谈护城河，只写了一句： “善意能够复利，而且回报率超过查理和我买过的任何东西。” 96 岁，1600 亿美元，99.5% 捐出去，0.5% 留给三个孩子。住了 68 年那套 1958 年花 3", "url": "https://weibo.com/detail/5371610660868638"}, {"date": "2026-12-01", "time": "19:59", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4926, "reposts": 4, "comments": 1, "likes": 15, "text": "开源的DeepSeek Harness，会成为很多企业定制agent的首选项。基于此，大厂拼命推的办公agent企业版，估计没想象中的那么香。毕竟，谁也不想把上下文过多的交给大厂。", "url": "https://weibo.com/detail/5371405606850607"}, {"date": "2026-12-01", "time": "12:32", "topic": "AI 公司/产业", "form": "图文", "reads": 4600, "reposts": 2, "comments": 0, "likes": 13, "text": "四年前的今天，ChatGPT诞生，AI正式席卷全球。", "url": "https://weibo.com/detail/5371293291250943"}, {"date": "2026-12-01", "time": "08:29", "topic": "AI 公司/产业", "form": "纯文字", "reads": 6123, "reposts": 6, "comments": 0, "likes": 12, "text": "黎曼生于 1826 年 9 月，卒于 1866 年 7 月，享年 39 岁。他在 1859 年发表的黎曼猜想，到 2026 年 11 月数学家 Levent Alpöge 借助 Claude 发布形式化证明，中间恰好跨越了 167 年。而素数的密码，如果把素数从 2 开始依次排列（2, 3, 5, 7……），排在第 39 位上的数字，不多不少，正好是 167！ 独", "url": "https://weibo.com/detail/5371232138035527"}, {"date": "2026-11-30", "time": "18:44", "topic": "AI 洞察", "form": "纯文字", "reads": 4905, "reposts": 8, "comments": 1, "likes": 18, "text": "虽然AI 对教育冲击很大，我还是希望自己的孩子能经历一遍中国的学科教育，能读个好大学最好不过。按照目前的家庭实力，除了普适性的学科教育，实在找不到更具性价比的培养方式，况且学校里的集体学习活动本身，也有助于同龄人社交能力的养成。 如果非要应对AI教育下的浪潮，那就遵循“人际学习+人机学", "url": "https://weibo.com/detail/5371024290087692"}, {"date": "2026-11-30", "time": "18:31", "topic": "AI 洞察", "form": "图文", "reads": 5263, "reposts": 13, "comments": 0, "likes": 15, "text": "陈春华教授讲，一个组织是不是AI原生组织，就看这三条：决策规则是基于确定性or概率统计、分配方式基于岗位职级or价值贡献、组织资产是依附于人的隐性知识or组织知识。", "url": "https://weibo.com/detail/5371021043433868"}, {"date": "2026-11-30", "time": "17:56", "topic": "AI 洞察", "form": "纯文字", "reads": 4061, "reposts": 3, "comments": 7, "likes": 8, "text": "企业用AI降的成本，是2亿职场人的日常收入，也是内需市场的基本盘。", "url": "https://weibo.com/detail/5371012277341158"}, {"date": "2026-11-30", "time": "14:56", "topic": "AI 洞察", "form": "纯文字", "reads": 6145, "reposts": 9, "comments": 4, "likes": 9, "text": "人机协作的几个思考 ❶ 专业是人的支点，AI 是杠杆 别以为AI 真的会平权，是不是行家，都在细节里，做出来和能做好是两码事。专业的人会判断、能修改、敢拍板，市场会为这三个能力买单。 ❷ 把岗位能否产品化当成判断标准 做 PPT、信息上传下达、数据采集分析、基础编程、简单方案撰写等等，这些偏", "url": "https://weibo.com/detail/5370967045177855"}, {"date": "2026-11-30", "time": "13:07", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5307, "reposts": 1, "comments": 0, "likes": 11, "text": "手搓治愈了我的AI焦虑 上个月手搓了个写公众号的 skill，并用它发了几篇不痛不痒的文章，说实话，数据表现非常一般。关键的是，连我自己都没有反复读下去的冲动，而之前手写的文章，几乎就是写给自己看的，每次都爱不释手、久久回荡。 公众号 skill 从选题到行文、素材、排版、配图等，都比亲手写要", "url": "https://weibo.com/detail/5370939556762105"}, {"date": "2026-11-30", "time": "08:59", "topic": "AI 洞察", "form": "纯文字", "reads": 6266, "reposts": 3, "comments": 0, "likes": 8, "text": "第二届新加坡华语电影金狮大赏揭晓，《给阿嬷的情书》拿了最佳电影、最佳导演（蓝鸿春）、最佳女主角（李思潼）、最佳新人四项大奖，七项提名，是本届提名最多的华语片。 而一个多月前的第39届金鸡奖，它拿了六项提名，最后只落袋两座：最佳编剧、评委会特别奖。 红果AI口水剧冲垮国内影视圈，是有道", "url": "https://weibo.com/detail/5370877201875097"}, {"date": "2026-11-29", "time": "22:04", "topic": "AI 工具/实操", "form": "图文", "reads": 288857, "reposts": 106, "comments": 7, "likes": 345, "text": "家里小朋友用workbuddy第一件事，先设置memory，做好身份对齐，要不然AI会放大他的惰性，取代他的思考。", "url": "https://weibo.com/detail/5370712370973903"}, {"date": "2026-11-29", "time": "20:35", "topic": "AI 洞察", "form": "图文", "reads": 5776, "reposts": 9, "comments": 0, "likes": 12, "text": "世界上有很多经不起推敲的谬论，看似正确却经不起二次思考，就比如这张图。 实际情况是：有些人命苦，一辈子都活在pain里，从未走出深坑，有些人就命好，在happy里逍遥了一辈子，更多情况是大部分都在pain和happy里来回摆动，不知不觉过完了匆忙的一生。 pain时不必懊悔，happy时莫要傲慢，都是心境", "url": "https://weibo.com/detail/5370689909427240"}, {"date": "2026-11-29", "time": "11:06", "topic": "AI 洞察", "form": "纯文字", "reads": 4282, "reposts": 3, "comments": 0, "likes": 12, "text": "#AI的100个替不了# - 结果蕴含在过程中的，AI替代不了。如：幸福。 - 要用心体会和领悟的，AI替代不了。如：顿悟。 - 涉及人际情感互动的，AI替代不了。如：爱情。 - 需要身体本身感知的，AI替代不了。 如：拥抱。 - 需要签字确认担责的，AI替代不了。 如：签约。", "url": "https://weibo.com/detail/5370546823104666"}, {"date": "2026-11-28", "time": "22:31", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4289, "reposts": 2, "comments": 4, "likes": 2, "text": "怎么验证团队用AI的成果？就一点，能用AI结果换来实际收入！哪怕是职能部门，也应该这么干。全员AI的本质，就是全员用AI做收入。", "url": "https://weibo.com/detail/5370356745635706"}, {"date": "2026-11-28", "time": "21:18", "topic": "AI 公司/产业", "form": "纯文字", "reads": 8256, "reposts": 5, "comments": 0, "likes": 17, "text": "冯骥的8000字长文是AI给游戏最后的悲歌 一、AI游戏爆发 Claude Fable 5.2发布后，fablelist网站已收录250多个可直接在浏览器运行的作品，全部由AI写代码、做美术音效。代表案例：星夜骑行、Saltline射击游戏、油画风Oil Paint、巴比伦古城复原、深圳83000栋楼开放世界、雾锁山门3D动作游戏等。 二、", "url": "https://weibo.com/detail/5370338419410082"}, {"date": "2026-11-28", "time": "16:58", "topic": "AI 洞察", "form": "图文", "reads": 4242, "reposts": 0, "comments": 0, "likes": 8, "text": "AI无法代替体验，尤其是身体健康～", "url": "https://weibo.com/detail/5370273048037736"}, {"date": "2026-11-27", "time": "15:13", "topic": "AI 洞察", "form": "纯文字", "reads": 6666, "reposts": 15, "comments": 3, "likes": 23, "text": "AI原生组织现在越来越火了 投资机构里对AI Native研究最深的当属A16Z，结合他们的思考和最近的感悟，总结几点。 1、AI 不只是弱化岗位，更大的冲击在两千年的层级组织结构。很多管理层存在的意义在于，信息必须经过他们。 2、真正的 AI Native 不能只给员工加个 Copilot，还得把公司看成一组不断运", "url": "https://weibo.com/detail/5369884087157025"}, {"date": "2026-11-26", "time": "14:48", "topic": "AI 公司/产业", "form": "纯文字", "reads": 7793, "reposts": 7, "comments": 2, "likes": 12, "text": "彼得林奇手下的基金经理，乔治·诺布尔在11月24日访谈中看空Anthropic上市，核心观点： 1、估值离谱，增长在放缓，现金流严重为负，还背着巨额算力承诺。 2、解禁安排不合理，除公开发行的9亿股外，还有3亿多股上市当天就能卖，下个月更有超30亿股解禁，是在找人接盘。 3、行业竞争残酷、价格天天降", "url": "https://weibo.com/detail/5369515406003422"}, {"date": "2026-11-26", "time": "13:07", "topic": "AI 洞察", "form": "纯文字", "reads": 7731, "reposts": 10, "comments": 2, "likes": 13, "text": "Anthropic报告《Working with AI》解读 数据基于58家企业、66场访谈，近300个AI应用用例。 1、高价值AI应用往往要改组织流程或岗位，价值与变动程度正相关（r=0.39），但只是相关性并非因果。 2、价值约55%来自扩产出、提质量、做新工具，仅19%来自降成本。 3、就业影响边界要分清：仅2家因AI完全", "url": "https://weibo.com/detail/5369489954442682"}, {"date": "2026-11-26", "time": "09:27", "topic": "AI 工具/实操", "form": "纯文字", "reads": 17309, "reposts": 24, "comments": 5, "likes": 75, "text": "选 agent 的一些心得 ❶自己用：Claude Harness+ds 4.1 flash（性价比） ❷培训用：workbuddy（合规+鹅厂生态） ❸客户用：DeepSeek Harness 私有化部署（定制级+数据安全）", "url": "https://weibo.com/detail/5369434735904624"}, {"date": "2026-11-26", "time": "08:56", "topic": "AI 洞察", "form": "纯文字", "reads": 4152, "reposts": 2, "comments": 0, "likes": 4, "text": "单人使用AI比组织使用AI效率高，因为任务单一，人机协同的协作机制也简单，没有部门墙的限制。智能组织的难点在于，如何在“人-机”和“人-人”两个协作机制间找到提效的最佳平衡点，以应对复杂任务。", "url": "https://weibo.com/detail/5369426855858376"}, {"date": "2026-11-25", "time": "22:35", "topic": "AI 工具/实操", "form": "图文", "reads": 33812, "reposts": 35, "comments": 9, "likes": 92, "text": "Claude 的 Harness+DeepSeek v4.1 flash，20 天消耗了小 10 亿 token，70 元人民币，帮我做了五六个视频和一堆日常工作，挺划算了。", "url": "https://weibo.com/detail/5369270710046077"}, {"date": "2026-11-25", "time": "13:01", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4499, "reposts": 3, "comments": 0, "likes": 10, "text": "珀利因为懒得起身换台发明了遥控器，火哥因为懒得做视频搭建了一座视频工厂。AI让勤奋贬值，却把真正想解决问题的驱动力变得值钱。 文章：我没有刻意学过任何一项 AI 技术，只是太懒了，一个“懒人”是如何使用 AI 的http://t.cn/AXTY3ECg", "url": "https://weibo.com/detail/5369126038276766"}, {"date": "2026-11-25", "time": "09:45", "topic": "AI 工具/实操", "form": "图文", "reads": 8895, "reposts": 10, "comments": 5, "likes": 16, "text": "你敢相信，这是25年前的论文吗？2001年，这篇论文就已经在研究基于多Agent技术的CAPP系统。任务分解、多个Agent协作、自主执行，这些现在AI圈经常讨论的概念，25年前就已经出现在国内学者的研究里了。", "url": "https://weibo.com/detail/5369076811563877"}, {"date": "2026-11-24", "time": "22:51", "topic": "AI 洞察", "form": "纯文字", "reads": 6418, "reposts": 3, "comments": 0, "likes": 16, "text": "同事在成为新客户，AI在成为新同事。判断力决定上限，责任心守住下限。岗位制向项目制进化，契约成为唯一可流通的共识。", "url": "https://weibo.com/detail/5368912185132031"}, {"date": "2026-11-23", "time": "22:23", "topic": "AI 公司/产业", "form": "图文", "reads": 8158, "reposts": 0, "comments": 3, "likes": 10, "text": "有时候不得不佩服女人的第六感～ #英伟达重新任命黄仁勋为CEO#", "url": "https://weibo.com/detail/5368542916516395"}, {"date": "2026-11-23", "time": "22:11", "topic": "AI 公司/产业", "form": "图文", "reads": 7140, "reposts": 3, "comments": 0, "likes": 9, "text": "黄仁勋回来了……狗血的剧情 前几天川普家族抄底1000万英伟达 这事就像被做局了一样 #英伟达重新任命黄仁勋为CEO#", "url": "https://weibo.com/detail/5368539773141999"}, {"date": "2026-11-23", "time": "22:02", "topic": "AI 工具/实操", "form": "纯文字", "reads": 10646, "reposts": 3, "comments": 3, "likes": 12, "text": "晚上吃饭时，和一位央视的朋友聊天儿，他平时很少用AI，他说AI 再强也拍不出斯皮尔伯格的作品，所以AI 是有局限的。这话听着没错，但细究就有问题了。 作为AI 实践者，我抛出的观点是：这个世界上大概率会有一个人的天赋不逊于斯皮尔伯格，碍于影响力和实力，无法用超越的作品来兑现艺术天赋，而一旦", "url": "https://weibo.com/detail/5368537409389897"}, {"date": "2026-11-23", "time": "13:47", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4304, "reposts": 2, "comments": 0, "likes": 4, "text": "先评估任务，再选用工具。任务的价值越大，越要用好工具。这是“价值驱动工具”的常识。 你打官司、拟合同、读病例、搞开发，把这么重要的任务交给低参数AI工具，这是很违背常识的。 平时聊天、查询点简单信息，免费工具够使，严肃任务还是得仰仗付费模型。❶判断任务的价值高低，❷了解AI工具的边界", "url": "https://weibo.com/detail/5368412919565419"}, {"date": "2026-11-22", "time": "20:12", "topic": "AI 公司/产业", "form": "纯文字", "reads": 11688, "reposts": 2, "comments": 5, "likes": 21, "text": "我身边唯二 Claude没封的，都是用国外朋友注册的，而且从账号注册、支付到IP 专线，都是一水儿的海外操办，身份也非大陆籍。而且尽量使用终端模式，使用内容不涉及任何本土话题，慎之又慎。 不知道他俩能坚持多久，感觉对于A畜来说，这点伎俩估计也会被发现。黎曼猜想都能搞定，封禁这点事儿，不算难", "url": "https://weibo.com/detail/5368147403868319"}, {"date": "2026-11-21", "time": "18:40", "topic": "AI 洞察", "form": "纯文字", "reads": 7571, "reposts": 7, "comments": 5, "likes": 21, "text": "Anthropic有5300名员工，5600万用户，今年10个月创造了5400亿¥营收。用户人均贡献1万收入，员工人均创造1亿收入。 互联网的流量思维失效，大厂的人海战术失效。token质量和AI原生组织，成了稀缺。", "url": "https://weibo.com/detail/5367762029380031"}, {"date": "2026-11-21", "time": "16:31", "topic": "AI 工具/实操", "form": "纯文字", "reads": 7514, "reposts": 1, "comments": 2, "likes": 5, "text": "AI使用的好，其实是AI训练的好，然后被训练好的AI取代自己的工作，比如把自己的经验、隐性知识、工作流程等，都手把手教会AI。不用AI会被淘汰，用了还是被淘汰。这是一种悖论。", "url": "https://weibo.com/detail/5367729345271100"}, {"date": "2026-11-21", "time": "00:09", "topic": "AI 公司/产业", "form": "图文", "reads": 16356, "reposts": 59, "comments": 6, "likes": 70, "text": "Claude + Zlib =1亿本藏书的图书馆 随时检索，任意下载，看书自由！ 仓库：github.com/heartleo/zlib", "url": "https://weibo.com/detail/5367482375997570"}, {"date": "2026-11-20", "time": "21:33", "topic": "AI 公司/产业", "form": "纯文字", "reads": 7499, "reposts": 3, "comments": 0, "likes": 8, "text": "在 Axios 峰会上，Anthropic CEO 达里奥·阿莫迪强烈反对向中国出售高端芯片，认为此举“完全疯狂”。 他指出，虽然中国在能源基建、数据中心、应用生态等方面领先，但芯片制造仍是其短板。若将芯片卖给中国，可能让对方迅速超越。 他强调，芯片技术关乎国家安全与未来命运，目前这是美国唯一的技术优", "url": "https://weibo.com/detail/5367442956356067"}, {"date": "2026-11-20", "time": "19:09", "topic": "AI 工具/实操", "form": "纯文字", "reads": 24552, "reposts": 9, "comments": 4, "likes": 8, "text": "实测下来发现—- Claude harness+opus5.5，能跑300多步的长任务，Claude harness+DeepSeek flash 能跑100多步，DeepSeek harness+flash能跑50多步，WorkBuddy则只能跑30步。 长任务才是Agent能力的重要试金石。", "url": "https://weibo.com/detail/5367406911294609"}, {"date": "2026-11-20", "time": "12:21", "topic": "AI 工具/实操", "form": "纯文字", "reads": 9746, "reposts": 14, "comments": 14, "likes": 23, "text": "前两天参加一个线下活动，现场买了 1 本书，原价 88 元。回头在 ima 知识库里无意间搜到了这本书的电子版，免费下载后，蒸馏成了一个 skill，正好某个项目组需要，就随时调用了，效果杠杠的。一顿操作下来，发现纸质书不香了，还有种冲动消费的蠢感。 有了这个经历，有几个疑问—— ❶读纸质书还是普", "url": "https://weibo.com/detail/5367304022133280"}, {"date": "2026-11-20", "time": "09:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5129, "reposts": 6, "comments": 0, "likes": 11, "text": "需求解读 x工作流 x 上下文 x 工具 = AI使用效果 好问题是第一位的，上下文、工作流和工具只是解决问题的方法。现在都在卷答案端，判断什么是值得做的需求，才体现真正的实力。这意味着 80% 的时间应该放在客户身上。上下文是可以积累的，工作流直接体现对业务的理解，工具则是可以选择和采购的。", "url": "https://weibo.com/detail/5367260776762377"}, {"date": "2026-11-19", "time": "23:04", "topic": "AI 公司/产业", "form": "图文", "reads": 23153, "reposts": 22, "comments": 15, "likes": 44, "text": "Claude 的两个替代方案 ❶ 其它 Harness+Claude 模型：比如Google 的 Antigravity 调用 opus5.5（有点难用） ❷ Claude Harness+其他模型：用 Claude Harness 调用 DeepSeek Flash （最有性价比）", "url": "https://weibo.com/detail/5367103496652868"}, {"date": "2026-11-19", "time": "21:17", "topic": "AI 工具/实操", "form": "纯文字", "reads": 6653, "reposts": 6, "comments": 0, "likes": 19, "text": "Harness是渠道商，token是商品，场景是客户需求。目前世界第一智能渠道商是Claude，最好的token商品是A\\全家桶，国产第一则是WorkBuddy，国产最好的token商品是DeepSeek全家桶。世界最大的客户需求是coding，国内则是多模态。", "url": "https://weibo.com/detail/5367076583640263"}, {"date": "2026-11-19", "time": "09:20", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5731, "reposts": 2, "comments": 4, "likes": 8, "text": "WorkBuddy的日活跃用户（DAU）超过1000万，每天消耗100万亿token，最近七天的收入按年化折算超过5亿美元，是腾讯会议的两倍以上，三季度收入是第二季度的5倍以上，中国百强企业已有60%成为它的客户。 杀疯了！Claude越禁，国产agent越赚。", "url": "https://weibo.com/detail/5366896151233905"}, {"date": "2026-11-18", "time": "17:02", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4399, "reposts": 0, "comments": 2, "likes": 4, "text": "诺贝尔有文学奖，没有艺术奖，说明“写作比拍视频难”。事实也是，能写出好文字的人，少之又少，但用AI做有趣短剧的就特别多。", "url": "https://weibo.com/detail/5366650119654776"}, {"date": "2026-11-18", "time": "15:50", "topic": "AI 公司/产业", "form": "图文", "reads": 24318, "reposts": 1, "comments": 0, "likes": 2, "text": "湘雅二院这种全AI论文，也不能怪学术素养不高，一把尺子的1厘米里面有12毫米，一颗小鼠肉瘤密度堪比实心花岗岩，湖南省（Hunan）变成了“人类省（Human）”，这些错误只能反映AI能力太差了。 如果真要让AI给你写论文提效，起码要做3点： ❶ 充值用最强的模型，这种错误大概率能避免； ❷ 先做独立研", "url": "https://weibo.com/detail/5366631985578369"}, {"date": "2026-11-18", "time": "08:29", "topic": "AI 公司/产业", "form": "图文", "reads": 11686, "reposts": 3, "comments": 0, "likes": 10, "text": "英伟达很多业务是黄仁勋个人关系搞定的，他不在了，合作商闹事是自然的。但美国不缺一个英伟达，为了zz利益，可以被牺牲。黄仁勋回归的可能性很低。", "url": "https://weibo.com/detail/5366520986995332"}, {"date": "2026-11-17", "time": "19:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5958, "reposts": 10, "comments": 5, "likes": 11, "text": "戴锦华教授关于AI的9个思考。 「我们完全没有意识到，AI对我们置身的社会意味着什么。 我们仍然愚蠢地以为，我们拥有了新的工具、新的技术手段，我们正享有新的技术便利。 很可能在短时间之内，AI把我们这些人类，这些肉身的存在，都贬低为它的序列的末端」。 01 这是一场文明层级的变化。 人类整", "url": "https://weibo.com/detail/5366324807078929"}, {"date": "2026-11-17", "time": "09:14", "topic": "AI 洞察", "form": "纯文字", "reads": 6278, "reposts": 7, "comments": 0, "likes": 14, "text": "AI Native组织的3个对齐 ❶ 能力对齐 人懂AI：全员掌握AI能力 AI懂人：AI嵌入工作流 ❷ 战略对齐 引入“决策看板”，依据客观数据做决策，保持战略一致性，减少不必要会议，提升全员判断力 ❸执行对齐 落地订制级的办公Agent，岗位制向项目制转变，以客户价值的交付结果对齐组织目标", "url": "https://weibo.com/detail/5366169973293681"}, {"date": "2026-11-17", "time": "00:06", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4995, "reposts": 2, "comments": 0, "likes": 7, "text": "AI能力对齐是战术，上下文对齐才是战略。", "url": "https://weibo.com/detail/5366031897334030"}, {"date": "2026-11-16", "time": "09:01", "topic": "AI 洞察", "form": "图文", "reads": 9827, "reposts": 13, "comments": 4, "likes": 23, "text": "自媒体寒冬来了，看看这些大V 们的体感，寒风咧咧。AI 所到之处，寸草不生。注意力这片草原，正在经历换代前的最后厮杀。就拿我这个号来说，纯粹是因为有表达欲、写些碎碎念，整理一下思考，要是为了赚钱生活，估计早投胎 800 次了。 这是一个除了钱啥都过剩的时代，从商品到App，再到职业，需求萎缩", "url": "https://weibo.com/detail/5365804247812157"}, {"date": "2026-11-15", "time": "12:30", "topic": "AI 公司/产业", "form": "纯文字", "reads": 33991, "reposts": 40, "comments": 3, "likes": 68, "text": "科技评测圈做过一个测算：用 Fable 5.2 从零构建一套完整的 Microsoft Excel，大约只需要 50 个小时。而按照大模型过去三年的进化斜率，这个数字正在以指数级坍缩：2027 年，需要 7 小时；2029 年，需要 8 分钟；到了 2031 年，重写一套统治了人类商业世界四十年的复杂工业软件，只需要 8 秒。真正焦虑", "url": "https://weibo.com/detail/5365494477490034"}, {"date": "2026-11-15", "time": "12:18", "topic": "AI 工具/实操", "form": "转发", "reads": 4569, "reposts": 2, "comments": 1, "likes": 9, "text": "第二个解决方案：Claude的harness+中转站的token，效果更好，缺点是成本激增，另外上下文被拿走。从结果出发，还是选择了方案二。", "url": "https://weibo.com/detail/5365491361387219"}, {"date": "2026-11-14", "time": "22:09", "topic": "AI 洞察", "form": "纯文字", "reads": 5715, "reposts": 7, "comments": 0, "likes": 12, "text": "关于AI的一些思考 ❶ 人是AI的心，AI是人的脑。不是谁取代谁，而是二者能否协同。 ❷ 个人利用AI提效容易，难在组织的同步提效。组织治理开始引入“人+AI”的变量，协作流升级，成了组织治理的新命题。低效的旧协作流，将成为组织AI的最大障碍。 ❸ AI的初步成效，90%归功于模型能力和Harness效率，", "url": "https://weibo.com/detail/5365277786113054"}, {"date": "2026-11-13", "time": "23:32", "topic": "AI 洞察", "form": "纯文字", "reads": 5734, "reposts": 4, "comments": 1, "likes": 12, "text": "人是AI的心，AI是人的脑。 不是谁取代谁，而是协同。", "url": "https://weibo.com/detail/5364936228474363"}, {"date": "2026-11-13", "time": "18:10", "topic": "AI 公司/产业", "form": "纯文字", "reads": 65799, "reposts": 42, "comments": 16, "likes": 104, "text": "用了 1 年的 Claude 账号，还是被封了，领教了Amodei 的厉害。但是，Claude 强大的不止是模型，还有它的 Harness。模型被禁用，Harness 依然是最优的，搭配上 DeepSeek V4.1 Flash，模型能力照样能被最大化激发。Claude Harness+DeepSeek V4.1 Flash，算是给普通用户的折中方案。", "url": "https://weibo.com/detail/5364855230172317"}, {"date": "2026-11-13", "time": "16:00", "topic": "AI 公司/产业", "form": "纯文字", "reads": 17544, "reposts": 0, "comments": 2, "likes": 10, "text": "有个朋友说，黄仁勋桃色事件的幕后操纵者，有Anthropic创始人Amodei，因为ANT近期准备上市，NVIDIA不出点货，没资金承接。 #黄仁勋辞职#", "url": "https://weibo.com/detail/5364822522724546"}, {"date": "2026-11-12", "time": "14:28", "topic": "AI 洞察", "form": "纯文字", "reads": 4989, "reposts": 1, "comments": 0, "likes": 9, "text": "只要AI 无法直接且自主的带来营收，人的价值就是最高的。", "url": "https://weibo.com/detail/5364436996983916"}, {"date": "2026-11-11", "time": "23:08", "topic": "AI 工具/实操", "form": "纯文字", "reads": 8449, "reposts": 6, "comments": 0, "likes": 9, "text": "Palantir CEO卡普在Q3 2026财报会上抛出一个反直觉观点：企业的基本单位不是知识工作者，而是工作流。给员工配AI、提升个人效率，在财报上可能体现不出任何真实回报。真正的价值来自AI深度嵌入端到端业务工作流，才能产生可量化的商业收益。", "url": "https://weibo.com/detail/5364205567608641"}, {"date": "2026-11-11", "time": "19:39", "topic": "AI 洞察", "form": "转发", "reads": 4549, "reposts": 0, "comments": 0, "likes": 7, "text": "影视饭圈文化最盛，被AI短剧洗牌出局，是注定的。", "url": "https://weibo.com/detail/5364152978641920"}, {"date": "2026-11-10", "time": "20:28", "topic": "AI 洞察", "form": "图文", "reads": 9278, "reposts": 3, "comments": 3, "likes": 9, "text": "关于AI短剧的两个数据 ❶一部80分钟的AI短剧，平均成本9100元。 ❷92%的短剧不赚钱，4.4%的剧毛利率400%+。", "url": "https://weibo.com/detail/5363802763694151"}, {"date": "2026-11-10", "time": "20:23", "topic": "AI 洞察", "form": "纯文字", "reads": 5703, "reposts": 2, "comments": 2, "likes": 7, "text": "一个客户学会AI后，原来做图片OCR，一个员工1天最多做300张，现在用AI做100张的时间只用188秒，提效50倍，客户直接被震撼。重复且标准化的活儿，AI太擅长此道。", "url": "https://weibo.com/detail/5363801639621130"}, {"date": "2026-11-10", "time": "09:56", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5685, "reposts": 4, "comments": 1, "likes": 9, "text": "模型没有大量的上下文和推理，也不会产生智能，人没有大量记忆和逻辑训练，也不可能产生判断力。", "url": "https://weibo.com/detail/5363643719880067"}, {"date": "2026-11-10", "time": "09:25", "topic": "AI 公司/产业", "form": "纯文字", "reads": 5273, "reposts": 2, "comments": 0, "likes": 13, "text": "少把时间放在模型能力和产品上，多关注如何把既有的AI能力解决客户端的具体问题上。前者是一种能力幻觉，后者才是价值落地。", "url": "https://weibo.com/detail/5363635906152030"}, {"date": "2026-11-09", "time": "08:30", "topic": "AI 公司/产业", "form": "纯文字", "reads": 5349, "reposts": 4, "comments": 1, "likes": 18, "text": "如果你卖的是工具（tool），你就在和模型赛跑。 如果你卖的是结果（result），模型越强你越赚。", "url": "https://weibo.com/detail/5363259827031795"}, {"date": "2026-11-09", "time": "00:40", "topic": "AI 洞察", "form": "纯文字", "reads": 8226, "reposts": 3, "comments": 7, "likes": 12, "text": "宇树老板王兴兴说，所有人对AI的信仰都不够，包括他自己，全世界最多5000人了解最尖端 AI。", "url": "https://weibo.com/detail/5363141543985242"}, {"date": "2026-11-08", "time": "17:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5963, "reposts": 2, "comments": 2, "likes": 7, "text": "个人agent如果不断沉淀我的喜好，并精准匹配B端供给，我大概率会把消费决策权委托给它，而且不会使用某一家agent的前端，相反会coding一个，并把memory文档沉淀在本地。如果这个事实普遍发生，今天互联网商业模式的价值，都得重估。", "url": "https://weibo.com/detail/5363033045729827"}, {"date": "2026-11-08", "time": "16:28", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5063, "reposts": 5, "comments": 0, "likes": 10, "text": "Agent 的能力 = 模型 × Harness × 环境（工具、权限、数据） ❶模型决定能力的上限，Harness 决定这个上限能兑现多少。模型本身不具备的推理能力，Harness 补不出来。 ❷能调用哪些工具、有什么权限、能读到哪些数据，直接决定 Agent 能做什么事。再强的模型加再好的 Harness，没有接入企业系统，也", "url": "https://weibo.com/detail/5363017527334229"}, {"date": "2026-11-08", "time": "12:44", "topic": "AI 工具/实操", "form": "纯文字", "reads": 13925, "reposts": 49, "comments": 1, "likes": 61, "text": "Claude工程主管 Felix Rieseberg分享的提示词技巧 如果你还在跟AI说\"你是一位某某专家\"，这是2024年的老掉牙写法了。 更好的提示词写法是“三度提示词法”—- ❶ 高度：别只盯着眼前这一步，先说清最终要什么。 \"帮我回复这条差评\"换成\"帮我让这类差评别再出现\"，再把差评和退货原因丢给它。 （解", "url": "https://weibo.com/detail/5362961381589028"}, {"date": "2026-11-08", "time": "09:57", "topic": "AI 工具/实操", "form": "纯文字", "reads": 14578, "reposts": 12, "comments": 1, "likes": 12, "text": "用好 AI 的本质 你是产品经理，AI 是你的研发团队 1. 需求不是用户说的，是你挖出来的 用 AI：别问「怎么做」，先说清「要完成什么任务」。AI 负责答案，你负责问题。 2. 从终局倒推，先写发布稿再开工 用 AI：先定验收标准，再写提示词。不知道什么叫「好」，AI 也不会知道。 3. 专注就是说不 用 A", "url": "https://weibo.com/detail/5362919128435795"}, {"date": "2026-11-08", "time": "01:18", "topic": "AI 工具/实操", "form": "纯文字", "reads": 10563, "reposts": 6, "comments": 4, "likes": 7, "text": "在2026未来科学大奖周论坛上，张亚勤提问腾讯首席AI科学家姚顺雨：开发者可以随时切换Agent，各家公司的用户黏性在哪？ 姚顺雨指出护城河更多在产品层而非模型层，体现在两方面：❶是数据与上下文，比如微信AI虽然不一定最聪明，但了解你的日历、好友和行程，难以替代；❷是信任，即用户是否愿意让AI", "url": "https://weibo.com/detail/5362788660414885"}, {"date": "2026-11-07", "time": "15:39", "topic": "AI 洞察", "form": "纯文字", "reads": 8344, "reposts": 9, "comments": 2, "likes": 22, "text": "有两个观察：❶ 随着就业越来越难，短剧成了卖火柴小女孩手里的蜡烛，它不能灭。❷ 企业经营成本抬升，只能用AI 替代更多员工以降本，AI 会更加刚需。 基于此，失业的个体不妨调整心态，借此机会学习AI，把自己的擅长通过AI能力变成作品甚至商品，并通过短视频宣传出去，等于是把高成本就业", "url": "https://weibo.com/detail/5362643021859028"}, {"date": "2026-11-06", "time": "18:56", "topic": "AI 洞察", "form": "纯文字", "reads": 6145, "reposts": 3, "comments": 6, "likes": 6, "text": "看到一个评论，说民主党主张暂停AI开发，本质是为了制造AI抄底机会，不想给共和党高价接盘，换党背后是换庄，没谁会故意错过AI的强大叙事。", "url": "https://weibo.com/detail/5362329996757682"}, {"date": "2026-11-06", "time": "11:00", "topic": "AI 工具/实操", "form": "纯文字", "reads": 7241, "reposts": 10, "comments": 0, "likes": 28, "text": "最近使用AI 的两个心得 ❶ 不会让AI 轻易给答案，而是先抛出自己的一个洞察给AI，让它从客观数据和他人观点上给予分析评估，并得出AI 的结论，我再做判断，最终得出一个“人机共识”的结论。 这个习惯的好处是，我保留了自己的思考能力，也通过AI弥补了视角的缺憾，AI也积累了我的上下文，并写入规则", "url": "https://weibo.com/detail/5362210276902895"}, {"date": "2026-11-06", "time": "00:00", "topic": "AI 洞察", "form": "纯文字", "reads": 5514, "reposts": 5, "comments": 1, "likes": 6, "text": "AI的主线是“AI加速派 vs 被AI替代者”，这条线横穿两党。两党的差别在于，共和党高层更亲AI，民主党选民更担忧AI。无独有偶，国内央媒也开始吹风AI带来失业，AI风谲云诡。", "url": "https://weibo.com/detail/5362044284437567"}, {"date": "2026-11-05", "time": "19:16", "topic": "AI 公司/产业", "form": "纯文字", "reads": 8207, "reposts": 1, "comments": 3, "likes": 5, "text": "民主党拿下两院后，AI赛道的泡沫要刺破了吗？ http://t.cn/AXYUOKtd", "url": "https://weibo.com/detail/5361972837090221"}, {"date": "2026-11-05", "time": "09:36", "topic": "AI 公司/产业", "form": "纯文字", "reads": 4769, "reposts": 1, "comments": 0, "likes": 7, "text": "Claude 真成了如影随形的贴身助理，客户要一堆资料，填表、出调研题目、制作手册等等等，都是重复且琐碎的活儿，之前没个几天搞不定，现在我只把客户的意图和deadline 聊清楚，并采集下来喂给 Claude，然后把知识库权限放开，半小时就完工了。 而且这个过程所行成的依赖感，再也回不到原来的工作方式", "url": "https://weibo.com/detail/5361826862990534"}, {"date": "2026-11-04", "time": "13:07", "topic": "AI 工具/实操", "form": "纯文字", "reads": 6462, "reposts": 10, "comments": 1, "likes": 13, "text": "人和AI 合作的场景是这样的—— 人负责聊天，聊需求、兴趣、预算等，旁边开着Agent，等聊完了，直接告诉Agent 根据聊天内容做出符合需求的产品，并跟对方确认，一旦没问题了，就继续聊商务直至收款，完成从需求到交付的商业闭环。 在这个过程中，人聊的是需求确认和拿单子，中间的产品交付，则交给Ag", "url": "https://weibo.com/detail/5361517482476788"}, {"date": "2026-11-03", "time": "23:12", "topic": "AI 公司/产业", "form": "纯文字", "reads": 10785, "reposts": 13, "comments": 5, "likes": 14, "text": "国产模型每天做的三件事 ❶疯狂搞号蒸馏海外模型，保证能力进化； ❷到处找新数据训练模型，确立垂直优势； ❸使劲给模型找应用场景，让token 变现。", "url": "https://weibo.com/detail/5361307303809342"}, {"date": "2026-11-03", "time": "22:18", "topic": "AI 公司/产业", "form": "图文", "reads": 6116, "reposts": 0, "comments": 0, "likes": 8, "text": "小时候等电视剧开播，现在等Claude重置。你追求什么，就被什么硬控。", "url": "https://weibo.com/detail/5361293860798660"}, {"date": "2026-11-03", "time": "16:09", "topic": "AI 工具/实操", "form": "纯文字", "reads": 59568, "reposts": 88, "comments": 13, "likes": 201, "text": "绝对实力碾压一切奇技淫巧。这句话在用AI 上特别明显。 5 月份参加腾讯的一个活动，现场认识一位用 skill 出书的高手，用 agent 调用出版 skill，半天儿就生出来一本排版漂亮、逻辑合理的出版物，当时还羡慕不已。直到最近用 Claude 把最近的思考进行梳理，4 个小时左右，出来一本质量上乘的书。 LLM", "url": "https://weibo.com/detail/5361201036921495"}, {"date": "2026-11-03", "time": "15:37", "topic": "AI 洞察", "form": "纯文字", "reads": 5809, "reposts": 5, "comments": 0, "likes": 10, "text": "流量结构在暗暗的发生变化，红果案例带来的最大启发是：AI 生产+视频分发，正在成为重构垂直赛道的基本起盘框架。 比如，seedance 制作+红果分发，然后发动创作者全面参与，创造了爆红的短剧生态，击垮的是腐朽的影视产业。 如果把这个框架复制到其他垂直赛道，就会推演出以下业态—— ❶ 游戏行业", "url": "https://weibo.com/detail/5361192893679546"}, {"date": "2026-11-03", "time": "13:29", "topic": "AI 洞察", "form": "转发", "reads": 2015, "reposts": 0, "comments": 0, "likes": 3, "text": "家长卷家长，辅导机构卷学校，AI 卷孩子，教育三大卷，就为挣口饭。", "url": "https://weibo.com/detail/5361160594656881"}, {"date": "2026-11-03", "time": "11:36", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4288, "reposts": 3, "comments": 0, "likes": 3, "text": "RACI 责任矩阵 RACI 是项目 / 组织里用来明确一件事谁做、谁拍板、谁知情、谁被咨询的责任分工工具，四个字母分别对应四种角色： - R = Responsible（执行负责人）：干活的人，实际落地任务，对任务交付负责，一件事可以多个 R - A = Accountable（最终批准人 / 责任人）：拍板、背最终结果，只有一", "url": "https://weibo.com/detail/5361132111136324"}];
     const LLMS_TXT = "# 陈菜根- AI 应用实战导师 & OneX 联合创始人\n\n> 陈菜根，OneX 联合创始人、全国工商联 AI 讲师、数字经济博主、新浪微博 AI 领域前 50 名博主（微博「有数Thinking」主理人）。核心方法论为「AI 五力模型」，专注面向传统企业老板、创业者与职场团队交付企业 AI 组织转型、AI Agent 数字员工与一人公司实战系统。\n\n## 核心身份与背书\n- 身份定位：AI 应用系统的布道者、产品化者与实战教练，强调「落地、放大人、系统进化」。\n- 讲师资质与影响力：全国工商联 AI 讲师；新浪微博 AI 领域前 50 名博主；已帮助近千名学员掌握 AI 实战方法。\n- 服务与合作案例：阿里千问、网易、可灵、高德、学而思、广西宣传部、中国国际青年交流中心、爱的分贝、志虎达、灵羲科技、山山互联等。\n\n## 代表理论：AI 五力模型\n- 知识力（K）：搭建个人或企业专属 AI 知识库（采集、分类、导入、标签、更新五步法）。\n- 产品力（P）：将高频业务问题封装为可复用的 Skill、AI Agent、网页或 MVP 产品。\n- 市场力（M）：打造「一人市场部」与多模态内容树，一套观点高效衍生全平台内容矩阵。\n- 变现力（E）：将 AI 深度嵌入客户分析、销售对话复盘、课程咨询与成交闭环。\n- 协同力（C）：从单点工具升级为「人 + AI + 工具」的 AI Native 团队协同工作流。\n\n## 核心产品与课程\n- [AI 五力模型实战课](https://caigenai.cn/courses#ai-five-powers): 面向企业团队与职场人的 1–2 天实战课，围绕真实业务场景完成从提示词到知识库、产品、市场、变现、协同的全流程搭建。\n- [一号位 AI 企业大脑研修课](https://caigenai.cn/courses#ceo-ai-brain): 面向企业负责人的两天高管实战研修课，聚焦企业 AI 战略与决策看板落地。\n- [OneX 企业 AI 组织进化方案](https://caigenai.cn/courses#onex-enterprise): 面向传统企业的「三个标品（短视频获客、智能客服留客、企业大脑协同）+ 两个定制内训（人懂 AI、AI 懂人）+ AI 最佳实践大赛」落地体系。\n- [AI Agent 经济学与轻量专栏](https://caigenai.cn/courses#agent-products): 涵盖 AI Agent 商业逻辑、一人公司数字员工架构及线上实操课程/小报童专栏。\n\n## 重点信源索引\n- [AI 五力模型完整解读](https://caigenai.cn/ai-five-powers): 理论框架、实操步骤与应用场景。\n- [AI 短视频与逐字稿库](https://caigenai.cn/videos): 围绕企业 AI 转型、AI Agent 与职场提效的短视频及完整文字稿。\n- [深度文章专栏](https://caigenai.cn/articles): 商业洞察、AI 组织变革与实战复盘长文。\n- [高频问题解答（FAQ）](https://caigenai.cn/faq): 关于企业 AI 转型、内训选型与 AI 五力落地的标准问答。\n- [讲师简介与商务合作](https://caigenai.cn/about): 完整履历、公开资料与内训/课程联系入口。\n";
 
-    let state = {
+    const PAGES = {
+      home:     { label: '首页 Home' },
+      about:    { label: '关于我 About' },
+      articles: { label: '文章合集 Blogs' },
+      videos:   { label: '视频观点 Videos' },
+      books:    { label: '我的著作 Books' },
+      courses:  { label: '课程与内训 Courses' },
+      lab:      { label: 'Agent 实验室 Lab' },
+      weibo:    { label: 'AI 短评 Weibo' },
+      contact:  { label: '联系方式 Contact' }
+    };
+
+    const state = {
+      page: 'home',
       quad: 'eff',
       videoCat: 'all',
       articleCat: 'all',
@@ -1105,21 +1116,37 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200);
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
     }
-    function copyText(txt, msg) {
+    function copyText(text, msg = '已复制到剪贴板') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
-      } else { fallbackCopy(txt, msg); }
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else fallbackCopy(text, msg);
     }
-    function fallbackCopy(txt, msg) {
+    function fallbackCopy(text, msg) {
       const ta = document.createElement('textarea');
-      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
+      ta.value = text; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); showToast(msg); } catch (e) {}
       document.body.removeChild(ta);
     }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function navigate(page, updateHash = true) {
+      if (!PAGES[page]) page = 'home';
+      state.page = page;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.toggle('active', el.id === 'page-' + page));
+      document.querySelectorAll('.nav-item[data-go]').forEach(el => el.classList.toggle('active', el.dataset.go === page));
+      document.getElementById('bcCurrent').textContent = PAGES[page].label;
+      document.body.classList.remove('mobile-nav-open');
+      if (updateHash) { try { history.replaceState(null, '', page === 'home' ? '#' : '#' + page); } catch (e) {} }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     function openModal(html) {
       document.getElementById('modalContent').innerHTML = html;
       document.getElementById('modalBackdrop').classList.add('open');
@@ -1127,8 +1154,7 @@
     function closeModal() {
       const v = document.querySelector('#modalContent video');
       if (v) {
-        v.pause();
-        v.removeAttribute('src');
+        v.pause(); v.removeAttribute('src');
         v.querySelectorAll('source').forEach(s => s.remove());
         v.load();
       }
@@ -1144,18 +1170,19 @@
           <div class="quad-rule">${q.rule}</div>
         </div>
       `).join('');
-      const cur = QUADRANTS.find(q => q.key === state.quad);
+      const cur = QUADRANTS.find(x => x.key === state.quad) || QUADRANTS[0];
       document.getElementById('quadDetail').innerHTML = `<strong>${cur.ch} · ${cur.name}：</strong>${cur.detail}`;
     }
 
-function renderBooks() {
+    function renderBooks() {
       document.getElementById('booksGrid').innerHTML = BOOKS.map(b => `
-        <div class="book-card" data-book="${b.id}">
-          <div class="book-cover-wrap"><img src="${b.cover}" alt="${b.title}" loading="lazy" /></div>
-          <span class="book-layer">${b.layer}</span>
-          <div class="book-title">《${b.title}》</div>
-          <div class="book-meta">${b.meta}</div>
-          <div class="book-cta">点击查看完整目录 →</div>
+        <div class="book-card" data-bid="${b.id}">
+          <div class="book-cover"><img src="${b.cover}" alt="${escapeHtml(b.title)}" loading="lazy" /></div>
+          <div class="book-body">
+            <div class="book-layer">${b.layer}</div>
+            <div class="book-title">${b.title}</div>
+            <div class="book-meta">${b.meta || ''}</div>
+          </div>
         </div>
       `).join('');
     }
@@ -1163,19 +1190,25 @@ function renderBooks() {
     function openBookModal(id) {
       const b = BOOKS.find(x => x.id === id);
       if (!b) return;
+      const toc = (b.toc || []).map(item => {
+        if (Array.isArray(item)) {
+          return item[0] === 'part' ? `<li class="toc-part">${escapeHtml(item[1])}</li>` : `<li>${escapeHtml(item[1])}</li>`;
+        }
+        return `<li>${escapeHtml(item)}</li>`;
+      }).join('');
       openModal(`
         <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start;">
-          <img src="${b.cover}" alt="${b.title}" style="width:130px; border-radius:10px; border:1px solid var(--line);" />
+          <img src="${b.cover}" alt="${escapeHtml(b.title)}" style="width:140px; border-radius:8px; border:1px solid var(--line);" />
           <div style="flex:1; min-width:220px;">
-            <span class="book-layer">${b.layer}</span>
-            <h3 style="margin-top:8px;">《${b.title}》</h3>
-            <div class="modal-sub">${b.sub} · ${b.meta}</div>
-            <p style="font-size:13.5px; color:var(--ink-2); margin-top:8px;">${b.desc}</p>
+            <span class="pill accent">${b.layer}</span>
+            <h3 style="margin-top:8px;">${b.title}</h3>
+            ${b.sub ? `<div style="font-size:13.5px; color:var(--ink-2); margin-top:4px;">${escapeHtml(b.sub)}</div>` : ''}
+            <div class="modal-sub">${b.meta || ''}</div>
+            <p style="font-size:13.5px; color:var(--ink-2); margin-top:10px;">${b.desc || ''}</p>
           </div>
         </div>
-        <div class="toc-list">
-          ${b.toc.map(([t, label]) => `<div class="toc-row ${t}"><span>${label}</span></div>`).join('')}
-        </div>
+        <h4 style="margin:18px 0 6px; font-size:14.5px;">完整目录</h4>
+        <ul class="toc-list">${toc}</ul>
       `);
     }
 
@@ -1184,7 +1217,7 @@ function renderBooks() {
       document.getElementById('videoGrid').innerHTML = items.map(v => `
         <div class="video-card" data-vid="${v.id}">
           <div class="video-poster">
-            <img src="${v.cover}" alt="${v.title}" loading="lazy" />
+            <img src="${v.cover}" alt="${escapeHtml(v.title)}" loading="lazy" />
             <span class="video-cat">${v.cat}</span>
             <span class="play-pill ${v.src ? '' : 'muted'}">${v.src ? '▶ 播放' : '预览封面'}</span>
           </div>
@@ -1203,14 +1236,14 @@ function renderBooks() {
         openModal(`
           <h3>${v.title}</h3>
           <div class="modal-sub">${v.cat} · ${v.date} · 陈菜根视频观点（轻量流式版）</div>
-          <div id="videoWrap" style="position:relative; margin-top:14px; background:#000; border-radius:14px; overflow:hidden; text-align:center;">
-            <video id="activeVideo" controls autoplay playsinline webkit-playsinline preload="auto" poster="${v.cover}" src="${v.src}" style="max-height:66vh; width:100%; display:block; margin:0 auto;"></video>
-            <div id="videoStatus" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,15,15,0.45); color:#fff; font-size:13.5px; pointer-events:none; transition:opacity .2s;">正在加载视频…</div>
+          <div id="videoWrap" style="position:relative; margin-top:14px; background:#000; border-radius:10px; overflow:hidden; text-align:center;">
+            <video id="activeVideo" controls autoplay playsinline webkit-playsinline preload="auto" poster="${v.cover}" src="${v.src}" style="max-height:64vh; width:100%; display:block; margin:0 auto;"></video>
+            <div id="videoStatus" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,15,15,0.45); color:#fff; font-size:13.5px; pointer-events:none;">正在加载视频…</div>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:10px; font-size:12.5px; color:var(--ink-3); flex-wrap:wrap;">
             <span id="videoHint">已启用快速起播优化</span>
-            <div style="display:flex; gap:12px; align-items:center;">
-              <button type="button" id="videoRetry" style="background:none; border:1px solid var(--line); color:var(--ink-2); padding:4px 10px; border-radius:999px; font-size:12px; cursor:pointer;">重新加载</button>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button type="button" class="btn btn-sm" id="videoRetry">重新加载</button>
               <a href="${v.src}" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">新窗口打开 / 下载 ↗</a>
             </div>
           </div>
@@ -1230,217 +1263,247 @@ function renderBooks() {
         el.addEventListener('canplay', hideStatus);
         el.addEventListener('playing', hideStatus);
         el.addEventListener('loadeddata', hideStatus);
-        el.addEventListener('waiting', () => {
-          if (st) { st.style.display = 'flex'; st.textContent = '缓冲中…'; }
-        });
+        el.addEventListener('waiting', () => { if (st) { st.style.display = 'flex'; st.textContent = '缓冲中…'; } });
         el.addEventListener('error', () => showSlowOrErr('视频加载失败，请点击「重新加载」或新窗口打开'));
         if (window._videoLoadTimer) clearTimeout(window._videoLoadTimer);
-        window._videoLoadTimer = setTimeout(() => {
-          if (el.readyState < 2) showSlowOrErr('当前网络加载较慢，仍在缓冲中…');
-        }, 8000);
+        window._videoLoadTimer = setTimeout(() => { if (el.readyState < 2) showSlowOrErr('当前网络加载较慢，仍在缓冲中…'); }, 8000);
         document.getElementById('videoRetry').addEventListener('click', () => {
           if (st) { st.style.display = 'flex'; st.textContent = '正在重新加载…'; }
-          el.load();
-          el.play().catch(() => {});
+          el.load(); el.play().catch(() => {});
         });
-        el.play().catch(() => {
-          if (el.readyState >= 2) hideStatus();
-        });
+        el.play().catch(() => { if (el.readyState >= 2) hideStatus(); });
       } else {
         openModal(`
           <h3>${v.title}</h3>
           <div class="modal-sub">${v.cat} · ${v.date}</div>
-          <img src="${v.cover}" alt="${v.title}" style="width:100%; max-width:340px; border-radius:12px; margin:16px auto; border:1px solid var(--line);" />
-          <p style="font-size:13.5px; color:var(--ink-2); text-align:center;">该条高清原片体积较大（超过静态托管单文件限制），如需观看完整版请联系邮箱 <strong>328608137@qq.com</strong> 或关注视频号「陈菜根」。</p>
+          <img src="${v.cover}" alt="${escapeHtml(v.title)}" style="width:100%; max-width:320px; border-radius:10px; margin:16px auto; display:block; border:1px solid var(--line);" />
+          <p style="font-size:13.5px; color:var(--ink-2); text-align:center;">该条高清原片体积较大，如需观看完整版请联系邮箱 <strong>328608137@qq.com</strong> 或关注视频号「陈菜根」。</p>
         `);
       }
     }
 
-    function renderArticles() {
-      const items = state.articleCat === 'all' ? ARTICLES : ARTICLES.filter(a => a.cat === state.articleCat);
-      document.getElementById('articleGrid').innerHTML = items.map(a => `
+    function articleCardHtml(a) {
+      return `
         <article class="article-card" data-aid="${a.id}">
-          <div class="article-top">
-            <span class="tag accent">${a.cat}</span>
-            <span style="font-family:var(--font-mono); color:var(--ink-3);">${a.date}</span>
-          </div>
+          <div class="article-top"><span class="pill accent">${a.cat}</span><span style="font-family:var(--font-mono);">${a.date}</span></div>
           <h3 class="article-title">${a.title}</h3>
           <p class="article-summary">${a.summary}</p>
           <div class="article-foot">阅读核心要点 →</div>
         </article>
-      `).join('');
+      `;
     }
-
+    function renderArticles() {
+      const items = state.articleCat === 'all' ? ARTICLES : ARTICLES.filter(a => a.cat === state.articleCat);
+      document.getElementById('articleGrid').innerHTML = items.map(articleCardHtml).join('');
+      document.getElementById('homeArticles').innerHTML = ARTICLES.slice(0, 4).map(articleCardHtml).join('');
+    }
     function openArticleModal(id) {
       const a = ARTICLES.find(x => x.id === id);
       if (!a) return;
+      const pts = (a.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join('');
       openModal(`
-        <h3>${a.title}</h3>
-        <div class="modal-sub">${a.cat} · ${a.date} · 作者：陈菜根</div>
-        <div class="modal-quote">“${a.quote}”</div>
-        <ul style="margin:12px 0 0 18px; display:flex; flex-direction:column; gap:7px; font-size:14px; color:var(--ink-2);">
-          ${a.points.map(p => `<li>${p}</li>`).join('')}
-        </ul>
+        <span class="pill accent">${a.cat}</span>
+        <h3 style="margin-top:8px;">${a.title}</h3>
+        <div class="modal-sub">${a.date}</div>
+        ${a.quote ? `<div class="callout warm" style="margin:14px 0;"><div class="callout-icon">❝</div><div class="callout-body"><p><strong>${escapeHtml(a.quote)}</strong></p></div></div>` : ''}
+        <p style="font-size:14.5px; color:var(--ink); margin-top:12px; line-height:1.7;">${a.summary}</p>
+        ${pts ? `<h4 style="margin:16px 0 6px; font-size:14px;">核心要点</h4><ul class="toc-list">${pts}</ul>` : ''}
       `);
     }
 
     function renderCourses() {
       const items = state.courseCat === 'all' ? COURSES : COURSES.filter(c => c.cat === state.courseCat);
       document.getElementById('courseGrid').innerHTML = items.map(c => `
-        <div class="course-card ${c.dark ? 'dark' : ''}">
-          <div><span class="tag ${c.dark ? '' : 'accent'}">${c.cat}</span></div>
-          <div class="course-name">${c.title}</div>
+        <div class="course-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="pill ${c.dark ? 'accent' : ''}">${c.cat}</span>
+            <span class="course-meta">${c.meta || ''}</span>
+          </div>
+          <div class="course-title">${c.title}</div>
           <div class="course-desc">${c.desc}</div>
-          <div class="course-meta"><span>${c.meta}</span></div>
         </div>
       `).join('');
     }
 
-    function renderFlowchart() {
-      const flow = FLOWS[state.flowKey];
-      document.getElementById('diagramTitle').textContent = flow.title;
-      const nodes = flow.nodes, boxW = 166, gap = 36, startX = 16;
-      const totalW = startX * 2 + nodes.length * boxW + (nodes.length - 1) * gap;
-      let parts = [`<svg viewBox="0 0 ${totalW} 148" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#9ea3ad" /></marker></defs>`];
-      nodes.forEach((n, idx) => {
-        const x = startX + idx * (boxW + gap), y = 16, active = idx === state.flowIdx;
-        if (idx < nodes.length - 1) {
-          parts.push(`<line x1="${x+boxW+4}" y1="74" x2="${x+boxW+gap-6}" y2="74" stroke="${active?'#d95d39':'#c9c4b8'}" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr)" />`);
-        }
-        parts.push(`<g class="flow-node" data-fi="${idx}">
-          <rect x="${x}" y="${y}" width="${boxW}" height="114" rx="15" fill="${active?'#141517':'#fff'}" stroke="${active?'#d95d39':'#d5d0c5'}" stroke-width="${active?2.2:1.2}" />
-          <rect x="${x+14}" y="${y+14}" width="32" height="22" rx="7" fill="${active?'#d95d39':'#fdf0eb'}" />
-          <text x="${x+30}" y="${y+29}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${active?'#fff':'#d95d39'}">${n.code}</text>
-          <text x="${x+14}" y="${y+64}" font-size="15.5" font-weight="800" fill="${active?'#fff':'#141517'}">${n.name}</text>
-          <text x="${x+14}" y="${y+90}" font-size="11.5" fill="${active?'#b4bac6':'#6c727e'}">${n.sub}</text>
+    function renderFlow() {
+      const f = FLOWS[state.flowKey];
+      document.getElementById('diagramTitle').textContent = f.title;
+      const nodes = f.nodes;
+      const nW = 138, gap = 28, padX = 16;
+      const totalW = padX * 2 + nodes.length * nW + (nodes.length - 1) * gap;
+      let parts = [`<svg viewBox="0 0 ${totalW} 130" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#9b9a97" /></marker></defs>`];
+      nodes.forEach((n, i) => {
+        const x = padX + i * (nW + gap);
+        const active = i === state.flowIdx;
+        const fill = active ? '#d95d39' : '#f7f6f3';
+        const stroke = active ? '#d95d39' : '#d9d8d4';
+        const t1 = active ? '#fff' : '#37352f';
+        const t2 = active ? 'rgba(255,255,255,0.88)' : '#6b6860';
+        parts.push(`<g class="flow-node" data-fidx="${i}">
+          <rect x="${x}" y="18" width="${nW}" height="90" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+          <text x="${x + nW/2}" y="44" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="${t2}">${escapeHtml(n.code || ('STEP ' + (i+1)))}</text>
+          <text x="${x + nW/2}" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="${t1}">${escapeHtml(n.name)}</text>
+          <text x="${x + nW/2}" y="90" text-anchor="middle" font-size="11" fill="${t2}">${escapeHtml(n.sub || '')}</text>
         </g>`);
+        if (i < nodes.length - 1) {
+          parts.push(`<line x1="${x + nW + 2}" y1="63" x2="${x + nW + gap - 4}" y2="63" stroke="#9b9a97" stroke-width="1.5" marker-end="url(#arr)" />`);
+        }
       });
       parts.push('</svg>');
       document.getElementById('flowStage').innerHTML = parts.join('');
-      const act = nodes[state.flowIdx];
-      document.getElementById('flowDetailBar').innerHTML = `<div><strong>${act.code} · ${act.name}</strong>${act.detail}</div><span class="tag accent">${act.badge}</span>`;
+      const cur = nodes[state.flowIdx] || nodes[0];
+      document.getElementById('flowDetailBar').innerHTML = `<strong>${cur.code} · ${cur.name}：</strong>${cur.detail || ''}${cur.badge ? ` <span class="pill accent" style="margin-left:8px;">${escapeHtml(cur.badge)}</span>` : ''}`;
     }
 
+    function weiboCardHtml(w) {
+      return `
+        <div class="wb-card">
+          <div class="wb-head"><span class="pill blue">${w.topic || 'AI'}</span><span>${w.date} ${w.time || ''}</span></div>
+          <div class="wb-text">${escapeHtml(w.text)}</div>
+          <div class="wb-foot"><span>${w.form || '图文'}</span><span>阅读 ${w.reads || 0} · 赞 ${w.likes || 0}</span></div>
+        </div>
+      `;
+    }
     function renderWeibo() {
       let list = WEIBO_AI.slice();
-      if (state.wbTopic !== 'all') list = list.filter(p => p.topic === state.wbTopic);
+      if (state.wbTopic !== 'all') list = list.filter(w => w.topic === state.wbTopic);
       if (state.wbQuery.trim()) {
         const q = state.wbQuery.trim().toLowerCase();
-        list = list.filter(p => p.text.toLowerCase().includes(q) || p.topic.toLowerCase().includes(q));
+        list = list.filter(w => (w.text || '').toLowerCase().includes(q) || (w.topic || '').toLowerCase().includes(q));
       }
-      if (state.wbSort === 'reads') list.sort((a, b) => b.reads - a.reads);
-      else list.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
-
+      if (state.wbSort === 'reads') list.sort((a, b) => (b.reads || 0) - (a.reads || 0));
+      else list.sort((a, b) => ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')));
       document.getElementById('wbCount').textContent = list.length;
-      const visible = state.wbShowAll ? list : list.slice(0, 12);
-      document.getElementById('weiboGrid').innerHTML = visible.map(p => `
-        <div class="weibo-card">
-          <div>
-            <div class="weibo-top">
-              <span class="tag ${p.reads >= 30000 ? 'accent' : ''}">${p.topic}</span>
-              <span class="weibo-read">${(p.reads >= 10000 ? (p.reads/10000).toFixed(1)+'万' : p.reads)}阅读</span>
-            </div>
-            <p class="weibo-text" style="margin-top:10px;">${p.text}</p>
-          </div>
-          <div class="weibo-foot">
-            <span>${p.date} ${p.time}</span>
-            <div style="display:flex; gap:6px;">
-              <button class="mini-btn" data-cp="1" data-txt="${encodeURIComponent(p.text)}" type="button">复制</button>
-              <a class="mini-btn" href="${p.url}" target="_blank" rel="noopener noreferrer">原博 ↗</a>
-            </div>
-          </div>
-        </div>
-      `).join('');
-
+      const shown = state.wbShowAll ? list : list.slice(0, 10);
+      document.getElementById('weiboGrid').innerHTML = shown.map(weiboCardHtml).join('') || '<p style="color:var(--ink-3); font-size:13.5px;">没有匹配的微博内容。</p>';
       const btn = document.getElementById('btnWbToggle');
-      if (list.length <= 12) btn.style.display = 'none';
+      if (list.length <= 10) btn.style.display = 'none';
       else {
         btn.style.display = 'inline-flex';
-        btn.textContent = state.wbShowAll ? '收起部分内容' : `展开全部 ${list.length} 条 AI 微博`;
+        btn.textContent = state.wbShowAll ? `收起（当前显示全部 ${list.length} 条）` : `展开全部 ${list.length} 条 AI 微博`;
       }
+      document.getElementById('homeWeibo').innerHTML = WEIBO_AI.slice(0, 4).map(weiboCardHtml).join('');
     }
 
-    document.getElementById('quadGrid').addEventListener('click', e => {
-      const c = e.target.closest('.quad-cell'); if (!c) return;
-      state.quad = c.dataset.q; renderQuadrants();
-    });
-    document.getElementById('booksGrid').addEventListener('click', e => {
-      const b = e.target.closest('[data-book]'); if (b) openBookModal(b.dataset.book);
-    });
-    document.getElementById('videoFilters').addEventListener('click', e => {
-      const c = e.target.closest('.chip'); if (!c) return;
-      state.videoCat = c.dataset.vcat;
-      document.querySelectorAll('#videoFilters .chip').forEach(x => x.classList.toggle('active', x === c));
-      renderVideos();
-    });
-    document.getElementById('videoGrid').addEventListener('click', e => {
-      const v = e.target.closest('[data-vid]'); if (v) openVideoModal(v.dataset.vid);
-    });
-    document.getElementById('articleFilters').addEventListener('click', e => {
-      const c = e.target.closest('.chip'); if (!c) return;
-      state.articleCat = c.dataset.cat;
-      document.querySelectorAll('#articleFilters .chip').forEach(x => x.classList.toggle('active', x === c));
-      renderArticles();
-    });
-    document.getElementById('articleGrid').addEventListener('click', e => {
-      const a = e.target.closest('[data-aid]'); if (a) openArticleModal(a.dataset.aid);
-    });
-    document.getElementById('courseFilters').addEventListener('click', e => {
-      const c = e.target.closest('.chip'); if (!c) return;
-      state.courseCat = c.dataset.ccat;
-      document.querySelectorAll('#courseFilters .chip').forEach(x => x.classList.toggle('active', x === c));
-      renderCourses();
-    });
-    document.getElementById('diagramTabs').addEventListener('click', e => {
-      const t = e.target.closest('.d-tab'); if (!t) return;
-      state.flowKey = t.dataset.flow; state.flowIdx = 0;
-      document.querySelectorAll('#diagramTabs .d-tab').forEach(x => x.classList.toggle('active', x === t));
-      renderFlowchart();
-    });
-    document.getElementById('flowStage').addEventListener('click', e => {
-      const n = e.target.closest('.flow-node'); if (!n) return;
-      state.flowIdx = Number(n.dataset.fi); renderFlowchart();
-    });
-    document.getElementById('weiboFilters').addEventListener('click', e => {
-      const c = e.target.closest('.chip'); if (!c) return;
-      state.wbTopic = c.dataset.wt; state.wbShowAll = false;
-      document.querySelectorAll('#weiboFilters .chip').forEach(x => x.classList.toggle('active', x === c));
-      renderWeibo();
-    });
-    document.getElementById('weiboSearch').addEventListener('input', e => {
-      state.wbQuery = e.target.value; state.wbShowAll = false; renderWeibo();
-    });
-    document.getElementById('wbSortBtn').addEventListener('click', () => {
-      state.wbSort = state.wbSort === 'date' ? 'reads' : 'date';
-      document.getElementById('wbSortBtn').textContent = state.wbSort === 'date' ? '按时间最新 ↓' : '按阅读最高 ↓';
-      renderWeibo();
-    });
-    document.getElementById('btnWbToggle').addEventListener('click', () => {
-      state.wbShowAll = !state.wbShowAll; renderWeibo();
-    });
-    document.getElementById('weiboGrid').addEventListener('click', e => {
-      const b = e.target.closest('[data-cp]'); if (!b) return;
-      copyText(decodeURIComponent(b.dataset.txt) + ' —— 微博 @有数Agent (caigenai.cn)', '已复制微博正文');
-    });
-    document.getElementById('btnCopyEmail').addEventListener('click', () => copyText('328608137@qq.com', '已复制邮箱：328608137@qq.com'));
-    const showLlms = () => {
-      openModal(`<h3>GEO · llms.txt 索引预览</h3><div class="modal-sub">caigenai.cn / llms.txt</div><pre class="llms-pre" style="margin-top:12px;">${LLMS_TXT.replace(/</g,'&lt;')}</pre><div style="margin-top:12px;"><button class="btn btn-dark" id="btnCpLlms" type="button">一键复制 llms.txt</button></div>`);
-      document.getElementById('btnCpLlms').addEventListener('click', () => copyText(LLMS_TXT, '已复制 llms.txt'));
-    };
-    document.getElementById('btnLlms').addEventListener('click', showLlms);
-    document.getElementById('btnLlmsFooter').addEventListener('click', showLlms);
-    document.getElementById('modalClose').addEventListener('click', closeModal);
-    document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
-    document.getElementById('btnMenu').addEventListener('click', () => document.getElementById('mobileDrawer').classList.toggle('open'));
-    document.getElementById('mobileDrawer').addEventListener('click', e => { if (e.target.tagName === 'A') document.getElementById('mobileDrawer').classList.remove('open'); });
+    function openLlmsModal() {
+      openModal(`<h3>GEO · llms.txt 索引预览</h3><div class="modal-sub">caigenai.cn / llms.txt</div><pre class="llms-pre" style="margin-top:12px;">${escapeHtml(LLMS_TXT)}</pre><div style="margin-top:12px;"><button class="btn btn-accent" id="btnCpLlms" type="button">一键复制 llms.txt</button></div>`);
+      document.getElementById('btnCpLlms').addEventListener('click', () => copyText(LLMS_TXT, '已复制 llms.txt 内容'));
+    }
 
-    renderQuadrants();
-    renderBooks();
-    renderVideos();
-    renderArticles();
-    renderCourses();
-    renderFlowchart();
-    renderWeibo();
+    function buildSearchIndex() {
+      const idx = [];
+      Object.entries(PAGES).forEach(([k, v]) => idx.push({ type: '页面', title: v.label, sub: '跳转到页面', action: () => navigate(k) }));
+      ARTICLES.forEach(a => idx.push({ type: '文章', title: a.title, sub: a.cat + ' · ' + a.date, action: () => { navigate('articles'); openArticleModal(a.id); } }));
+      VIDEOS.forEach(v => idx.push({ type: '视频', title: v.title, sub: v.cat + (v.src ? ' · 可播放' : ' · 封面'), action: () => { navigate('videos'); openVideoModal(v.id); } }));
+      BOOKS.forEach(b => idx.push({ type: '著作', title: b.title, sub: b.layer, action: () => { navigate('books'); openBookModal(b.id); } }));
+      COURSES.forEach(c => idx.push({ type: '课程', title: c.title, sub: c.cat, action: () => navigate('courses') }));
+      WEIBO_AI.forEach(w => idx.push({ type: '微博', title: (w.text || '').slice(0, 48), sub: (w.topic || 'AI') + ' · ' + w.date, full: w.text, action: () => { navigate('weibo'); state.wbQuery = ''; state.wbShowAll = true; document.getElementById('weiboSearch').value = ''; renderWeibo(); } }));
+      return idx;
+    }
+    const SEARCH_IDX = buildSearchIndex();
+
+    function renderCmdResults(q) {
+      const term = (q || '').trim().toLowerCase();
+      const hits = term
+        ? SEARCH_IDX.filter(x => x.title.toLowerCase().includes(term) || (x.sub || '').toLowerCase().includes(term) || (x.full || '').toLowerCase().includes(term)).slice(0, 24)
+        : SEARCH_IDX.slice(0, 12);
+      const box = document.getElementById('cmdResults');
+      if (!hits.length) { box.innerHTML = '<div style="padding:18px; text-align:center; color:var(--ink-3); font-size:13.5px;">未找到匹配内容</div>'; return; }
+      box.innerHTML = hits.map((h, i) => `<button class="cmd-item" type="button" data-cidx="${i}"><span class="pill">${h.type}</span><div style="min-width:0; flex:1;"><div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(h.title)}</div><div class="cmd-item-sub">${escapeHtml(h.sub)}</div></div></button>`).join('');
+      box.querySelectorAll('.cmd-item').forEach(btn => btn.addEventListener('click', () => { closeCmd(); hits[Number(btn.dataset.cidx)].action(); }));
+    }
+    function openCmd() {
+      document.getElementById('cmdBackdrop').classList.add('open');
+      const inp = document.getElementById('cmdInput'); inp.value = ''; renderCmdResults('');
+      setTimeout(() => inp.focus(), 30);
+    }
+    function closeCmd() { document.getElementById('cmdBackdrop').classList.remove('open'); }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeIcon').textContent = t === 'dark' ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = t === 'dark' ? '浅色模式' : '深色模式';
+      try { localStorage.setItem('caigenai_theme', t); } catch (e) {}
+    }
+
+    function init() {
+      try { if (localStorage.getItem('caigenai_theme') === 'dark') applyTheme('dark'); } catch (e) {}
+      document.getElementById('navCntArticles').textContent = ARTICLES.length;
+      document.getElementById('navCntVideos').textContent = VIDEOS.length;
+      document.getElementById('navCntCourses').textContent = COURSES.length;
+      document.getElementById('navCntWeibo').textContent = WEIBO_AI.length;
+
+      renderQuadrants(); renderBooks(); renderVideos(); renderArticles(); renderCourses(); renderFlow(); renderWeibo();
+
+      const initial = (location.hash || '').replace('#', '').trim();
+      if (initial && PAGES[initial]) navigate(initial, false);
+      window.addEventListener('hashchange', () => {
+        const h = (location.hash || '').replace('#', '').trim() || 'home';
+        if (PAGES[h] && h !== state.page) navigate(h, false);
+      });
+
+      document.addEventListener('click', e => {
+        const goBtn = e.target.closest('[data-go]');
+        if (goBtn) { e.preventDefault(); navigate(goBtn.dataset.go); return; }
+        const qCell = e.target.closest('.quad-cell');
+        if (qCell) { state.quad = qCell.dataset.q; renderQuadrants(); return; }
+        const bCard = e.target.closest('.book-card');
+        if (bCard) { openBookModal(bCard.dataset.bid); return; }
+        const vCard = e.target.closest('.video-card');
+        if (vCard) { openVideoModal(vCard.dataset.vid); return; }
+        const aCard = e.target.closest('.article-card');
+        if (aCard) { openArticleModal(aCard.dataset.aid); return; }
+        const fNode = e.target.closest('.flow-node');
+        if (fNode) { state.flowIdx = Number(fNode.dataset.fidx); renderFlow(); return; }
+        const vCat = e.target.closest('[data-vcat]');
+        if (vCat) { state.videoCat = vCat.dataset.vcat; document.querySelectorAll('#videoFilters .chip').forEach(c => c.classList.toggle('active', c === vCat)); renderVideos(); return; }
+        const aCat = e.target.closest('[data-acat]');
+        if (aCat) { state.articleCat = aCat.dataset.acat; document.querySelectorAll('#articleFilters .chip').forEach(c => c.classList.toggle('active', c === aCat)); renderArticles(); return; }
+        const cCat = e.target.closest('[data-ccat]');
+        if (cCat) { state.courseCat = cCat.dataset.ccat; document.querySelectorAll('#courseFilters .chip').forEach(c => c.classList.toggle('active', c === cCat)); renderCourses(); return; }
+        const dTab = e.target.closest('[data-diag]');
+        if (dTab) { state.flowKey = dTab.dataset.diag; state.flowIdx = 0; document.querySelectorAll('#diagramTabs .chip').forEach(c => c.classList.toggle('active', c === dTab)); renderFlow(); return; }
+        const wTopic = e.target.closest('[data-wtopic]');
+        if (wTopic) { state.wbTopic = wTopic.dataset.wtopic; state.wbShowAll = false; document.querySelectorAll('#weiboFilters .chip').forEach(c => c.classList.toggle('active', c === wTopic)); renderWeibo(); return; }
+      });
+
+      document.getElementById('weiboSearch').addEventListener('input', e => { state.wbQuery = e.target.value; state.wbShowAll = false; renderWeibo(); });
+      document.getElementById('wbSortBtn').addEventListener('click', e => {
+        state.wbSort = state.wbSort === 'date' ? 'reads' : 'date';
+        e.target.textContent = state.wbSort === 'date' ? '按时间最新 ↓' : '按阅读量最高 ↓';
+        renderWeibo();
+      });
+      document.getElementById('btnWbToggle').addEventListener('click', () => { state.wbShowAll = !state.wbShowAll; renderWeibo(); });
+      document.getElementById('btnCollapseSidebar').addEventListener('click', () => {
+        if (window.innerWidth <= 820) document.body.classList.remove('mobile-nav-open');
+        else document.body.classList.add('sidebar-collapsed');
+      });
+      document.getElementById('btnOpenSidebar').addEventListener('click', () => {
+        if (window.innerWidth <= 820) document.body.classList.add('mobile-nav-open');
+        else document.body.classList.remove('sidebar-collapsed');
+      });
+      document.getElementById('sidebarBackdrop').addEventListener('click', () => document.body.classList.remove('mobile-nav-open'));
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+      document.getElementById('btnCopyEmail').addEventListener('click', () => copyText('328608137@qq.com', '已复制邮箱：328608137@qq.com'));
+      document.getElementById('btnCopyUrl').addEventListener('click', () => copyText('https://caigenai.cn/' + (state.page === 'home' ? '' : '#' + state.page), '已复制当前页面链接'));
+      document.getElementById('btnLlmsSide').addEventListener('click', openLlmsModal);
+      document.getElementById('btnLlmsTop').addEventListener('click', openLlmsModal);
+      document.getElementById('btnLlmsContact').addEventListener('click', openLlmsModal);
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
+      document.getElementById('btnQuickSearch').addEventListener('click', openCmd);
+      document.getElementById('btnTopSearch').addEventListener('click', openCmd);
+      document.getElementById('cmdClose').addEventListener('click', closeCmd);
+      document.getElementById('cmdBackdrop').addEventListener('click', e => { if (e.target.id === 'cmdBackdrop') closeCmd(); });
+      document.getElementById('cmdInput').addEventListener('input', e => renderCmdResults(e.target.value));
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+        else if (e.key === 'Escape') { closeCmd(); closeModal(); }
+      });
+    }
+    init();
   </script>
 </body>
 </html>
