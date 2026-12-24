@@ -1,0 +1,29 @@
+name: Submit IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'guides/**'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - 'robots.txt'
+      - '404.html'
+      - 'scripts/indexnow.py'
+  workflow_dispatch: # 手动触发，立即提交全部 URL
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Submit URLs to IndexNow
+        run: python3 scripts/indexnow.py

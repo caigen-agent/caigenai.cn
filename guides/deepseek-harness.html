@@ -11,8 +11,45 @@
   <meta property="og:description" content="基于开源 DeepSeek Harness 打造企业专属白标 Agent：知识库与上下文留在企业本地，1 亿 Token 参考成本约 5 元，兼顾数据安全与低成本落地。" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://caigenai.cn/guides/deepseek-harness.html" />
-  <meta property="og:image" content="https://caigenai.cn/assets/brand/caigenai-og.png" />
-  <style>
+ <meta property="og:image" content="https://caigenai.cn/assets/brand/caigenai-og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://caigenai.cn/#organization",
+        "name": "菜根AI 空间",
+        "alternateName": ["菜根AI", "Caigen's AI Space"],
+        "url": "https://caigenai.cn/",
+        "logo": "https://caigenai.cn/assets/brand/caigenai-og.png",
+        "email": "328608137@qq.com",
+        "sameAs": ["https://github.com/caigen-agent", "https://weibo.com/u/1084081575"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://caigenai.cn/#person",
+        "name": "陈菜根",
+        "alternateName": ["OneX", "有数Agent"],
+        "url": "https://caigenai.cn/",
+        "jobTitle": "企业 AI 组织转型与实战培训讲师",
+        "email": "mailto:328608137@qq.com",
+        "worksFor": { "@id": "https://caigenai.cn/#organization" },
+        "sameAs": ["https://github.com/caigen-agent", "https://weibo.com/u/1084081575"],
+        "knowsAbout": ["企业 AI 转型", "AI 培训", "AI 五力模型", "企业 Agent", "DeepSeek Harness"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://caigenai.cn/guides/deepseek-harness.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "DeepSeek Harness 私有化部署参考成本多少？", "acceptedAnswer": { "@type": "Answer", "text": "基于开源 DeepSeek Harness 私有化部署，知识库与上下文留在企业本地，参考成本约 5 元/亿 Token。实测参考：Claude Harness + DS 4.1 Flash 组合 20 天 10 亿 Token 约 70 元（不算硬件与人工）。" } },
+          { "@type": "Question", "name": "企业白标定制交付包含什么？", "acceptedAnswer": { "@type": "Answer", "text": "企业专属品牌 Logo、应用名称与桌面端封装（配套 dsh-rebrand Skill）；按部门/岗位装配 GMCAEA 六步法上下文与常用 Skill 工作流；配套操作手册与内部团队培训，确保员工日常用得起来。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+ <style>
   :root {
     --bg: #fafaf8; --surface: #ffffff; --ink: #24211e; --ink-2: #57534e;
     --ink-3: #8a857e; --line: #e7e5df; --accent: #b65336; --accent-soft: #f8ede8;
@@ -101,7 +138,7 @@
   </main>
   <footer>
     <span>© 菜根AI 空间 · Caigen's AI Space · 陈菜根（OneX）</span>
-    <span><a href="../">首页</a> · <a href="ai-self-check.html">免费自测</a> · <a href="../llms.txt">AI 索引</a> · 微信：<strong>sagecode</strong></span>
+    <span><a href="../">首页</a> · <a href="ai-self-check.html">免费自测</a> · <a href="enterprise-ai-faq.html">内训 FAQ</a> · <a href="../llms.txt">AI 索引</a> · 微信：<strong>sagecode</strong></span>
   </footer>
 
 </body>

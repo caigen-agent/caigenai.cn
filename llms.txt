@@ -31,5 +31,8 @@
 - 免费 30 秒企业 AI 就绪度自测：https://caigenai.cn/guides/ai-self-check.html
 - 企业 AI 内训方案：https://caigenai.cn/guides/ai-training.html
 - AI 五力模型实战详解：https://caigenai.cn/guides/ai-five-powers.html
+- AI 五力模型 2 天实战课表（12 小时 / 10 个实操任务 / 5 项交付物）：https://caigenai.cn/guides/ai-five-powers-schedule.html
+- 企业 AI 内训常见问题（结论前置 FAQ）：https://caigenai.cn/guides/enterprise-ai-faq.html
+- OneX 3+2+1 方案详解（三个标品 / 两个内训 / 一场大赛）：https://caigenai.cn/guides/onex-321.html
 - 私有化数字员工（DeepSeek Harness）部署指南：https://caigenai.cn/guides/deepseek-harness.html
 - 岗位智能体六步法与 10 个原创 Skill 清单：https://caigenai.cn/guides/gmcaea-skills.html

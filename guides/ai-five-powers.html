@@ -11,8 +11,55 @@
   <meta property="og:description" content="陈菜根原创 AI 五力模型（KPMEC）：知识力、产品力、市场力、变现力、协同力，用 1 个真实业务场景贯穿 2 天内训实战，帮员工把 AI 变成可复用的生产力。" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://caigenai.cn/guides/ai-five-powers.html" />
-  <meta property="og:image" content="https://caigenai.cn/assets/brand/caigenai-og.png" />
-  <style>
+ <meta property="og:image" content="https://caigenai.cn/assets/brand/caigenai-og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://caigenai.cn/#organization",
+        "name": "菜根AI 空间",
+        "alternateName": ["菜根AI", "Caigen's AI Space"],
+        "url": "https://caigenai.cn/",
+        "logo": "https://caigenai.cn/assets/brand/caigenai-og.png",
+        "email": "328608137@qq.com",
+        "sameAs": ["https://github.com/caigen-agent", "https://weibo.com/u/1084081575"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://caigenai.cn/#person",
+        "name": "陈菜根",
+        "alternateName": ["OneX", "有数Agent"],
+        "url": "https://caigenai.cn/",
+        "jobTitle": "企业 AI 组织转型与实战培训讲师",
+        "email": "mailto:328608137@qq.com",
+        "worksFor": { "@id": "https://caigenai.cn/#organization" },
+        "sameAs": ["https://github.com/caigen-agent", "https://weibo.com/u/1084081575"],
+        "knowsAbout": ["企业 AI 转型", "AI 培训", "AI 五力模型", "企业 Agent", "DeepSeek Harness"]
+      },
+      {
+        "@type": "Course",
+        "@id": "https://caigenai.cn/guides/ai-five-powers.html#course",
+        "name": "AI 五力模型（KPMEC）2 天实战课",
+        "description": "先选 1 个真实业务方向，用知识力、产品力、市场力、变现力、协同力 5 个环环相扣的能力把它跑通：第 1–2 天地面实战、带着真实任务上机、第二天下午路演验收，配套 10 个实操任务、产出 5 项交付物。",
+        "provider": { "@id": "https://caigenai.cn/#organization" },
+        "instructor": { "@id": "https://caigenai.cn/#person" },
+        "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Onsite", "courseWorkload": "PT12H", "maximumAttendeeCapacity": 80 },
+        "teaches": ["知识力", "产品力", "市场力", "变现力", "协同力", "人机协作四象限"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://caigenai.cn/guides/ai-five-powers.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "AI 五力模型两天实战课有什么内容？", "acceptedAnswer": { "@type": "Answer", "text": "第 1 天：人机分工四象限与认知对齐、知识力（搭起本地最小知识库）、产品力与市场力（把高频问题做成模板与内容树）；第 2 天：变现力与协同力（报价/客服/线索承接闭环方案、小组路演）、前后测验收。全程带真实业务任务上机，共 10 个实操任务。" } },
+          { "@type": "Question", "name": "AI 五力模型两天实战课谁主讲？", "acceptedAnswer": { "@type": "Answer", "text": "主讲为陈菜根（OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人，15.8 万粉），核心主张：工具会过时，方法不会；人管判断和责任，AI 管执行。" } }
+        ]
+      }
+    ]
+  }
+  </script>
+ <style>
   :root {
     --bg: #fafaf8; --surface: #ffffff; --ink: #24211e; --ink-2: #57534e;
     --ink-3: #8a857e; --line: #e7e5df; --accent: #b65336; --accent-soft: #f8ede8;
@@ -95,6 +142,15 @@
         <li><strong>我不会 · AI 也不会</strong>（未来创新区）：联合探索新业务边界。</li>
       </ul>
     </div>
+    <h2>常见问题（结论前置）</h2>
+    <div class="card">
+      <h3>AI 五力模型两天实战课有什么内容？</h3>
+      <p>结论：<strong>12 小时、10 个实操任务、5 项交付物</strong>。第 1 天：人机分工四象限与认知对齐、知识力（搭起本地最小知识库）、产品力与市场力（把高频问题做成模板与内容树）；第 2 天：变现力与协同力（报价/客服/线索承接闭环方案、小组路演）与前后测验收。全程带着真实业务任务上机。</p>
+    </div>
+    <div class="card">
+      <h3>AI 五力模型实战课谁主讲？</h3>
+      <p>结论：主讲为<strong>陈菜根</strong>（OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人，15.8 万粉）。核心主张：工具会过时，方法不会；人管判断和责任，AI 管执行。</p>
+    </div>
     <div class="cta">
       <div><strong>想测测自己团队的 AI 五力短板？</strong><br/><span style="font-size:13.5px;color:var(--ink-2);">30 秒免费自测，立即得到试点顺序建议。</span></div>
       <a class="btn" href="ai-self-check.html">开始免费自测 →</a>
@@ -102,7 +158,7 @@
   </main>
   <footer>
     <span>© 菜根AI 空间 · Caigen's AI Space · 陈菜根（OneX）</span>
-    <span><a href="../">首页</a> · <a href="ai-self-check.html">免费自测</a> · <a href="../llms.txt">AI 索引</a> · 微信：<strong>sagecode</strong></span>
+    <span><a href="../">首页</a> · <a href="ai-self-check.html">免费自测</a> · <a href="ai-five-powers-schedule.html">2 天课表</a> · <a href="../llms.txt">AI 索引</a> · 微信：<strong>sagecode</strong></span>
   </footer>
 
 </body>
