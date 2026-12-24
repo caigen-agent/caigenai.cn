@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepSeek Harness 企业私有化 Agent 部署指南 — 菜根AI 空间</title>
+  <meta name="description" content="基于开源 DeepSeek Harness 打造企业专属白标 Agent：知识库与上下文留在企业本地，1 亿 Token 参考成本约 5 元，兼顾数据安全与低成本落地。" />
+  <link rel="canonical" href="https://caigenai.cn/guides/deepseek-harness.html" />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=2" />
+  <meta property="og:title" content="DeepSeek Harness 企业私有化 Agent 部署指南" />
+  <meta property="og:description" content="基于开源 DeepSeek Harness 打造企业专属白标 Agent：知识库与上下文留在企业本地，1 亿 Token 参考成本约 5 元，兼顾数据安全与低成本落地。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://caigenai.cn/guides/deepseek-harness.html" />
+  <meta property="og:image" content="https://caigenai.cn/assets/brand/caigenai-og.png" />
+  <style>
+  :root {
+    --bg: #fafaf8; --surface: #ffffff; --ink: #24211e; --ink-2: #57534e;
+    --ink-3: #8a857e; --line: #e7e5df; --accent: #b65336; --accent-soft: #f8ede8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.72; -webkit-font-smoothing: antialiased;
+  }
+  .banner {
+    background: linear-gradient(125deg, #24211e 0%, #3d2c24 52%, #b65336 100%);
+    color: #f7f2ea; padding: 38px 20px 34px; text-align: center;
+  }
+  .banner-nav { max-width: 820px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .banner-nav a { color: rgba(247,242,234,0.88); text-decoration: none; }
+  .banner-nav a:hover { text-decoration: underline; }
+  .banner h1 { margin: 0 auto; max-width: 780px; font-size: clamp(24px, 4vw, 34px); line-height: 1.3; letter-spacing: -0.01em; }
+  .banner p { margin: 10px auto 0; max-width: 680px; font-size: 15px; color: rgba(247,242,234,0.86); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px; margin: 18px 0;
+  }
+  h2 { font-size: 20px; margin: 28px 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: var(--ink-2); }
+  ul, ol { margin: 8px 0 12px; padding-left: 20px; color: var(--ink-2); }
+  li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  th { background: #f3f1ec; color: var(--ink); font-weight: 600; }
+  .cta {
+    background: var(--accent-soft); border: 1px solid rgba(182,83,54,0.28);
+    border-radius: 12px; padding: 20px 24px; margin-top: 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .btn-ghost {
+    display: inline-block; background: #fff; color: var(--ink); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer;
+  }
+  .pill { display: inline-block; font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 2px 9px; border-radius: 99px; font-weight: 600; }
+  footer { max-width: 820px; margin: 0 auto; padding: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer a { color: var(--ink-2); }
+</style>
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-nav">
+      <a href="../">← 返回菜根AI 空间</a>
+      <a href="../#contact">预约诊断 · 微信 sagecode</a>
+    </div>
+    <h1>DeepSeek Harness 私有化部署指南</h1>
+    <p>数据留本地、成本算得清、品牌可白标的企业级 Agent 落地方案。</p>
+  </header>
+  <main>
+    <div class="card">
+      <p>传统企业落地 Agent 最大的两道坎：<strong>① 担心核心数据与客户经验喂给公有云</strong>；<strong>② 调用重度闭源模型成本太高</strong>。基于开源 <strong>DeepSeek Harness</strong> 私有化部署，把知识库与上下文留在企业本地，参考成本约 <strong>5 元 / 亿 Token</strong>。</p>
+    </div>
+    <h2>主流 Agent 选型实测对比</h2>
+    <table>
+      <thead><tr><th>方案组合</th><th>稳定执行步数</th><th>特点与成本</th><th>适合场景</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Claude Harness + Opus 5.5</strong></td><td>300+ 步</td><td>效果最强、长任务最稳</td><td>重度研发与复杂分析</td></tr>
+        <tr><td><strong>Claude Harness + DS 4.1 Flash</strong></td><td>100+ 步</td><td>20 天 10 亿 Token 约 70 元</td><td>骨干员工高性价比主力</td></tr>
+        <tr><td><strong>DeepSeek Harness + Flash</strong></td><td>50+ 步</td><td>开源私有化、上下文留本地</td><td>企业定制与数据合规</td></tr>
+        <tr><td><strong>WorkBuddy（鹅厂生态）</strong></td><td>30 步</td><td>合规易上手、生态完善</td><td>全员培训与入门普及</td></tr>
+      </tbody>
+    </table>
+    <div class="card">
+      <h3>白标定制交付内容</h3>
+      <ul>
+        <li>企业专属品牌 Logo、应用名称与桌面端封装（配套 <code>dsh-rebrand</code> Skill）。</li>
+        <li>按部门/岗位装配 GMCAEA 六步法上下文与常用 Skill 工作流。</li>
+        <li>配套操作手册与内部团队培训，确保员工日常用得起来。</li>
+      </ul>
+    </div>
+    <div class="cta">
+      <div><strong>需要给公司评估私有化部署方案？</strong><br/><span style="font-size:13.5px;color:var(--ink-2);">加微信 <strong>sagecode</strong> 备注「私有化部署」，沟通环境与报价。</span></div>
+      <a class="btn" href="../#contact">预约部署沟通 →</a>
+    </div>
+  </main>
+  <footer>
+    <span>© 菜根AI 空间 · Caigen's AI Space · 陈菜根（OneX）</span>
+    <span><a href="../">首页</a> · <a href="ai-self-check.html">免费自测</a> · <a href="../llms.txt">AI 索引</a> · 微信：<strong>sagecode</strong></span>
+  </footer>
+
+</body>
+</html>

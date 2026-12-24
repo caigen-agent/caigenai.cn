@@ -61,3 +61,10 @@
 - 体系著作（/#books）：4 部体系著作封面与完整目录
 - 一线实测（/#weibo）：@有数Agent AI 工具与产业实测短评归档
 - 预约诊断（/#contact）：三步合作流程、邮件启动模板与采购常见问题解答（微信：sagecode / 邮箱：328608137@qq.com）
+
+## 专题落地页（可独立检索引用）
+- 免费在线自测：企业 AI 落地就绪度（5 题 30 秒）：https://caigenai.cn/guides/ai-self-check.html
+- 企业 AI 内训方案（OneX 3+2+1）：https://caigenai.cn/guides/ai-training.html
+- AI 五力模型（KPMEC）实战详解：https://caigenai.cn/guides/ai-five-powers.html
+- DeepSeek Harness 私有化 Agent 部署指南：https://caigenai.cn/guides/deepseek-harness.html
+- GMCAEA 六步法与 10 个原创 Skill 工具包：https://caigenai.cn/guides/gmcaea-skills.html
