@@ -4,58 +4,25 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>页面未找到 — 菜根AI 空间</title>
-  <link rel="stylesheet" href="/assets/site.css" />
+  <title>页面未找到 · 陈菜根</title>
   <script>
     (function () {
-      var p = location.pathname.replace(/\/+$/, '').toLowerCase();
-      var map = {
-        '/about': '/about.html', '/articles': '/insights.html', '/books': '/books.html',
-        '/contact': '/booking.html', '/courses': '/courses.html', '/lab': '/agents.html',
-        '/videos': '/videos.html', '/weibo': '/field-notes.html', '/skills': '/skills.html',
-        '/cases': '/cases.html', '/process': '/process.html', '/content': '/content.html',
-        '/training': '/training.html', '/agents': '/agents.html', '/booking': '/booking.html',
-        '/insights': '/insights.html', '/field-notes': '/field-notes.html', '/field_notes': '/field-notes.html',
-        '/ai-self-check': '/guides/ai-self-check.html', '/ai-training': '/guides/ai-training.html',
-        '/ai-five-powers': '/guides/ai-five-powers.html', '/deepseek-harness': '/guides/deepseek-harness.html',
-        '/gmcaea-skills': '/guides/gmcaea-skills.html'
+      var path = location.pathname.replace(/\/+$/, '').toLowerCase();
+      var sections = {
+        '/about': '#about',
+        '/articles': '#articles',
+        '/books': '#books',
+        '/contact': '#contact',
+        '/courses': '#courses',
+        '/lab': '#lab',
+        '/videos': '#videos',
+        '/weibo': '#weibo'
       };
-      if (map[p]) { location.replace(map[p] + location.search + location.hash); return; }
-      if (p.indexOf('/guides/') === 0 && p.indexOf('.') === -1) { location.replace(p + '.html' + location.search + location.hash); }
+      location.replace('/' + (sections[path] || ''));
     })();
   </script>
 </head>
 <body>
-  <div class="container" style="padding-top:12vh;padding-bottom:12vh;max-width:820px;">
-    <p class="eyebrow">404 · Page not found</p>
-    <h1 style="font-size:clamp(30px,5vw,52px);line-height:1.25;">这一页找不到。<br>可能是地址旧了。</h1>
-    <p class="lead" style="margin-top:16px;">网站刚做过改版：原来的栏目已经拆成独立页面。可以从下面重新开始。</p>
-    <div class="hero-actions" style="margin-top:24px;">
-      <a class="btn btn-accent" href="/booking.html">预约 30 分钟诊断</a>
-      <a class="btn btn-ghost" href="/">回首页</a>
-    </div>
-    <hr class="hr" />
-    <div class="grid-2">
-      <div>
-        <h2 style="font-size:20px;">企业方案</h2>
-        <ul class="check-list">
-          <li><a href="/training.html">企业内训</a></li>
-          <li><a href="/agents.html">数字员工 · 场景定制</a></li>
-          <li><a href="/skills.html">Skill 工具包</a></li>
-          <li><a href="/courses.html">全部 15 门课程</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 style="font-size:20px;">看证据与内容</h2>
-        <ul class="check-list">
-          <li><a href="/cases.html">客户案例</a></li>
-          <li><a href="/process.html">交付流程</a></li>
-          <li><a href="/content.html">内容中心</a></li>
-          <li><a href="/about.html">关于讲师</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="source" style="margin-top:26px;">如果是从旧链接过来的：原来的「方案与课程」在企业内训，「讲师与客户」在客户案例与关于讲师，「预约诊断」在预约页。</p>
-  </div>
+  <p>正在前往 <a href="/">caigenai.cn</a> …</p>
 </body>
 </html>
