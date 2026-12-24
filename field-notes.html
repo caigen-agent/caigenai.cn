@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一线实测｜@有数Agent 的 AI 实测记录 — 菜根AI 空间</title>
+  <meta name="description" content="一线实测：@有数Agent 的 AI 工具与产业实测短评，支持搜索与按主题筛选。" />
+  <meta name="author" content="陈菜根" />
+  <meta name="theme-color" content="#faf7f1" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="菜根AI 空间" />
+  <meta property="og:title" content="一线实测｜@有数Agent 的 AI 实测记录 — 菜根AI 空间" />
+  <meta property="og:description" content="一线实测：@有数Agent 的 AI 工具与产业实测短评，支持搜索与按主题筛选。" />
+  <meta property="og:url" content="https://caigenai.cn/field-notes.html" />
+  <meta property="og:image" content="https://caigenai.cn/assets/og/field-notes.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://caigenai.cn/field-notes.html" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=3" />
+  <link rel="stylesheet" href="assets/site.css?v=1" />
+  <script>
+    (function () {
+      var map = { courses: 'training.html', lab: 'agents.html', skills: 'skills.html', contact: 'booking.html', about: 'about.html', videos: 'videos.html', articles: 'insights.html', books: 'books.html', weibo: 'field-notes.html' };
+      var h = location.hash.replace('#', '');
+      if (map[h]) location.replace(map[h]);
+    })();
+  </script>
+  
+</head>
+<body data-page="field-notes">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="菜根AI 空间 首页">
+        <img class="brand-mark" src="assets/brand/caigens-ai-space-mark.png" alt="" width="32" height="32" />
+        <span class="brand-text"><span class="brand-name">菜根AI 空间</span><span class="brand-en">Caigen's AI Space</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="siteNav" aria-expanded="false">菜单<span class="bars" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-expanded="false">企业方案<span class="caret" aria-hidden="true"></span></button>
+        <div class="nav-panel"><a href="training.html"><strong>企业内训</strong><small>2 天，用真实业务任务验收</small></a><a href="agents.html"><strong>数字员工 · 场景定制</strong><small>从一条重复流程开始试点</small></a><a href="skills.html"><strong>Skill 工具包</strong><small>10 个原创 Skill，¥99 起</small></a><a href="courses.html"><strong>全部课程</strong><small>15 门课程，按采购对象筛选</small></a></div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-expanded="false">客户案例<span class="caret" aria-hidden="true"></span></button>
+        <div class="nav-panel"><a href="cases.html"><strong>客户案例</strong><small>3 份完整案例 + 可披露证据</small></a><a href="process.html"><strong>交付流程</strong><small>三类服务，三种走法</small></a></div>
+      </div>
+      <div class="nav-group is-current">
+        <button class="nav-btn" type="button" aria-expanded="false">内容中心<span class="caret" aria-hidden="true"></span></button>
+        <div class="nav-panel"><a href="content.html"><strong>内容中心</strong><small>算账 · 案例 · 避坑 · 工具</small></a><a href="insights.html"><strong>深度洞察</strong><small>7 篇：AI 经济与组织账</small></a><a href="videos.html"><strong>视频拆解</strong><small>10 条：3 分钟看懂本质</small></a><a href="field-notes.html" aria-current="page"><strong>一线实测</strong><small>@有数Agent 的实测记录</small></a><a href="books.html"><strong>体系著作</strong><small>4 部：四层底层教材</small></a></div>
+      </div>
+      <a class="nav-plain" href="about.html">关于讲师</a>
+      <a class="btn btn-accent header-cta" href="booking.html">预约 30 分钟诊断</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">内容中心 · 一线实测</p>
+    <h1>一线实测：亲自踩过的坑，<br>才配写进实测记录。</h1>
+    <p class="lead">@有数Agent 的 AI 工具与产业实测短评。支持关键词搜索、按主题筛选、按阅读量排序。</p>
+    <div class="page-head-meta"><span id="wbCount">加载中…</span><span>数据每 6 小时自动同步</span></div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="weibo-controls">
+      <div class="filter-bar" id="weiboFilters" style="margin:0;">
+        <button class="chip active" type="button" data-wtopic="all">全部主题</button>
+        <button class="chip" type="button" data-wtopic="AI 公司/产业">AI 公司 / 产业</button>
+        <button class="chip" type="button" data-wtopic="AI 工具/实操">AI 工具 / 实操</button>
+        <button class="chip" type="button" data-wtopic="AI 洞察">AI 洞察</button>
+      </div>
+      <input id="weiboSearch" type="search" placeholder="搜关键词，如 DeepSeek / 成本 / Agent" aria-label="搜索一线实测" />
+      <button class="chip" id="wbSortBtn" type="button">按时间最新 ↓</button>
+    </div>
+    <div class="weibo-grid" id="weiboGrid" style="margin-top:20px;"><p class="muted">正在加载一线实测…</p></div>
+    <div style="text-align:center; margin-top:18px;"><button class="btn btn-ghost" id="btnWbToggle" type="button" style="display:none;">展开全部</button></div>
+    <noscript><p class="muted">需要启用 JavaScript 查看实测。也可以直接访问微博 @有数Agent。</p></noscript>
+    <p class="source" style="margin-top:20px;">相关阅读：<a href="content.html">内容中心</a> · <a href="insights.html">深度洞察</a> · <a href="videos.html">视频拆解</a></p>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="菜根AI 空间 首页">
+            <img class="brand-mark" src="assets/brand/caigens-ai-space-mark-light.png" alt="" width="32" height="32" />
+            <span class="brand-text"><span class="brand-name">菜根AI 空间</span><span class="brand-en">Caigen's AI Space</span></span>
+          </a>
+          <p class="footer-note" style="margin-top:14px;">面向传统企业老板与业务团队。<br>把 AI 变成可验收的业务结果。</p>
+          <p class="footer-note">微信：sagecode<br>邮箱：328608137@qq.com</p>
+        </div>
+        <div>
+          <h3>企业方案</h3>
+          <div class="footer-links">
+            <a href="training.html">企业内训</a>
+            <a href="agents.html">数字员工 · 场景定制</a>
+            <a href="skills.html">Skill 工具包</a>
+            <a href="courses.html">全部 15 门课程</a>
+          </div>
+        </div>
+        <div>
+          <h3>看证据</h3>
+          <div class="footer-links">
+            <a href="cases.html">客户案例</a>
+            <a href="process.html">交付流程</a>
+            <a href="about.html">关于讲师</a>
+            <a href="content.html">内容中心</a>
+            <a href="guides/ai-self-check.html">免费测 AI 就绪度</a>
+          </div>
+        </div>
+        <div>
+          <h3>内容与指南</h3>
+          <div class="footer-links">
+            <a href="insights.html">深度洞察</a>
+            <a href="videos.html">视频拆解</a>
+            <a href="field-notes.html">一线实测</a>
+            <a href="books.html">体系著作</a>
+            <a href="guides/ai-training.html">企业 AI 内训指南</a>
+            <a href="guides/gmcaea-skills.html">GMCAEA 六步法</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 菜根AI 空间 · Caigen's AI Space · caigenai.cn</span>
+        <span>微信：<strong>sagecode</strong> · <a href="booking.html">预约 30 分钟诊断</a> · <a href="llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" aria-live="polite">已复制</div>
+  <div class="site-modal" id="siteModal" role="dialog" aria-modal="true" aria-label="详情">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <script src="assets/site-data.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

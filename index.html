@@ -3,2542 +3,362 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>菜根AI — 传统企业 AI 落地：企业内训、数字员工与私有化工作流 | caigenai.cn</title>
-  <meta name="description" content="传统企业的 AI 落地，从一条能验收的业务流开始。陈菜根 & OneX 提供 2 天企业内训、3 类可交付数字员工与 10 个原创 Skill 工具包，12+ 家企业与机构真实交付，预约 30 分钟免费诊断（微信 sagecode）。" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png?v=2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=2" />
-  <meta property="og:title" content="菜根AI — 传统企业的 AI 落地，从一条能验收的业务流开始" />
-  <meta property="og:description" content="2 天企业内训 / 3 类可交付数字员工 / 1 场最佳实践大赛。12+ 家企业与机构真实交付，预约 30 分钟免费诊断。" />
+  <title>菜根AI 空间｜传统企业的 AI 落地，从一条能验收的业务流开始</title>
+  <meta name="description" content="菜根AI 空间｜面向传统企业的 AI 落地服务：2 天企业内训、数字员工与场景定制、Skill 工具包。3+2+1 方案，12+ 企业与机构交付，先预约 30 分钟诊断。" />
+  <meta name="author" content="陈菜根" />
+  <meta name="theme-color" content="#faf7f1" />
+  <meta property="og:locale" content="zh_CN" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="菜根AI 空间" />
+  <meta property="og:title" content="菜根AI 空间｜传统企业的 AI 落地，从一条能验收的业务流开始" />
+  <meta property="og:description" content="菜根AI 空间｜面向传统企业的 AI 落地服务：2 天企业内训、数字员工与场景定制、Skill 工具包。3+2+1 方案，12+ 企业与机构交付，先预约 30 分钟诊断。" />
   <meta property="og:url" content="https://caigenai.cn/" />
-  <meta property="og:image" content="https://caigenai.cn/assets/brand/caigenai-og.png" />
-  <link rel="canonical" href="https://caigenai.cn/" />
+  <meta property="og:image" content="https://caigenai.cn/assets/og/index.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --surface-soft: #f3efe9;
-      --callout-bg: #f3efe9;
-      --callout-warm: #fbf3df;
-      --callout-accent: #fdf1ec;
-      --ink: #24211e;
-      --ink-2: #5a554e;
-      --ink-3: #8a847b;
-      --line: #e8e3db;
-      --line-strong: #d6cfc4;
-      --accent: #c4512e;
-      --accent-hover: #ad4424;
-      --accent-soft: #fdf1ec;
-      --blue: #236ca8;
-      --blue-soft: #eaf3fa;
-      --nav-h: 64px;
-      --radius: 10px;
-      --shadow-sm: 0 1px 3px rgba(36, 33, 30, 0.05);
-      --shadow-md: 0 14px 36px rgba(36, 33, 30, 0.12);
-      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Helvetica Neue", Arial, sans-serif;
-      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-      --font-calligraphy: "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    html[data-theme="dark"] {
-      --bg: #171614;
-      --surface: #201e1b;
-      --surface-soft: #272420;
-      --callout-bg: #272420;
-      --callout-warm: #332b1c;
-      --callout-accent: #36221b;
-      --ink: rgba(255, 250, 244, 0.92);
-      --ink-2: rgba(255, 250, 244, 0.68);
-      --ink-3: rgba(255, 250, 244, 0.46);
-      --line: rgba(255, 245, 235, 0.1);
-      --line-strong: rgba(255, 245, 235, 0.2);
-      --accent: #e06d4a;
-      --accent-hover: #ea7d5c;
-      --accent-soft: #36221b;
-      --blue: #64a8dc;
-      --blue-soft: #1c2c38;
-      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.55);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 15px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; color: inherit; }
-
-    /* Top Official Navigation */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: var(--nav-h);
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      max-width: 1100px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: none;
-      background: transparent;
-      padding: 6px 4px;
-      cursor: pointer;
-      min-height: 44px;
-    }
-    .brand-logo { width: 28px; height: 28px; border-radius: 6px; flex: 0 0 28px; object-fit: contain; }
-    .logo-on-dark { display: none; }
-    .logo-on-light { display: block; }
-    html[data-theme="dark"] .logo-on-light { display: none; }
-    html[data-theme="dark"] .logo-on-dark { display: block; }
-    .brand-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.18; }
-    .brand-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
-    .brand-sub { font-size: 11px; color: var(--ink-3); font-weight: 500; }
-
-    .main-nav { display: flex; align-items: center; gap: 4px; }
-    .nav-link {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 14.5px;
-      font-weight: 500;
-      padding: 0 14px;
-      height: 40px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease;
-      white-space: nowrap;
-    }
-    .nav-link:hover { background: var(--surface-soft); color: var(--ink); }
-    .nav-link.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-    .icon-action {
-      width: 40px; height: 40px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-2);
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-    .icon-action:hover { background: var(--surface-soft); color: var(--ink); }
-    .icon-action svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-    .nav-cta {
-      height: 40px;
-      padding: 0 16px;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.14s ease, transform 0.12s ease;
-    }
-    .nav-cta:hover { background: var(--accent-hover); }
-
-    .mobile-menu-btn { display: none; }
-
-    /* Mobile Drawer */
-    .mobile-drawer {
-      display: none;
-      position: fixed;
-      top: var(--nav-h);
-      left: 0; right: 0;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      box-shadow: var(--shadow-md);
-      z-index: 48;
-      padding: 12px 18px 18px;
-      flex-direction: column;
-      gap: 6px;
-    }
-    body.mobile-menu-open .mobile-drawer { display: flex; }
-    .mobile-drawer .nav-link {
-      width: 100%;
-      height: 48px;
-      text-align: left;
-      font-size: 15.5px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .mobile-drawer .nav-cta { width: 100%; height: 46px; margin-top: 6px; font-size: 15px; }
-
-    /* Brand Calligraphy Signature Banner (Home only) */
-    .brand-banner {
-      height: 150px;
-      width: 100%;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 24px;
-      background: linear-gradient(125deg, #24211e 0%, #3d2c24 52%, #b65336 100%);
-    }
-    .brand-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-      background-size: 22px 22px;
-      opacity: 0.45;
-    }
-    .brand-banner-quote {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      font-family: var(--font-calligraphy);
-      font-size: clamp(22px, 3vw, 34px);
-      font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: 0.08em;
-      color: #f7f2ea;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
-      max-width: 960px;
-    }
-    .brand-banner-quote .quote-en {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 0.9em;
-      letter-spacing: 0.04em;
-      padding: 0 0.06em;
-    }
-
-    /* Main Container */
-    .page-view { display: none; animation: fadeIn 0.16s ease; }
-    .page-view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .container {
-      max-width: 1040px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-    }
-
-    /* Home Hero */
-    .hero-section {
-      padding: 46px 0 36px;
-      border-bottom: 1px solid var(--line);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .hero-title {
-      margin: 0 0 16px;
-      font-size: clamp(30px, 4.2vw, 44px);
-      line-height: 1.2;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      max-width: 820px;
-    }
-    .hero-desc {
-      margin: 0 0 26px;
-      font-size: 17px;
-      line-height: 1.68;
-      color: var(--ink-2);
-      max-width: 720px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-    .hero-proof-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .proof-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    .proof-num {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-      margin-bottom: 4px;
-    }
-    .proof-text { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
-
-    /* Subpage Clean Header */
-    .sub-header {
-      padding: 40px 0 26px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 32px;
-    }
-    .sub-title {
-      margin: 0 0 10px;
-      font-size: clamp(26px, 3.4vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .sub-desc {
-      margin: 0;
-      font-size: 15.5px;
-      color: var(--ink-2);
-      max-width: 740px;
-      line-height: 1.65;
-    }
-    .sub-anchors {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 8px;
-      font-size: 14.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
-      white-space: nowrap;
-    }
-    .btn:hover { background: var(--surface-soft); border-color: var(--ink-3); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn-sm { min-height: 36px; padding: 0 13px; font-size: 13px; font-weight: 500; }
-    .btn-text {
-      border: none;
-      background: transparent;
-      color: var(--accent);
-      padding: 6px 4px;
-      min-height: 36px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .btn-text:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-    /* Section Heading */
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin: 48px 0 20px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .sec-sub { font-size: 13.5px; color: var(--ink-3); margin-top: 4px; }
-
-    /* Pills & Chips */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      color: var(--ink-2);
-      white-space: nowrap;
-    }
-    .pill.accent {
-      background: var(--accent-soft);
-      border-color: color-mix(in srgb, var(--accent) 26%, transparent);
-      color: var(--accent);
-    }
-    .pill.blue {
-      background: var(--blue-soft);
-      border-color: color-mix(in srgb, var(--blue) 26%, transparent);
-      color: var(--blue);
-    }
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 16px 0 20px;
-    }
-    .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 13.5px;
-      min-height: 36px;
-      padding: 0 13px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .chip:hover { background: var(--surface-soft); color: var(--ink); }
-    .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
-
-    /* Product Line Cards (Home & Solutions) */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .product-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
-    .product-card.featured {
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 38%);
-    }
-    .product-tag { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
-    .product-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; }
-    .product-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
-    .spec-list {
-      margin: 4px 0 0;
-      padding: 12px 0 0;
-      border-top: 1px dashed var(--line-strong);
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--ink-2);
-      flex: 1;
-    }
-    .spec-list li { display: flex; gap: 8px; line-height: 1.5; }
-    .spec-k { color: var(--ink-3); flex: 0 0 58px; font-weight: 500; }
-    .spec-v { color: var(--ink); flex: 1; }
-    .product-foot { padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-
-    /* Full Detailed Offer Cards on Solutions Page */
-    .detail-offer-stack { display: flex; flex-direction: column; gap: 18px; }
-    .detail-offer {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px 26px;
-    }
-    .detail-offer.featured { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-    .detail-offer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-    .detail-offer-title { margin: 6px 0 4px; font-size: 21px; font-weight: 700; }
-    .detail-offer-sub { margin: 0; font-size: 14px; color: var(--ink-2); }
-    .detail-offer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px 20px;
-    }
-    .do-cell { font-size: 13.5px; line-height: 1.6; }
-    .do-label { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 4px; }
-    .do-val { color: var(--ink); }
-
-    /* Case Cards */
-    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .case-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .case-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .case-brand { display: flex; align-items: center; gap: 10px; }
-    .case-brand img { height: 26px; width: auto; max-width: 72px; object-fit: contain; border-radius: 4px; }
-    .case-mono {
-      width: 28px; height: 28px; border-radius: 6px;
-      background: var(--ink); color: var(--bg);
-      font-size: 13px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .case-name { font-size: 16.5px; font-weight: 700; }
-    .case-metric {
-      background: var(--accent-soft);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    .case-rows { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--ink-2); flex: 1; }
-    .case-rows div strong { color: var(--ink); }
-
-    /* Full Case Study Layout (Cases Page) */
-    .case-full-stack { display: flex; flex-direction: column; gap: 22px; }
-    .case-full {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-    .case-full-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
-    }
-    .case-full-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px 24px;
-    }
-    .case-block h4 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
-    .case-block p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
-    .case-evidence {
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      border-left: 3px solid var(--accent);
-      font-size: 13.5px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    /* 3-Column Trust Split */
-    .trust-split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .trust-col {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
-    .trust-col h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
-    .trust-col-sub { font-size: 12.5px; color: var(--ink-3); margin-bottom: 12px; }
-    .trust-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .trust-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      font-size: 12.5px;
-      color: var(--ink-2);
-    }
-    .trust-tag img { height: 16px; width: auto; max-width: 48px; object-fit: contain; }
-
-    /* Process Flow Tabs */
-    .step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-    .step-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-    .step-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .step-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
-
-    /* Courses */
-    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .course-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: pointer;
-      transition: border-color 0.14s ease, transform 0.12s ease;
-    }
-    .course-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .course-card.rep { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-    .course-title { font-size: 15px; font-weight: 700; line-height: 1.4; }
-    .course-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; flex: 1; }
-    .course-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--accent); font-weight: 600; padding-top: 8px; border-top: 1px solid var(--line); }
-
-    /* Tables & Callouts */
-    .callout {
-      background: var(--callout-bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin: 18px 0;
-      font-size: 14px;
-      color: var(--ink-2);
-      line-height: 1.65;
-    }
-    .callout.warm { background: var(--callout-warm); color: var(--ink); }
-    .callout strong { color: var(--ink); }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 14px 0; }
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    table.data-table th {
-      text-align: left; padding: 10px 14px;
-      background: var(--surface-soft); border-bottom: 1px solid var(--line);
-      color: var(--ink-2); font-weight: 600; font-size: 12.5px; white-space: nowrap;
-    }
-    table.data-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    table.data-table tr:last-child td { border-bottom: none; }
-    .td-strong { font-weight: 600; color: var(--ink); }
-    .td-accent { color: var(--accent); font-weight: 600; }
-
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .skill-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .skill-title { font-size: 15.5px; font-weight: 700; }
-    .skill-desc {
-      font-size: 13px; color: var(--ink-2); line-height: 1.58; flex: 1;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .skill-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); }
-    .skill-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
-
-    /* Lab / Agents */
-    .lab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 22px; }
-    .lab-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .lab-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 700; }
-    .lab-title { font-size: 15px; font-weight: 700; }
-    .lab-desc { font-size: 13px; color: var(--ink-2); line-height: 1.58; flex: 1; }
-    .lab-meta { font-size: 12px; color: var(--ink-3); padding-top: 6px; border-top: 1px dashed var(--line); }
-
-    /* Content Hub */
-    .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .article-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .article-card {
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
-      background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 8px;
-      transition: border-color 0.14s ease;
-    }
-    .article-card:hover { border-color: var(--accent); }
-    .article-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-3); gap: 8px; }
-    .article-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
-    .article-summary { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; flex: 1; }
-    .article-foot { font-size: 13px; color: var(--accent); font-weight: 600; }
-
-    .video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-    .video-card {
-      border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-      background: var(--surface); cursor: pointer; display: flex; flex-direction: column;
-      transition: transform 0.12s ease, border-color 0.14s ease;
-    }
-    .video-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .video-poster { position: relative; aspect-ratio: 3 / 4; background: #141517; overflow: hidden; }
-    .video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .video-cat { position: absolute; top: 7px; left: 7px; background: rgba(15, 15, 15, 0.74); color: #fff; font-size: 10.5px; padding: 2px 6px; border-radius: 4px; }
-    .play-pill {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      background: var(--accent); color: #fff; font-size: 11px; font-weight: 600;
-      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
-    }
-    .play-pill.muted { background: rgba(15, 15, 15, 0.74); font-weight: 500; }
-    .video-info { padding: 10px; }
-    .video-title { font-size: 13px; font-weight: 600; line-height: 1.38; margin-bottom: 3px; }
-    .video-date { font-size: 11px; color: var(--ink-3); font-family: var(--font-mono); }
-
-    .books-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .book-card {
-      border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-      background: var(--surface); cursor: pointer; display: flex; flex-direction: column;
-      transition: transform 0.12s ease, border-color 0.14s ease;
-    }
-    .book-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .book-cover { aspect-ratio: 3 / 4; background: var(--surface-soft); overflow: hidden; border-bottom: 1px solid var(--line); }
-    .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .book-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .book-layer { font-size: 11px; color: var(--accent); font-weight: 600; }
-    .book-title { font-size: 14.5px; font-weight: 700; line-height: 1.35; }
-    .book-meta { font-size: 12px; color: var(--ink-3); margin-top: auto; padding-top: 4px; }
-
-    .weibo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .wb-card {
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px;
-      background: var(--surface); display: flex; flex-direction: column; gap: 8px;
-    }
-    .wb-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); font-family: var(--font-mono); }
-    .wb-text { font-size: 13.5px; color: var(--ink); line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
-    .wb-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--ink-3); font-family: var(--font-mono); margin-top: auto; }
-    .search-input {
-      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
-      border-radius: 8px; padding: 0 12px; height: 36px; font-size: 13.5px; min-width: 220px; outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-
-    /* About Quadrants & Props */
-    .props-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14.5px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    .props-table td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .props-table td.prop-k { width: 130px; color: var(--ink-3); font-weight: 500; white-space: nowrap; background: var(--surface-soft); }
-    .props-table tr:last-child td { border-bottom: none; }
-
-    .quad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
-    .quad-cell {
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
-      background: var(--surface); cursor: pointer; transition: all 0.14s ease;
-    }
-    .quad-cell:hover { border-color: var(--line-strong); }
-    .quad-cell.active { border-color: var(--accent); background: var(--accent-soft); }
-    .quad-cell.dark { background: #262320; color: #fff; border-color: #3a3632; }
-    .quad-cell.dark .quad-axis, .quad-cell.dark .quad-rule { color: rgba(255, 255, 255, 0.76); }
-    .quad-cell.dark.active { border-color: var(--accent); background: #38251e; }
-    .quad-badge { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
-    .quad-char {
-      width: 24px; height: 24px; border-radius: 5px; background: var(--accent); color: #fff;
-      font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .quad-axis { font-size: 12px; color: var(--ink-3); margin-top: 6px; font-family: var(--font-mono); }
-    .quad-rule { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
-    .quad-detail { border: 1px solid var(--line); background: var(--surface-soft); border-radius: var(--radius); padding: 14px 16px; font-size: 14px; color: var(--ink-2); }
-
-    /* Interactive Booking Form */
-    .booking-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; align-items: start; }
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .form-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 14px;
-      padding: 10px 12px;
-      outline: none;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); background: var(--surface); }
-    .field textarea { min-height: 82px; resize: vertical; }
-    .preview-box {
-      background: var(--surface-soft);
-      border: 1px dashed var(--line-strong);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: var(--ink);
-      white-space: pre-wrap;
-      margin: 12px 0 16px;
-    }
-    .qr-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      text-align: center;
-    }
-    .qr-card img { width: 170px; height: 170px; object-fit: contain; border-radius: 8px; border: 1px solid var(--line); background: #fff; padding: 6px; }
-    .reply-badge {
-      display: inline-block;
-      margin: 10px 0 14px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    /* FAQ */
-    details.faq-item { border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 10px 0; background: var(--surface); }
-    details.faq-item summary { cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; display: flex; align-items: center; gap: 8px; }
-    details.faq-item summary::before { content: "+"; color: var(--accent); font-weight: 700; width: 16px; }
-    details.faq-item[open] summary::before { content: "−"; }
-    details.faq-item .faq-body { margin-top: 10px; padding-left: 24px; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
-
-    /* CTA Banner */
-    .cta-banner {
-      margin: 40px 0 12px;
-      padding: 24px 26px;
-      border-radius: var(--radius);
-      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
-      background: var(--accent-soft);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .cta-banner-text { flex: 1; min-width: 240px; }
-    .cta-banner-text strong { display: block; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
-    .cta-banner-text span { font-size: 13.5px; color: var(--ink-2); }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--line);
-      background: var(--surface);
-      padding: 28px 24px 36px;
-      margin-top: 24px;
-    }
-    .footer-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .footer-guides {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 13px;
-      color: var(--ink-2);
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-    .footer-guides a:hover { color: var(--accent); text-decoration: underline; }
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--ink-3);
-    }
-
-    /* Modals & Toast */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(15, 15, 15, 0.56);
-      z-index: 80; align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
-      border-radius: 12px; max-width: 740px; width: 100%; max-height: 88vh;
-      overflow-y: auto; padding: 24px 26px; position: relative; box-shadow: var(--shadow-md);
-    }
-    .modal-close {
-      position: absolute; top: 14px; right: 14px; width: 36px; height: 36px;
-      border-radius: 8px; border: 1px solid var(--line); background: var(--surface-soft);
-      cursor: pointer; color: var(--ink-2); font-size: 15px;
-    }
-    .modal-close:hover { color: var(--ink); }
-    .modal-box h3 { margin: 0 42px 0 0; font-size: 20px; line-height: 1.35; }
-    .modal-sub { font-size: 12.5px; color: var(--ink-3); font-family: var(--font-mono); margin-top: 4px; }
-    .toc-list { margin: 12px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
-    .toc-list li { margin-bottom: 5px; }
-    .toc-part { list-style: none; margin: 12px 0 6px -18px; font-weight: 700; color: var(--ink); }
-
-    .cmd-box { max-width: 580px; padding: 0; overflow: hidden; }
-    .cmd-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-    .cmd-input { flex: 1; border: none; background: transparent; font-size: 15px; color: var(--ink); outline: none; }
-    .cmd-results { max-height: 400px; overflow-y: auto; padding: 8px; }
-    .cmd-item {
-      display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
-      border: none; background: transparent; border-radius: 8px; cursor: pointer; text-align: left; font-size: 14px;
-    }
-    .cmd-item:hover { background: var(--surface-soft); }
-    .cmd-item-sub { font-size: 12px; color: var(--ink-3); }
-
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: #24211e; color: #fff; font-size: 13.5px; padding: 9px 18px;
-      border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 100;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .product-grid, .case-grid, .trust-split, .content-grid, .lab-grid, .course-grid { grid-template-columns: repeat(2, 1fr); }
-      .detail-offer-grid, .step-grid { grid-template-columns: repeat(2, 1fr); }
-      .video-grid { grid-template-columns: repeat(3, 1fr); }
-      .books-grid { grid-template-columns: repeat(2, 1fr); }
-      .booking-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 768px) {
-      .nav-inner { padding: 0 14px; }
-      .main-nav { display: none; }
-      .nav-cta.desktop-only { display: none; }
-      .mobile-menu-btn { display: inline-flex; width: 44px; height: 44px; }
-      .icon-action { width: 44px; height: 44px; }
-      .brand-banner { height: 116px; padding: 0 16px; }
-      .brand-banner-quote { font-size: clamp(18px, 5vw, 24px); letter-spacing: 0.05em; }
-      .container { padding: 0 16px 64px; }
-      .hero-section { padding: 28px 0 26px; }
-      .hero-proof-grid, .product-grid, .case-grid, .trust-split, .content-grid,
-      .detail-offer-grid, .case-full-grid, .step-grid, .course-grid,
-      .skills-grid, .lab-grid, .article-list, .weibo-grid, .quad-grid, .form-row-2 {
-        grid-template-columns: 1fr;
-      }
-      .video-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-actions .btn { width: 100%; }
-      .sub-header { padding: 28px 0 20px; }
-    }
-  </style>
+  <link rel="canonical" href="https://caigenai.cn/" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png?v=3" />
+  <link rel="stylesheet" href="assets/site.css?v=1" />
+  <script>
+    (function () {
+      var map = { courses: 'training.html', lab: 'agents.html', skills: 'skills.html', contact: 'booking.html', about: 'about.html', videos: 'videos.html', articles: 'insights.html', books: 'books.html', weibo: 'field-notes.html' };
+      var h = location.hash.replace('#', '');
+      if (map[h]) location.replace(map[h]);
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"菜根AI 空间","alternateName":"Caigen's AI Space","url":"https://caigenai.cn/","description":"面向传统企业的 AI 落地服务：企业内训、数字员工与场景定制、Skill 工具包。","founder":{"@type":"Person","name":"陈菜根"},"areaServed":"CN","email":"328608137@qq.com"}</script>
 </head>
-<body>
+<body data-page="index">
+  <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
-    <div class="nav-inner">
-      <button class="brand-link" type="button" data-go="home" aria-label="返回菜根AI首页">
-        <img class="brand-logo logo-on-light" src="assets/brand/caigens-ai-space-mark.png" alt="菜根AI" />
-        <img class="brand-logo logo-on-dark" src="assets/brand/caigens-ai-space-mark-light.png" alt="菜根AI" />
-        <span class="brand-text">
-          <span class="brand-name">菜根AI</span>
-          <span class="brand-sub">企业 AI 落地 · OneX</span>
-        </span>
-      </button>
-
-      <nav class="main-nav" aria-label="主导航">
-        <button class="nav-link" type="button" data-go="solutions">企业方案</button>
-        <button class="nav-link" type="button" data-go="cases">客户案例</button>
-        <button class="nav-link" type="button" data-go="content">内容中心</button>
-        <button class="nav-link" type="button" data-go="about">关于讲师</button>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="icon-action" id="btnTopSearch" type="button" title="站内搜索 (⌘K)" aria-label="站内搜索">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </button>
-        <button class="icon-action" id="btnThemeToggle" type="button" title="切换深浅模式" aria-label="切换深浅模式">
-          <svg id="themeSvg" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-        </button>
-        <button class="nav-cta desktop-only" type="button" data-go="contact">预约 30 分钟诊断</button>
-        <button class="icon-action mobile-menu-btn" id="btnMobileMenu" type="button" aria-label="打开菜单">
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="菜根AI 空间 首页">
+        <img class="brand-mark" src="assets/brand/caigens-ai-space-mark.png" alt="" width="32" height="32" />
+        <span class="brand-text"><span class="brand-name">菜根AI 空间</span><span class="brand-en">Caigen's AI Space</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="siteNav" aria-expanded="false">菜单<span class="bars" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-expanded="false">企业方案<span class="caret" aria-hidden="true"></span></button>
+        <div class="nav-panel"><a href="training.html"><strong>企业内训</strong><small>2 天，用真实业务任务验收</small></a><a href="agents.html"><strong>数字员工 · 场景定制</strong><small>从一条重复流程开始试点</small></a><a href="skills.html"><strong>Skill 工具包</strong><small>10 个原创 Skill，¥99 起</small></a><a href="courses.html"><strong>全部课程</strong><small>15 门课程，按采购对象筛选</small></a></div>
       </div>
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-expanded="false">客户案例<span class="caret" aria-hidden="true"></span></button>
+        <div class="nav-panel"><a href="cases.html"><strong>客户案例</strong><small>3 份完整案例 + 可披露证据</small></a><a href="process.html"><strong>交付流程</strong><small>三类服务，三种走法</small></a></div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-expanded="false">内容中心<span class="caret" aria-hidden="true"></span></button>
+        <div class="nav-panel"><a href="content.html"><strong>内容中心</strong><small>算账 · 案例 · 避坑 · 工具</small></a><a href="insights.html"><strong>深度洞察</strong><small>7 篇：AI 经济与组织账</small></a><a href="videos.html"><strong>视频拆解</strong><small>10 条：3 分钟看懂本质</small></a><a href="field-notes.html"><strong>一线实测</strong><small>@有数Agent 的实测记录</small></a><a href="books.html"><strong>体系著作</strong><small>4 部：四层底层教材</small></a></div>
+      </div>
+      <a class="nav-plain" href="about.html">关于讲师</a>
+      <a class="btn btn-accent header-cta" href="booking.html">预约 30 分钟诊断</a>
+      </nav>
     </div>
   </header>
-
-  <div class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
-    <button class="nav-link" type="button" data-go="home">首页</button>
-    <button class="nav-link" type="button" data-go="solutions">企业方案</button>
-    <button class="nav-link" type="button" data-go="cases">客户案例</button>
-    <button class="nav-link" type="button" data-go="content">内容中心</button>
-    <button class="nav-link" type="button" data-go="about">关于讲师</button>
-    <button class="nav-cta" type="button" data-go="contact">预约 30 分钟诊断</button>
+  <main id="main">
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <p class="eyebrow">面向传统企业老板与业务团队</p>
+      <h1>传统企业的 AI 落地，<span class="hl">从一条能验收的业务流开始。</span></h1>
+      <p class="hero-sub">2 天企业内训 · 3 类可交付标品 · 1 场最佳实践大赛</p>
+      <p class="hero-helper">先诊断，再选一条最急的业务线；做不出来，不往下签。</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="booking.html">预约 30 分钟诊断</a>
+        <a class="btn btn-ghost" href="cases.html">看客户案例</a>
+      </div>
+      <div class="hero-signature">工具会过时，方法不会。<small>陈菜根 · 菜根AI 空间</small></div>
+    </div>
+    <div class="hero-evidence" aria-label="三条交付证据">
+      <div class="hero-evidence-item">
+        <span class="hero-evidence-num">12+ 家</span>
+        <span class="hero-evidence-label">企业与机构已交付<br>含央企、政务、公益与科技企业</span>
+      </div>
+      <div class="hero-evidence-item">
+        <span class="hero-evidence-num">1,000+ 名</span>
+        <span class="hero-evidence-label">实战学员<br>截至 2026-12 的累计参训</span>
+      </div>
+      <div class="hero-evidence-item">
+        <span class="hero-evidence-num">23 → 21 → 6</span>
+        <span class="hero-evidence-label">爱的分贝二期内训：参训 / 交作业 / 可推广档<br>AI 参考分，待本人与部门确认</span>
+      </div>
+    </div>
+    <a class="hero-evidence-link" href="cases.html">查看三份完整案例与数字口径 →</a>
   </div>
+</section>
 
-  <!-- ==================== 1. 首页 ==================== -->
-  <section class="page-view active" id="page-home">
-    <div class="brand-banner">
-      <span class="brand-banner-quote">工具会过时，方法不会；人管判断和责任，<span class="quote-en">AI</span> 管执行。</span>
+<!-- THREE PRODUCT LINES -->
+<section class="section" aria-labelledby="products-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">企业方案</p>
+        <h2 class="section-title" id="products-title">三条产品线，先选最急的一条。</h2>
+        <p class="lead">不用一次全买。每条线都写清适合谁、交付什么、多久、怎么报价。</p>
+      </div>
+      <a class="text-link" href="process.html">先看交付流程 →</a>
+    </div>
+    <div class="grid-3">
+      <article class="offer-card highlight">
+        <p class="offer-kicker">01 · 企业内训</p>
+        <h3 class="offer-title">2 天，把团队练成能交付结果的人</h3>
+        <p class="offer-desc">用公司自己的业务任务上机，第二天下午带着作品走。</p>
+        <ul class="spec-list">
+          <li><strong>适合谁：</strong>20–80 人的业务团队，老板或业务负责人带队</li>
+          <li><strong>交付物：</strong>岗位工作流、模板、前后测、作品验收</li>
+          <li><strong>周期：</strong>1–2 天集中；3–4 小时高管版</li>
+          <li><strong>报价口径：</strong>按人数 × 天数 × 定制深度；常规数万元起</li>
+        </ul>
+        <a class="offer-link" href="training.html">看企业内训详情 →</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-kicker">02 · 数字员工 · 场景定制</p>
+        <h3 class="offer-title">把一条重复流程，交给能验收的数字同事</h3>
+        <p class="offer-desc">不把 Demo 当交付：先定流程边界，再小范围试点，按约定指标验收。</p>
+        <ul class="spec-list">
+          <li><strong>适合谁：</strong>客服、运营、内容或知识管理有高频重复流程的企业</li>
+          <li><strong>交付物：</strong>流程诊断、岗位设定卡、知识库、Agent 试点、验收表</li>
+          <li><strong>周期：</strong>先 30 分钟诊断；单场景试点 2–4 周</li>
+          <li><strong>报价口径：</strong>按流程数、系统对接与部署方式分阶段报价</li>
+        </ul>
+        <a class="offer-link" href="agents.html">看数字员工方案 →</a>
+      </article>
+      <article class="offer-card">
+        <p class="offer-kicker">03 · Skill 工具包</p>
+        <h3 class="offer-title">把跑通过的方法，装进你的 AI 工具里</h3>
+        <p class="offer-desc">10 个原创 Skill，现买现用；企业内训客户全套免费赠送。</p>
+        <ul class="spec-list">
+          <li><strong>适合谁：</strong>已经在用 AI、想立刻提高一次交付质量的人</li>
+          <li><strong>交付物：</strong>10 个 Skill 安装包、说明与安装指引</li>
+          <li><strong>周期：</strong>微信付款后发送，按说明安装</li>
+          <li><strong>报价口径：</strong>单品 ¥99；全套 ¥399</li>
+        </ul>
+        <a class="offer-link" href="skills.html">看 Skill 工具包 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3+2+1 -->
+<section class="section section-tint" aria-labelledby="stack-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">OneX 3+2+1</p>
+        <h2 class="section-title" id="stack-title">从一次内训，到一套组织能力。</h2>
+      </div>
+      <a class="text-link" href="training.html#solutions">看 3+2+1 怎么组成 →</a>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-num">3</div>
+        <h3>个可交付标品</h3>
+        <ul>
+          <li>短视频获客 Agent</li>
+          <li>智能客服留客 Agent</li>
+          <li>企业大脑与定制 Agent</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <div class="stack-num">2</div>
+        <h3>个定制内训</h3>
+        <ul>
+          <li>人懂 AI：AI 五力模型 2 天实战</li>
+          <li>AI 懂人：岗位 AI 定制与 GMCAEA 六步法</li>
+        </ul>
+      </div>
+      <div class="stack-card">
+        <div class="stack-num">1</div>
+        <h3>场最佳实践大赛</h3>
+        <ul>
+          <li>把个人提效沉淀成公司可复用的标准资产</li>
+          <li>评选标杆、复用推广、90 天路线</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section" id="evidence" aria-labelledby="evidence-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">客户证据</p>
+        <h2 class="section-title" id="evidence-title">能核对的交付，才叫案例。</h2>
+        <p class="lead">每个数字都标了样本、时间和口径；没有授权的客户原话，我们留空，不代写。</p>
+      </div>
+      <a class="text-link" href="cases.html">看全部案例与证据 →</a>
     </div>
 
-    <main class="container">
-      <div class="hero-section">
-        <div class="eyebrow">陈菜根 &amp; OneX · 面向传统企业与业务团队</div>
-        <h1 class="hero-title">传统企业的 AI 落地，从一条能验收的业务流开始</h1>
-        <p class="hero-desc">2 天企业内训 / 3 类可交付数字员工 / 1 场最佳实践大赛 —— 不讲空泛概念，团队带着真实任务上机，现场交出能直接复用的工作流与本地系统。</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
-          <button class="btn" type="button" data-go="cases">看客户案例</button>
-        </div>
+    <div class="case-teaser-grid">
+      <a class="case-teaser" href="cases.html#case-aifenbeibei">
+        <span class="case-teaser-tag">公益组织 · 听障儿童救助 · 2026</span>
+        <h3 class="case-teaser-title">23 人参训，21 份真实作业，6 份可推广</h3>
+        <p class="case-teaser-desc">从广州一期到二期，把 GMCAEA 六步法带进岗位。二期作业按四维评估：可推广 6、达标 9、待补 6、未交 2。</p>
+        <span class="case-teaser-metric">2026-11 二期 · AI 参考分</span>
+        <span class="case-teaser-foot">看完整案例 →</span>
+      </a>
+      <a class="case-teaser" href="cases.html#case-shanshan">
+        <span class="case-teaser-tag">家电家居售后服务 · 2026-06</span>
+        <h3 class="case-teaser-title">一套写进公司业务的人机协作方法论</h3>
+        <p class="case-teaser-desc">12 家直营分公司、2600+ 区县服务网络。现场产出公司版四象限、10 个 AI 办公场景、知识库体系规划。</p>
+        <span class="case-teaser-metric">北京 · 企业 AI 内训</span>
+        <span class="case-teaser-foot">看完整案例 →</span>
+      </a>
+      <a class="case-teaser" href="cases.html#case-lingxi">
+        <span class="case-teaser-tag">深圳 · 实体与电商科技企业 · 2026-09</span>
+        <h3 class="case-teaser-title">2 天 12 小时定制内训，接 12 个月年度陪跑</h3>
+        <p class="case-teaser-desc">20 余人核心团队，覆盖管理、财务、销售、电商、跟单与仓储；现场产出详情页、2027 年度营销预算与生产跟单模板。</p>
+        <span class="case-teaser-metric">12 小时 · 4 次线上复训 · 12 个月</span>
+        <span class="case-teaser-foot">看完整案例 →</span>
+      </a>
+    </div>
 
-        <div class="hero-proof-grid">
-          <div class="proof-item">
-            <div class="proof-num">12+ 家机构真实交付</div>
-            <div class="proof-text">覆盖实体制造、科技、央企政务与全国性公益基金会，含多期复购客户。</div>
-          </div>
-          <div class="proof-item">
-            <div class="proof-num">1,000+ 线下实战学员</div>
-            <div class="proof-text">双师小班教学（上限 80 人），带着公司真任务上机，按作品与前后测验收。</div>
-          </div>
-          <div class="proof-item">
-            <div class="proof-num">数据留本地 · 成本可核</div>
-            <div class="proof-text">支持基于开源框架私有化部署，知识库留企业本地，不把核心资料交给第三方云端。</div>
-          </div>
-        </div>
+    <div class="metric-grid" aria-label="三个数字的口径">
+      <div class="metric-card">
+        <div class="metric-value">约 50×</div>
+        <div class="metric-label">图片 OCR 单场景提效</div>
+        <p class="metric-note"><strong>口径：</strong>改造前 1 名员工 1 天最多 300 张；改造后 100 张 188 秒（约 300 张 9.4 分钟）。按 8 小时/日折算约 51 倍。<br><strong>样本：</strong>2026-11-10 微博实测，单个客户、单个流程。不是普遍承诺。</p>
       </div>
+      <div class="metric-card">
+        <div class="metric-value">5 元 / 亿 Token</div>
+        <div class="metric-label">DeepSeek Harness 私有化参考成本</div>
+        <p class="metric-note"><strong>口径：</strong>2026-12-03 实测原文：企业把 DeepSeek Harness 改成品牌命名的 Agent，1 亿 Token 约 5 元。<br><strong>只含</strong>模型 Token 调用费，不含部署、硬件与人工。</p>
+      </div>
+    </div>
+    <p class="source" style="margin-top:12px;">12+、1,000+ 为截至 2026-12 的累计交付与参训口径，不含生态合作。<a href="cases.html">三份案例的样本与计算过程 →</a></p>
+  </div>
+</section>
 
-      <!-- 三条核心产品线 -->
-      <div class="sec-head">
-        <div>
-          <h2>三条产品线：按企业当下阶段直接选</h2>
-          <div class="sec-sub">先跑通 1–2 个能算清账的试点，再决定是否全面铺开</div>
-        </div>
-        <button class="btn-text" type="button" data-go="solutions">看完整交付清单与课程 →</button>
+<!-- CONTENT -->
+<section class="section section-tint" aria-labelledby="content-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">内容中心</p>
+        <h2 class="section-title" id="content-title">先看这 3 条，够你做一次判断。</h2>
+        <p class="lead">内容按「算账、案例、避坑、工具」组织，不按形式堆。</p>
       </div>
-      <div class="product-grid">
-        <div class="product-card featured">
-          <div class="product-tag">产品线 01 · 全员与业务对齐</div>
-          <h3 class="product-title">企业 AI 定制内训</h3>
-          <p class="product-desc">解决“员工只会聊天、学完不落地”。围绕真实业务场景，两天跑通岗位工作流与本地知识库。</p>
-          <ul class="spec-list">
-            <li><span class="spec-k">适合谁</span><span class="spec-v">30–500 人企业、央企政务及公益机构业务团队</span></li>
-            <li><span class="spec-k">交付物</span><span class="spec-v">真实任务成品、前后测评估表、全套 10 个原创 Skill</span></li>
-            <li><span class="spec-k">周期</span><span class="spec-v">1–2 天线下小班（上限 80 人），可选年度陪跑</span></li>
-            <li><span class="spec-k">报价口径</span><span class="spec-v">1–2 天内训数万元起；含年度陪跑十万元级（可开专票）</span></li>
+      <a class="text-link" href="content.html">进内容中心 →</a>
+    </div>
+    <div class="pick-list">
+      <a class="pick-card" href="insights.html#article-a1">
+        <span class="pick-kicker">算账 · 深度洞察</span>
+        <span class="pick-title">算清 AI 这笔账：红利归谁，代价谁付</span>
+        <span class="pick-desc">技术把蛋糕做大，制度决定谁有刀。管理层先要算对这本账。</span>
+      </a>
+      <a class="pick-card" href="videos.html#video-v1">
+        <span class="pick-kicker">案例 · 视频拆解</span>
+        <span class="pick-title">三个标品两个内训</span>
+        <span class="pick-desc">不到 3 分钟看清 3+2+1 的骨架：从哪开始、怎么组合。</span>
+      </a>
+      <a class="pick-card" href="videos.html#video-v2">
+        <span class="pick-kicker">避坑 · 视频拆解</span>
+        <span class="pick-title">老板用 AI 死守两条规矩</span>
+        <span class="pick-desc">人管判断和责任，AI 管执行。先划清这条线，再谈效率。</span>
+      </a>
+    </div>
+    <p class="source" style="margin-top:16px;">想看更多：<a href="content.html">内容中心（算账 / 案例 / 避坑 / 工具）</a> · <a href="insights.html">深度洞察</a> · <a href="videos.html">视频拆解</a> · <a href="field-notes.html">一线实测</a> · <a href="books.html">体系著作</a> · <a href="guides/ai-self-check.html">免费测 AI 就绪度（30 秒）</a></p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about-strip">
+      <div>
+        <p class="eyebrow">关于讲师</p>
+        <h2 class="section-title" id="about-title">陈菜根：只讲验证过的方法，只交用得起来的系统。</h2>
+        <p class="lead">OneX 联合创始人 · 全国工商联 AI 讲师 · 微博 @有数Agent 主理人（15.8 万粉）。从渠道管理、私域咨询、天使投资到科技媒体，懂商业账，也懂业务怎么落地。</p>
+        <p style="margin-top:20px;"><a class="text-link" href="about.html">了解讲师与方法体系 →</a></p>
+      </div>
+      <div>
+        <div class="stack-card">
+          <p class="offer-kicker">METHOD · 三个可带走的方法</p>
+          <ul class="check-list">
+            <li><strong>AI 五力模型（KPMEC）</strong>：知识力 · 产品力 · 市场力 · 变现力 · 协同力</li>
+            <li><strong>GMCAEA 六步法</strong>：目标 · 记忆 · 上下文 · 工作流 · 评测 · 资产</li>
+            <li><strong>人机协作四象限</strong>：先划清人机分工，再谈提效</li>
           </ul>
-          <div class="product-foot">
-            <button class="btn btn-sm" type="button" data-go="solutions" data-anchor="sol-training">查看内训详情</button>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <div class="product-tag">产品线 02 · 场景与系统交付</div>
-          <h3 class="product-title">数字员工与私有化定制</h3>
-          <p class="product-desc">聚焦三个高刚需标品：短视频获客、智能客服留客、以及数据留本地的私有化企业大脑。</p>
-          <ul class="spec-list">
-            <li><span class="spec-k">适合谁</span><span class="spec-v">有获客/客服痛点，或对数据合规要求高的企业</span></li>
-            <li><span class="spec-k">交付物</span><span class="spec-v">可运行工作流或白标私有化工作台 + 岗位操作规程</span></li>
-            <li><span class="spec-k">周期</span><span class="spec-v">单场景小范围试点 2–4 周，验收后再扩面</span></li>
-            <li><span class="spec-k">报价口径</span><span class="spec-v">按场景复杂度分阶段报价，先试点后推广</span></li>
-          </ul>
-          <div class="product-foot">
-            <button class="btn btn-sm" type="button" data-go="solutions" data-anchor="sol-agents">查看数字员工方案</button>
-          </div>
-        </div>
-
-        <div class="product-card">
-          <div class="product-tag">产品线 03 · 即买即用工具</div>
-          <h3 class="product-title">原创 Skill 工具包</h3>
-          <p class="product-desc">把验证过的方法封装成可复用技能包，覆盖岗位智能体设定、前后测打分、课程研发与内容生产。</p>
-          <ul class="spec-list">
-            <li><span class="spec-k">适合谁</span><span class="spec-v">内部 AI 教练、培训师、内容团队与一线实践者</span></li>
-            <li><span class="spec-k">交付物</span><span class="spec-v">10 个完整技能安装包（含说明与模板），微信直发</span></li>
-            <li><span class="spec-k">周期</span><span class="spec-v">私信确认后当日交付，即装即用</span></li>
-            <li><span class="spec-k">报价口径</span><span class="spec-v"><strong>单品 ¥99 / 全套 10 个 ¥399</strong>（内训客户免费赠）</span></li>
-          </ul>
-          <div class="product-foot">
-            <button class="btn btn-sm" type="button" data-go="solutions" data-anchor="sol-skills">查看全部 10 个 Skill</button>
-          </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <!-- 三个完整交付案例摘要 -->
-      <div class="sec-head">
-        <div>
-          <h2>三个真实付费交付案例</h2>
-          <div class="sec-sub">不拿概念充数，写清行业规模、交付内容与可核验的前后变化</div>
-        </div>
-        <button class="btn-text" type="button" data-go="cases">查看完整案例拆解与交付流程 →</button>
+<!-- FINAL CTA -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>先聊 30 分钟，再决定做不做。</h2>
+        <p>告诉我们行业、人数、城市和一个最想解决的问题。工作日 24 小时内回复。</p>
       </div>
-      <div class="case-grid">
-        <div class="case-card">
-          <div class="case-head">
-            <div class="case-brand">
-              <img src="assets/logos/logo_aifenbei.png" alt="爱的分贝" />
-              <span class="case-name">爱的分贝</span>
-            </div>
-            <span class="pill accent">多期复购</span>
-          </div>
-          <div class="case-metric">财务支出凭单批量生成：约 8 小时/月 → 30–40 分钟，0 轮修改直接打印提交</div>
-          <div class="case-rows">
-            <div><strong>行业与规模：</strong>全国性公益基金会，二期全员进阶内训 23 人参训</div>
-            <div><strong>交付与验收：</strong>21 人提交真实任务作业，6 份达「可推广档」；连续合作一期、二期与组织大脑展示</div>
-          </div>
-          <button class="btn-text" type="button" data-go="cases">看完整交付过程 →</button>
-        </div>
+      <a class="btn btn-light" href="booking.html">预约 30 分钟诊断</a>
+    </div>
+  </div>
+</section>
 
-        <div class="case-card">
-          <div class="case-head">
-            <div class="case-brand">
-              <img src="assets/logos/logo_shanshan.png" alt="山山互联" />
-              <span class="case-name">山山互联</span>
-            </div>
-            <span class="pill">内训 + 大赛</span>
-          </div>
-          <div class="case-metric">40 人 8 组 6 大实操赛道落地，沉淀家电售后知识库与 10 大办公工作流</div>
-          <div class="case-rows">
-            <div><strong>行业与规模：</strong>家电售后与科技服务企业，北京专场 40 名核心员工</div>
-            <div><strong>交付与验收：</strong>公司全额出资 5,000 元奖金池办 AI 技能比拼，四维量化打分，避免学完不动</div>
-          </div>
-          <button class="btn-text" type="button" data-go="cases">看完整交付过程 →</button>
-        </div>
-
-        <div class="case-card">
-          <div class="case-head">
-            <div class="case-brand">
-              <span class="case-mono">灵</span>
-              <span class="case-name">灵羲科技</span>
-            </div>
-            <span class="pill">内训 + 年度陪跑</span>
-          </div>
-          <div class="case-metric">12 小时业务定制内训 + 12 个月年度陪跑（含 4 次复训与一对一答疑）</div>
-          <div class="case-rows">
-            <div><strong>行业与规模：</strong>深圳实体与电商科技企业，管理/财务/销售/电商/跟单/仓储 20 余人</div>
-            <div><strong>交付与验收：</strong>围绕真实商品详情页、年度营销预算与生产跟单流程，现场产出可复用模板</div>
-          </div>
-          <button class="btn-text" type="button" data-go="cases">看完整交付过程 →</button>
-        </div>
-      </div>
-
-      <!-- 三栏分清：付费客户 / 生态伙伴 / 自有品牌 -->
-      <div class="sec-head">
-        <div>
-          <h2>客户、生态伙伴与自有品牌边界清晰</h2>
-          <div class="sec-sub">实事求是区分付费交付客户、平台生态合作与自有发起品牌</div>
-        </div>
-      </div>
-      <div class="trust-split">
-        <div class="trust-col">
-          <h3>付费交付客户</h3>
-          <div class="trust-col-sub">完成内训、工作坊或咨询交付的真实机构</div>
-          <div class="trust-tags">
-            <span class="trust-tag"><img src="assets/logos/logo_aifenbei.png" alt="爱的分贝" />爱的分贝</span>
-            <span class="trust-tag"><img src="assets/logos/logo_shanshan.png" alt="山山互联" />山山互联</span>
-            <span class="trust-tag">灵羲科技</span>
-            <span class="trust-tag">志虎达集团</span>
-            <span class="trust-tag">深圳国际公益学院</span>
-            <span class="trust-tag">中国国际青年交流中心</span>
-            <span class="trust-tag">广西宣传部电影处</span>
-            <span class="trust-tag">中化六建</span>
-            <span class="trust-tag">通州街道办</span>
-          </div>
-        </div>
-        <div class="trust-col">
-          <h3>生态与平台合作</h3>
-          <div class="trust-col-sub">大模型生态共创、工具实战或跨行业活动合作</div>
-          <div class="trust-tags">
-            <span class="trust-tag">阿里千问</span>
-            <span class="trust-tag">网易</span>
-            <span class="trust-tag">可灵</span>
-            <span class="trust-tag">高德地图</span>
-            <span class="trust-tag">学而思</span>
-            <span class="trust-tag">巨东传媒</span>
-          </div>
-        </div>
-        <div class="trust-col">
-          <h3>自有方法与品牌</h3>
-          <div class="trust-col-sub">陈菜根联合发起并长期运营的产品与方法体系</div>
-          <div class="trust-tags">
-            <span class="trust-tag"><img src="assets/logos/logo_onex.png" alt="OneX" />OneX 企业 AI 组织转型</span>
-            <span class="trust-tag">菜根AI（caigenai.cn）</span>
-            <span class="trust-tag">@有数Agent（15.8 万粉）</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 首页精选 3 条促成交内容 -->
-      <div class="sec-head">
-        <div>
-          <h2>拍板前最值得看的 3 条实战内容</h2>
-          <div class="sec-sub">先算清账、避开坑，再决定从哪个部门切入</div>
-        </div>
-        <button class="btn-text" type="button" data-go="content">进入完整内容中心 →</button>
-      </div>
-      <div class="content-grid">
-        <article class="article-card" data-aid="a1">
-          <div class="article-top"><span class="pill accent">算账</span><span>深度洞察</span></div>
-          <h3 class="article-title">算清 AI 这笔账：红利归谁，代价谁付</h3>
-          <p class="article-summary">老板投入预算前必看：技术把蛋糕做大，但组织分工决定谁拿到效率红利。</p>
-          <div class="article-foot">看核心判断要点 →</div>
-        </article>
-        <article class="article-card" data-vid="v1">
-          <div class="article-top"><span class="pill accent">案例</span><span>3 分钟视频 · 可直播</span></div>
-          <h3 class="article-title">三个标品两个内训：传统企业怎么稳步落地</h3>
-          <p class="article-summary">用大白话拆清获客、留客、企业大脑与内训的先后顺序，不花冤枉钱。</p>
-          <div class="article-foot">立即播放视频 →</div>
-        </article>
-        <article class="article-card" data-aid="a3">
-          <div class="article-top"><span class="pill accent">避坑</span><span>深度洞察</span></div>
-          <h3 class="article-title">真正该防的不是封号，是把企业资产留在别人平台</h3>
-          <p class="article-summary">账号只是入口，知识、流程和客户数据必须留在企业自己手里。</p>
-          <div class="article-foot">看四项独立配置 →</div>
-        </article>
-      </div>
-
-      <!-- 首页底部唯一主行动条 -->
-      <div class="cta-banner">
-        <div class="cta-banner-text">
-          <strong>不确定从哪个部门试点、怎么算投入产出？</strong>
-          <span>先花 30 分钟把业务流程聊透，不强推课程。也可先做 <a href="guides/ai-self-check.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">免费 30 秒企业 AI 就绪度自测</a>。</span>
-        </div>
-        <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
-      </div>
-    </main>
-  </section>
-
-  <!-- ==================== 2. 企业方案 ==================== -->
-  <section class="page-view" id="page-solutions">
-    <main class="container">
-      <div class="sub-header">
-        <div class="eyebrow">企业方案 · 交付与报价口径透明</div>
-        <h1 class="sub-title">三条产品线：内训、数字员工与 Skill 工具包</h1>
-        <p class="sub-desc">每条服务写清适合谁、交什么、做多久、怎么报价。所有方案均以真实业务可验收为前提，不卖纯概念课。</p>
-        <div class="sub-anchors">
-          <a class="chip" href="#sol-training" onclick="scrollToId('sol-training');return false;">企业内训</a>
-          <a class="chip" href="#sol-agents" onclick="scrollToId('sol-agents');return false;">数字员工与私有化</a>
-          <a class="chip" href="#sol-skills" onclick="scrollToId('sol-skills');return false;">Skill 工具包</a>
-          <a class="chip" href="#sol-courses" onclick="scrollToId('sol-courses');return false;">代表课与全部课表</a>
-        </div>
-      </div>
-
-      <!-- 三大主线产品完整详情卡 -->
-      <div class="detail-offer-stack">
-        <div class="detail-offer featured" id="sol-training">
-          <div class="detail-offer-head">
-            <div>
-              <span class="pill accent">产品线 01 · 最常作为第一步</span>
-              <h2 class="detail-offer-title">企业 AI 定制内训（人懂 AI × AI 懂人）</h2>
-              <p class="detail-offer-sub">双师现场带队，围绕贵司真实业务任务上机实操，避免“听着激动、回去不动”。</p>
-            </div>
-            <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
-          </div>
-          <div class="detail-offer-grid">
-            <div class="do-cell"><div class="do-label">适合对象</div><div class="do-val">30–500 人实体企业、科技公司、央企政务与公益机构的业务骨干及管理层。</div></div>
-            <div class="do-cell"><div class="do-label">解决的问题</div><div class="do-val">员工停留在简单问答、团队水平参差不齐、好经验散落在个人电脑无法复制。</div></div>
-            <div class="do-cell"><div class="do-label">交付清单</div><div class="do-val">课前岗位调研 + 1–2 天双师实战授课 + 学员真实任务成品 + 前后测评估表 + 全套 10 个原创 Skill 免费赠送 + 可选最佳实践大赛机制。</div></div>
-            <div class="do-cell"><div class="do-label">周期与人数</div><div class="do-val">1–2 天线下小班（建议 20–80 人保证辅导质量）；可选 12 个月年度陪跑（含线上复训与一对一答疑）。</div></div>
-            <div class="do-cell"><div class="do-label">报价口径</div><div class="do-val">常规 1–2 天定制内训<strong>数万元起</strong>；含 12 个月年度陪跑与业务定制项目为<strong>十万元级</strong>（不含讲师差旅，可开具增值税专用发票）。</div></div>
-            <div class="do-cell"><div class="do-label">客户结果</div><div class="do-val">爱的分贝二期 23 人参训交出 21 份真实任务作业，6 份达「可推广档」，财务凭单耗时由 8 小时降至 30–40 分钟。</div></div>
-          </div>
-        </div>
-
-        <div class="detail-offer" id="sol-agents">
-          <div class="detail-offer-head">
-            <div>
-              <span class="pill">产品线 02 · 业务结果与数据合规</span>
-              <h2 class="detail-offer-title">数字员工与私有化场景定制（三个标品）</h2>
-              <p class="detail-offer-sub">聚焦短视频获客、智能客服留客、以及基于开源框架（DeepSeek Harness）的本地私有化企业大脑。</p>
-            </div>
-            <button class="btn" type="button" data-go="contact">沟通试点场景</button>
-          </div>
-          <div class="detail-offer-grid">
-            <div class="do-cell"><div class="do-label">适合对象</div><div class="do-val">希望直接跑通获客/客服环节，或重视数据合规、希望上下文留在企业本地的老板与业务负责人。</div></div>
-            <div class="do-cell"><div class="do-label">解决的问题</div><div class="do-val">短视频断更缺线索、夜间与高峰客服漏单、核心经验随员工离职流失、不敢上传敏感资料到公有云。</div></div>
-            <div class="do-cell"><div class="do-label">交付清单</div><div class="do-val">试点业务流程梳理 + 可运行数字员工/白标私有化工作台 + 本地知识库结构 + 岗位操作规程与验收文档。</div></div>
-            <div class="do-cell"><div class="do-label">周期与人数</div><div class="do-val">单场景小范围试点 <strong>2–4 周</strong>，先在 1 个核心部门（5–30 人）跑通验收，再决定扩面。</div></div>
-            <div class="do-cell"><div class="do-label">报价口径</div><div class="do-val">按场景复杂度与部署范围分阶段报价（先试点后推广）。私有化 API 调用实测：20 天 10 亿 Token 约 70 元，低价通道可低至约 5 元/亿 Token（不含硬件与人工）。</div></div>
-            <div class="do-cell"><div class="do-label">客户结果</div><div class="do-val">已跑通多平台内容流水线、企业白标私有化工作台及 14 个职能 121 个岗位的标准化操作规程。</div></div>
-          </div>
-        </div>
-
-        <div class="detail-offer" id="sol-skills">
-          <div class="detail-offer-head">
-            <div>
-              <span class="pill">产品线 03 · 明码标价即买即用</span>
-              <h2 class="detail-offer-title">原创 Skill 工具包（10 个实战技能）</h2>
-              <p class="detail-offer-sub">把一次跑通的经验封装成随时调用的技能文件，装入支持 SKILL.md 的智能体工具即可复用。</p>
-            </div>
-            <button class="btn" type="button" data-buy="all-bundle" data-btitle="全套 10 个原创 Skill 打包" data-bprice="399">微信扫码买全套 ¥399</button>
-          </div>
-          <div class="detail-offer-grid">
-            <div class="do-cell"><div class="do-label">适合对象</div><div class="do-val">企业内部 AI 教练、培训师、内容/产品团队及希望直接复用成熟工作流的实践者。</div></div>
-            <div class="do-cell"><div class="do-label">解决的问题</div><div class="do-val">每次都要重新写提示词、输出质量不稳定、没有统一的前后测评估与课程开发标准。</div></div>
-            <div class="do-cell"><div class="do-label">交付清单</div><div class="do-val">完整 .zip 安装包（含 SKILL.md、模板文件与使用说明），下单后微信直发。</div></div>
-            <div class="do-cell"><div class="do-label">周期与人数</div><div class="do-val">私信确认后当日发货，个人或团队即装即用。</div></div>
-            <div class="do-cell"><div class="do-label">报价口径</div><div class="do-val"><strong>单品 ¥99 / 全套 10 个打包 ¥399</strong>（立省 ¥591；企业内训客户全套免费赠送）。</div></div>
-            <div class="do-cell"><div class="do-label">下一步</div><div class="do-val">在下方点击任意 Skill 卡片查看文件数与完整说明，按需单买或全套打包。</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 个代表课 + 全部课程清单 -->
-      <div class="sec-head" id="sol-courses">
-        <div>
-          <h2>先看 3 门代表课，再按需查全部 15 门课表</h2>
-          <div class="sec-sub">点击任意课程卡片，可查看课程目标、核心模块与现场交付物</div>
-        </div>
-      </div>
-      <div class="course-grid" id="repCourseGrid"></div>
-
-      <div class="toolbar" style="margin-top:26px;">
-        <div class="filter-bar" id="courseFilters">
-          <button class="chip active" type="button" data-ccat="all">全部 15 门课程</button>
-          <button class="chip" type="button" data-ccat="企业内训">企业内训</button>
-          <button class="chip" type="button" data-ccat="一号位/老板">一号位与老板</button>
-          <button class="chip" type="button" data-ccat="专题与通用">专题与通用</button>
-          <button class="chip" type="button" data-ccat="青少年培训">青少年培训</button>
-        </div>
-        <button class="btn btn-sm" id="btnToggleAllCourses" type="button">展开全部课程</button>
-      </div>
-      <div class="course-grid" id="courseGrid"></div>
-
-      <!-- 数字员工方案与实测数据口径 -->
-      <div class="sec-head">
-        <div>
-          <h2>数字员工落地模块与选型避坑对照</h2>
-          <div class="sec-sub">所有数字均注明测试时间与口径，不拿无样本数字夸大</div>
-        </div>
-      </div>
-      <div class="lab-grid">
-        <div class="lab-card"><div class="lab-num">模块 01 · 获客标品</div><div class="lab-title">短视频多平台获客流水线</div><div class="lab-desc">围绕一个核心业务观点，批量生成口播脚本、封面与多渠道分发内容，接通视频号、抖音、快手与微博。</div><div class="lab-meta">适合：市场部 / 创始人 IP 团队</div></div>
-        <div class="lab-card"><div class="lab-num">模块 02 · 留客标品</div><div class="lab-title">智能客服与需求对齐助手</div><div class="lab-desc">承接高频标准咨询与售前答疑，减少高峰期与夜间漏单，复杂问题平滑转人工兜底。</div><div class="lab-meta">适合：高频咨询的实体与服务企业</div></div>
-        <div class="lab-card"><div class="lab-num">模块 03 · 私有化企业大脑</div><div class="lab-title">白标私有化工作台（DeepSeek Harness）</div><div class="lab-desc">可定制贵司专属 Logo 与应用名，知识库与上下文留在企业本地，兼顾数据安全与调用成本。</div><div class="lab-meta">适合：重视数据合规与资产沉淀的企业</div></div>
-        <div class="lab-card"><div class="lab-num">模块 04 · 岗位规程</div><div class="lab-title">121 个岗位智能体设定卡</div><div class="lab-desc">覆盖 14 个职能、121 个岗位的六步设定规程（GMCAEA），明确目标、记忆、上下文、动作、评测与责任边界。</div><div class="lab-meta">适合：HRD / 部门负责人批量复制</div></div>
-        <div class="lab-card"><div class="lab-num">模块 05 · 咨询诊断</div><div class="lab-title">企业 AI 五力诊断工具</div><div class="lab-desc">输入业务方向与现状，输出知识、产品、市场、变现、协同五维短板与 3–6 个月落地优先级。</div><div class="lab-meta">适合：业务负责人 / 内部教练</div></div>
-        <div class="lab-card"><div class="lab-num">模块 06 · 普及工具</div><div class="lab-title">100 张岗位实践卡与双版本课堂</div><div class="lab-desc">把零散技巧拆解为拿走即用的任务卡，帮助零基础团队快速上手办公、调研与日常管理。</div><div class="lab-meta">适合：全员普及与长尾提效</div></div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>企业高频场景（真实样本对照）</th><th>原有人工做法</th><th>装配 AI 工作流后</th><th>样本与口径说明</th></tr></thead>
-          <tbody>
-            <tr><td class="td-strong">公益财务支出凭单批量生成</td><td>约 8 小时 / 月（手工逐张核对归档）</td><td class="td-accent">30–40 分钟（0 轮修改）</td><td>爱的分贝二期内训财务部实测（2026-12）</td></tr>
-            <tr><td class="td-strong">7 天全渠道内容排期</td><td>4–6 小时 / 天</td><td class="td-accent">约 2 小时 / 周</td><td>OneX 自有内容团队工作流实测（不含拍摄）</td></tr>
-            <tr><td class="td-strong">行业与竞品深度调研初稿</td><td>2–3 天</td><td class="td-accent">1–2 小时</td><td>含结构化信息抓取与人工核验复盘</td></tr>
-            <tr><td class="td-strong">会议纪要与行动项拆解</td><td>1–2 小时</td><td class="td-accent">约 10 分钟</td><td>录音转写 + 固定模板提炼，人做最终确认</td></tr>
-            <tr><td class="td-strong">企业 Agent 选型参考（@有数Agent 实测）</td><td>长任务易中断 / 成本不透明</td><td class="td-accent">20 天 10 亿 Token 约 70 元</td><td>2026-11 实测 Claude Harness + DS Flash；低价通道约 5 元/亿 Token（仅算 API，不含硬件与人工）</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- 10 个原创 Skill 工具包 -->
-      <div class="sec-head">
-        <div>
-          <h2>全部 10 个原创 Skill 工具包</h2>
-          <div class="sec-sub">单品 ¥99 / 全套打包 ¥399（立省 ¥591，企业内训客户全套免费赠送）</div>
-        </div>
-      </div>
-      <div class="toolbar">
-        <div class="filter-bar" id="skillFilters">
-          <button class="chip active" type="button" data-scat="all">全部 Skill</button>
-          <button class="chip" type="button" data-scat="Agent 落地">智能体落地</button>
-          <button class="chip" type="button" data-scat="课程开发">课程开发</button>
-          <button class="chip" type="button" data-scat="内容创作">内容创作</button>
-          <button class="chip" type="button" data-scat="视频制作">视频制作</button>
-          <button class="chip" type="button" data-scat="工具开发">工具开发</button>
-        </div>
-        <span style="font-size:13px; color:var(--ink-3);">当前显示 <strong id="skillCount">10</strong> 个</span>
-      </div>
-      <div class="skills-grid" id="skillsGrid"></div>
-    </main>
-  </section>
-
-  <!-- ==================== 3. 客户案例与交付流程 ==================== -->
-  <section class="page-view" id="page-cases">
-    <main class="container">
-      <div class="sub-header">
-        <div class="eyebrow">客户案例 · 真实交付与可核验证据</div>
-        <h1 class="sub-title">三个完整交付案例，与分类型服务流程</h1>
-        <p class="sub-desc">所有案例均来自真实付费交付，写清行业规模、原有做法、交付内容与前后变化。不做夸大承诺，也明确区分付费客户、生态伙伴与自有品牌。</p>
-      </div>
-
-      <div class="case-full-stack">
-        <!-- 案例 1：爱的分贝 -->
-        <article class="case-full">
-          <div class="case-full-top">
-            <div class="case-brand">
-              <img src="assets/logos/logo_aifenbei.png" alt="爱的分贝" />
-              <div>
-                <div class="case-name">案例 01 · 爱的分贝（全国性公益基金会）</div>
-                <div style="font-size:12.5px; color:var(--ink-3);">合作周期：广州一期 + 2026.11 二期全员进阶内训 + 组织大脑展示 + 2027 初笋学堂</div>
-              </div>
-            </div>
-            <span class="pill accent">多期复购客户</span>
-          </div>
-          <div class="case-full-grid">
-            <div class="case-block">
-              <h4>行业与规模</h4>
-              <p>全国性听障儿童救助公益基金会。二期进阶内训覆盖秘书处、品牌与资源发展部、组织发展部、财务部、项目一部与项目二部，共 23 人参训。</p>
-            </div>
-            <div class="case-block">
-              <h4>原来做法与痛点</h4>
-              <p>财务每月手工逐张填写支出凭单、扫描并按机构批次排序归档，耗时约 1 个工作日（8 小时）；制度修订依赖纯文字条款，缺少可勾选执行的触发清单；各部门数据核对依赖人工翻表。</p>
-            </div>
-            <div class="case-block">
-              <h4>交付内容</h4>
-              <p>课前回收全员岗位卡与真实任务作为前测基准；1 天全员实操装配岗位工作流与机构级知识库，配企业大脑全局演示；课后 1 个月内安排 3 次驻场答疑与全员作业四维打分（准确、修改轮次、对方视角、前后用时）。</p>
-            </div>
-            <div class="case-block">
-              <h4>前后变化（可核验样本）</h4>
-              <p>23 人中 21 人提交作业，6 份达「可推广档」、9 份达「达标档」。其中财务部支出凭单批量生成从约 <strong>8 小时/月缩短至 30–40 分钟</strong>，实现 <strong>0 轮修改</strong>直接打印提交；组织发展部将 11 章纯条款制度升级为含 17 项触发清单与 12 项季度检查的 4 个可落地附件。</p>
-            </div>
-          </div>
-          <div class="case-evidence">
-            <strong>可披露交付证据与复盘口径：</strong>上述数据来自 2026-12-07 留档的《二期内训 AI 作业评估报告》（21 份提交文件原件及四维打分表），其中财务部学员在作业复盘中记录：「把每月重复的处理步骤固化为一套流程图（Skill），每月只需更新明细表即可重复使用」。用时仅采信学员自报与成品核验结果，未交前后用时的 7 人不计入提效统计。
-          </div>
-        </article>
-
-        <!-- 案例 2：山山互联 -->
-        <article class="case-full">
-          <div class="case-full-top">
-            <div class="case-brand">
-              <img src="assets/logos/logo_shanshan.png" alt="山山互联" />
-              <div>
-                <div class="case-name">案例 02 · 山山互联（家电售后与科技服务企业）</div>
-                <div style="font-size:12.5px; color:var(--ink-3);">合作周期：2026.06 北京企业 AI 内训 + 知识库规划 + AI 技能比拼活动</div>
-              </div>
-            </div>
-            <span class="pill">内训 + 知识库 + 大赛</span>
-          </div>
-          <div class="case-full-grid">
-            <div class="case-block">
-              <h4>行业与规模</h4>
-              <p>家电售后服务与科技运营企业，核心业务涉及旺季工单调度、区域配件管理与品牌客户续约。本次北京专场覆盖 40 名核心员工，分为 8 支跨岗实战小组（每组 5 人）。</p>
-            </div>
-            <div class="case-block">
-              <h4>原来做法与痛点</h4>
-              <p>多年积累的售后旺季规律、区域损耗与销售话术沉淀在老员工个人经验中；团队虽有尝试 AI 工具，但缺乏统一的知识库结构和可落地的部门协作机制。</p>
-            </div>
-            <div class="case-block">
-              <h4>交付内容</h4>
-              <p>定制企业级 AI 知识库体系规划（四维框架）、梳理 10 大办公与销售辅导实战场景，并联合设计「AI 技能比拼大赛」——由公司全额出资 5,000 元奖金池、设置 6 大实操赛道与电子大屏实时计分。</p>
-            </div>
-            <div class="case-block">
-              <h4>前后变化</h4>
-              <p>将原本“单向听课”升级为全员正收益的 6 赛道实操比拼（四维度量化评分 + 3 评委取均值 + 后半程追赶机制），现场产出公司及部门知识库规划、销售辅导话术与 10 大办公场景 SOP 模板。</p>
-            </div>
-          </div>
-          <div class="case-evidence">
-            <strong>可披露交付证据与复盘口径：</strong>完整留存《山山互联知识库体系规划》《AI 办公十大场景全流程》《AI 技能比拼活动激励方案 v2.0》等交付件。本项目核心价值在于打通「内训 → 知识库沉淀 → 比赛固化」闭环，解决企业培训后无人持续使用的通病。
-          </div>
-        </article>
-
-        <!-- 案例 3：灵羲科技 -->
-        <article class="case-full">
-          <div class="case-full-top">
-            <div class="case-brand">
-              <span class="case-mono">灵</span>
-              <div>
-                <div class="case-name">案例 03 · 灵羲科技（实体与电商科技企业）</div>
-                <div style="font-size:12.5px; color:var(--ink-3);">合作周期：2026.09 深圳 2 天定制内训（12 小时）+ 12 个月年度陪跑</div>
-              </div>
-            </div>
-            <span class="pill">定制内训 + 年度陪跑</span>
-          </div>
-          <div class="case-full-grid">
-            <div class="case-block">
-              <h4>行业与规模</h4>
-              <p>深圳实体与电商结合型科技企业，参训对象为管理层及财务、销售、电商、生产跟单、仓储等核心业务岗位，共 20 余人。</p>
-            </div>
-            <div class="case-block">
-              <h4>原来做法与痛点</h4>
-              <p>电商图文、种草内容、年度营销预算与生产采购跟单等跨部门任务重度依赖人工，既希望两天内快速跑出实用模板，又担心课后遇到新问题没人带。</p>
-            </div>
-            <div class="case-block">
-              <h4>交付内容</h4>
-              <p>配置 2 位导师上门交付 12 小时业务定制课（首日掌握方法与操作，次日解决岗位真实任务），并配套 12 个月年度陪跑：含 4 次线上复训、全员一对一在线答疑、Skill 与 Agent 共创指导。</p>
-            </div>
-            <div class="case-block">
-              <h4>前后变化</h4>
-              <p>围绕企业真实商品详情页方案、种草推文、年度营销预算与跟单辅助流程完成现场实操，建立从短期集中落地到全年持续复训与共创的服务闭环。</p>
-            </div>
-          </div>
-          <div class="case-evidence">
-            <strong>可披露交付证据与复盘口径：</strong>该项目为真实签约的年度深度陪跑合作（十万元级含税合同），具体商业数据按保密约定脱敏，仅公开岗位覆盖范围、交付形式与周期。
-          </div>
-        </article>
-      </div>
-
-      <!-- 分类型服务流程 -->
-      <div class="sec-head">
-        <div>
-          <h2>服务流程按类型分开：内训与数字员工各走各的验收标准</h2>
-          <div class="sec-sub">不把所有交付都套进同一个模板，每一步明确双方职责与交付物</div>
-        </div>
-        <div class="filter-bar" id="procTabs">
-          <button class="chip active" type="button" data-proc="training">企业内训流程</button>
-          <button class="chip" type="button" data-proc="agent">数字员工定制流程</button>
-        </div>
-      </div>
-      <div class="step-grid" id="procGrid"></div>
-
-      <!-- 完整机构分类名单 -->
-      <div class="sec-head">
-        <div>
-          <h2>更多合作机构与生态边界</h2>
-          <div class="sec-sub">付费客户、生态合作、自有品牌三栏分开列示</div>
-        </div>
-      </div>
-      <div class="trust-split">
-        <div class="trust-col">
-          <h3>付费客户案例（9 家/组）</h3>
-          <div class="trust-col-sub">已交付企业内训、工作坊或专题咨询</div>
-          <div class="trust-tags">
-            <span class="trust-tag">爱的分贝（多期复购）</span>
-            <span class="trust-tag">山山互联（北京）</span>
-            <span class="trust-tag">灵羲科技（深圳）</span>
-            <span class="trust-tag">志虎达集团（合肥）</span>
-            <span class="trust-tag">深圳国际公益学院</span>
-            <span class="trust-tag">中国国际青年交流中心</span>
-            <span class="trust-tag">广西宣传部电影处</span>
-            <span class="trust-tag">中化六建（央企）</span>
-            <span class="trust-tag">通州街道办（政务）</span>
-          </div>
-        </div>
-        <div class="trust-col">
-          <h3>生态与平台合作（6 家）</h3>
-          <div class="trust-col-sub">大模型/多模态生态共创与跨行业交流</div>
-          <div class="trust-tags">
-            <span class="trust-tag">阿里千问</span>
-            <span class="trust-tag">网易</span>
-            <span class="trust-tag">可灵</span>
-            <span class="trust-tag">高德地图</span>
-            <span class="trust-tag">学而思</span>
-            <span class="trust-tag">巨东传媒</span>
-          </div>
-        </div>
-        <div class="trust-col">
-          <h3>自有方法与品牌</h3>
-          <div class="trust-col-sub">陈菜根联合发起并持续迭代的体系</div>
-          <div class="trust-tags">
-            <span class="trust-tag">OneX 企业 AI 组织转型</span>
-            <span class="trust-tag">菜根AI（caigenai.cn）</span>
-            <span class="trust-tag">@有数Agent（微博）</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cta-banner">
-        <div class="cta-banner-text">
-          <strong>想看同行业脱敏大纲或核对贵司适合哪种交付方式？</strong>
-          <span>预约 30 分钟免费诊断，结合贵司人数与业务流程给出可行路径。</span>
-        </div>
-        <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
-      </div>
-    </main>
-  </section>
-
-  <!-- ==================== 4. 内容中心 ==================== -->
-  <section class="page-view" id="page-content">
-    <main class="container">
-      <div class="sub-header">
-        <div class="eyebrow">内容中心 · 按老板决策问题组织</div>
-        <h1 class="sub-title">算账、案例、避坑、工具：一线实战内容库</h1>
-        <p class="sub-desc">先按你关心的问题筛选，也可以按视频、深度文章、86+ 条一线实测与四部体系著作浏览。</p>
-        <div class="sub-anchors" id="contentModeTabs">
-          <button class="chip active" type="button" data-cmode="topic">按决策主题看</button>
-          <button class="chip" type="button" data-cmode="videos">视频拆解</button>
-          <button class="chip" type="button" data-cmode="articles">深度洞察</button>
-          <button class="chip" type="button" data-cmode="weibo">一线实测</button>
-          <button class="chip" type="button" data-cmode="books">体系著作</button>
-        </div>
-      </div>
-
-      <!-- 视图 A：按决策主题（算账 / 案例 / 避坑 / 工具） -->
-      <div id="content-panel-topic">
-        <div class="toolbar">
-          <div class="filter-bar" id="topicFilters">
-            <button class="chip active" type="button" data-ctopic="all">全部主题</button>
-            <button class="chip" type="button" data-ctopic="算账">算账（经济账与 ROI）</button>
-            <button class="chip" type="button" data-ctopic="案例">案例（组织与落地）</button>
-            <button class="chip" type="button" data-ctopic="避坑">避坑（选型与风险）</button>
-            <button class="chip" type="button" data-ctopic="工具">工具（工作流与教材）</button>
-          </div>
-        </div>
-        <div class="article-list" id="topicGrid"></div>
-      </div>
-
-      <!-- 视图 B：视频拆解 -->
-      <div id="content-panel-videos" style="display:none;">
-        <div class="callout">前 5 条核心短视频已优化为轻量流式版，支持页面内秒开即播与拖拽；其余 5 条可预览封面。</div>
-        <div class="toolbar">
-          <div class="filter-bar" id="videoFilters">
-            <button class="chip active" type="button" data-vcat="all">全部视频</button>
-            <button class="chip" type="button" data-vcat="老板用 AI">老板用 AI</button>
-            <button class="chip" type="button" data-vcat="组织创新">组织创新</button>
-            <button class="chip" type="button" data-vcat="AI 方法论">AI 方法论</button>
-            <button class="chip" type="button" data-vcat="财经热点">财经热点</button>
-          </div>
-        </div>
-        <div class="video-grid" id="videoGrid"></div>
-      </div>
-
-      <!-- 视图 C：深度洞察 -->
-      <div id="content-panel-articles" style="display:none;">
-        <div class="toolbar">
-          <div class="filter-bar" id="articleFilters">
-            <button class="chip active" type="button" data-acat="all">全部文章</button>
-            <button class="chip" type="button" data-acat="AI 经济">AI 经济</button>
-            <button class="chip" type="button" data-acat="Agent 架构">智能体架构</button>
-            <button class="chip" type="button" data-acat="人机协同">人机协同</button>
-            <button class="chip" type="button" data-acat="行业趋势">行业趋势</button>
-          </div>
-        </div>
-        <div class="article-list" id="articleGrid"></div>
-      </div>
-
-      <!-- 视图 D：一线实测（微博动态同步） -->
-      <div id="content-panel-weibo" style="display:none;">
-        <div class="callout">来自 <strong>@有数Agent</strong> 的真实付费测试与企业一线踩坑记录，线上自动同步最新动态，当前共 <strong id="wbCount">86</strong> 条。</div>
-        <div class="toolbar">
-          <div class="filter-bar" id="weiboFilters">
-            <button class="chip active" type="button" data-wtopic="all">全部</button>
-            <button class="chip" type="button" data-wtopic="AI 工具/实操">工具与实操</button>
-            <button class="chip" type="button" data-wtopic="AI 公司/产业">公司与产业</button>
-            <button class="chip" type="button" data-wtopic="AI 洞察">方法与洞察</button>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input class="search-input" id="weiboSearch" type="search" placeholder="搜关键词（如 DeepSeek / 成本 / Agent）" />
-            <button class="chip" id="wbSortBtn" type="button">按时间最新 ↓</button>
-          </div>
-        </div>
-        <div class="weibo-grid" id="weiboGrid"></div>
-        <div style="text-align:center; margin-top:20px;"><button class="btn" id="btnWbToggle" type="button">展开全部实测记录</button></div>
-      </div>
-
-      <!-- 视图 E：体系著作 -->
-      <div id="content-panel-books" style="display:none;">
-        <div class="callout">覆盖青少年、个人、岗位、组织四个层次的四部底层教材，点击封面可查看完整章节目录。</div>
-        <div class="books-grid" id="booksGrid"></div>
-      </div>
-
-      <div class="cta-banner">
-        <div class="cta-banner-text">
-          <strong>看完思路，想结合贵司现状定一份试点方案？</strong>
-          <span>预约 30 分钟免费诊断，直接对齐岗位、预算与验收标准。</span>
-        </div>
-        <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
-      </div>
-    </main>
-  </section>
-
-  <!-- ==================== 5. 关于讲师 ==================== -->
-  <section class="page-view" id="page-about">
-    <main class="container">
-      <div class="sub-header">
-        <div class="eyebrow">关于讲师与方法体系</div>
-        <h1 class="sub-title">陈菜根：只讲验证过的方法，只交用得起来的系统</h1>
-        <p class="sub-desc">OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人（15.8 万粉）。2007 年毕业于四川大学图书情报学专业，历任渠道管理、私域咨询、天使投资与科技媒体——既懂商业账，也懂业务一线怎么落地。</p>
-      </div>
-
-      <table class="props-table">
-        <tr><td class="prop-k">主讲与顾问</td><td><strong>陈菜根</strong> · OneX 联合创始人</td></tr>
-        <tr><td class="prop-k">权威资质</td><td>全国工商联 AI 讲师 · 微博 AI 领域前 50 名博主（@有数Agent，15.8 万粉）</td></tr>
-        <tr><td class="prop-k">核心方法论</td><td>企业 AI 五力实操法（KPMEC）、人机协作四象限、双层组织（判权知责）、岗位智能体六步设定法（GMCAEA）</td></tr>
-        <tr><td class="prop-k">交付底线</td><td>双师协同、小班上限 80 人、带着真实业务任务上机、按现场作品与前后测验收</td></tr>
-        <tr><td class="prop-k">累计实践</td><td>1,000+ 线下参训实战学员 · 12+ 家企业、央企政务、高校与公益机构交付</td></tr>
-        <tr><td class="prop-k">直接联系</td><td>微信 <code>sagecode</code> · 邮箱 <code>328608137@qq.com</code></td></tr>
-      </table>
-
-      <div class="sec-head">
-        <div>
-          <h2>帮老板划清人机分工边界：人机协作四象限</h2>
-          <div class="sec-sub">点击四个象限，查看每类任务在企业里的落地原则</div>
-        </div>
-      </div>
-      <div class="quad-grid" id="quadGrid"></div>
-      <div class="quad-detail" id="quadDetail"></div>
-
-      <div class="sec-head">
-        <div>
-          <h2>四部体系著作（覆盖个人、岗位、组织与青少年）</h2>
-          <div class="sec-sub">每部著作均配套实战工作坊与验收工具，点击封面看完整目录</div>
-        </div>
-      </div>
-      <div class="books-grid" id="aboutBooksGrid"></div>
-
-      <div class="cta-banner">
-        <div class="cta-banner-text">
-          <strong>想直接和陈老师聊清贵司的 AI 切入点？</strong>
-          <span>发一条预填需求单，工作日 24 小时内回复。</span>
-        </div>
-        <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
-      </div>
-    </main>
-  </section>
-
-  <!-- ==================== 6. 预约 30 分钟诊断 ==================== -->
-  <section class="page-view" id="page-contact">
-    <main class="container">
-      <div class="sub-header">
-        <div class="eyebrow">预约 30 分钟免费诊断 · 工作日 24 小时内回复</div>
-        <h1 class="sub-title">先填 6 项基本情况，30 分钟帮你梳理 1–2 个高性价比试点</h1>
-        <p class="sub-desc">继续以微信直接沟通为主，先填好行业、规模和痛点，一键复制发给陈老师或直接发起邮件，沟通不绕弯、不强推课程。</p>
-      </div>
-
-      <div class="booking-grid">
-        <div class="form-card">
-          <h2 style="margin:0 0 16px; font-size:18px;">诊断需求预填单（选填即可生成）</h2>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="fIndustry">所在行业</label>
-              <input id="fIndustry" type="text" placeholder="例如：制造业 / 科技服务 / 公益 / 零售" />
-            </div>
-            <div class="field">
-              <label for="fSize">企业或团队规模</label>
-              <select id="fSize">
-                <option value="20 人以内">20 人以内</option>
-                <option value="20–100 人" selected>20–100 人</option>
-                <option value="100–500 人">100–500 人</option>
-                <option value="500 人以上">500 人以上</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div class="field">
-              <label for="fCity">所在城市</label>
-              <input id="fCity" type="text" placeholder="例如：北京 / 深圳 / 上海 / 合肥" />
-            </div>
-            <div class="field">
-              <label for="fNeed">期望合作方向</label>
-              <select id="fNeed">
-                <option value="企业 AI 定制内训（1–2 天）">企业 AI 定制内训（1–2 天）</option>
-                <option value="数字员工 / 私有化工作台试点">数字员工 / 私有化工作台试点</option>
-                <option value="一号位 / 高管战略对齐课">一号位 / 高管战略对齐课</option>
-                <option value="企业专属 Skill 定制或打包采购">企业专属 Skill 定制或打包采购</option>
-                <option value="还不确定，先做 30 分钟诊断">还不确定，先做 30 分钟诊断</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="fPain">目前最想解决的 1–2 个具体问题</label>
-            <textarea id="fPain" placeholder="例如：员工只会简单问答、短视频内容断更、内部资料分散不敢传公有云…"></textarea>
-          </div>
-          <div class="field">
-            <label for="fTime">希望沟通时间</label>
-            <input id="fTime" type="text" placeholder="例如：本周工作日下午 / 下周二上午" />
-          </div>
-
-          <div style="font-size:12.5px; font-weight:600; color:var(--ink-2); margin-top:6px;">实时生成的预约单（可直接发微信或邮件）：</div>
-          <div class="preview-box" id="bookingPreview"></div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-primary" id="btnCopyBooking" type="button">一键复制预约单（去发微信）</button>
-            <a class="btn" id="btnMailBooking" href="mailto:328608137@qq.com">用邮件直接发送 ↗</a>
-          </div>
-        </div>
-
-        <aside class="qr-card">
-          <div style="font-size:16px; font-weight:700;">扫码加陈菜根微信</div>
-          <div class="reply-badge">承诺：工作日 24 小时内回复</div>
-          <div>
-            <img src="assets/brand/wechat-qr.png" alt="陈菜根微信二维码" />
-          </div>
-          <div style="margin-top:12px; font-size:14px; color:var(--ink-2);">
-            微信号：<strong style="color:var(--ink);">sagecode</strong><br/>
-            商务邮箱：<strong style="color:var(--ink);">328608137@qq.com</strong>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
-            <button class="btn btn-sm" id="btnCopyWechat" type="button">复制微信号 sagecode</button>
-            <button class="btn btn-sm" id="btnCopyEmail" type="button">复制邮箱地址</button>
-          </div>
-          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-3); text-align:left; line-height:1.6;">
-            <strong>30 分钟免费诊断聊什么？</strong><br/>
-            1. 拆解贵司当前 1–2 个最高频痛点<br/>
-            2. 判断先做内训、试点数字员工还是暂缓<br/>
-            3. 给出参考周期、人数与报价区间
-          </div>
-        </aside>
-      </div>
-
-      <div class="sec-head">
-        <div>
-          <h2>采购前常见顾虑</h2>
-          <div class="sec-sub">把老板和 HR 最常问的四个问题直接讲透</div>
-        </div>
-      </div>
-      <details class="faq-item" open><summary>培训效果怎么证明，会不会“听着激动、回去不动”？</summary><div class="faq-body">课前先收集真实岗位任务作为前测基准；课上每位学员带着真实业务上机做出可打开的成品并路演验收；课后采用四维打分表复核，必要时配套「AI 最佳实践大赛」或年度陪跑机制把个人方法固化到组织。</div></details>
-      <details class="faq-item"><summary>公司内部数据和业务经验安全吗？</summary><div class="faq-body">敏感数据绝不强求上传公有云。内训可使用脱敏样例包；对数据合规要求高的企业，支持基于开源 DeepSeek Harness 做本地私有化定制部署，将知识库与上下文留在企业本地。</div></details>
-      <details class="faq-item"><summary>团队大部分人零基础，能跟上吗？</summary><div class="faq-body">课前通过 3 分钟问卷摸底分组，现场采用「双师协同」（主讲把控业务主线 + 助教巡场排障兜底），零基础员工也能按模板跑出可复用的成品。</div></details>
-      <details class="faq-item"><summary>支持哪些城市？怎么拿正式方案和报价？</summary><div class="faq-body">全国均可上门交付（差旅实报实销），单期小班建议 20–80 人。填完上方预约单发微信 <code>sagecode</code> 或邮件 <code>328608137@qq.com</code>，工作日 24 小时内回复并安排 30 分钟免费诊断。</div></details>
-    </main>
-  </section>
-
-  <!-- Global Footer -->
+  </main>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-guides">
-        <span style="color:var(--ink-3); font-weight:600;">独立专题指南：</span>
-        <a href="guides/cases.html">客户交付案例深度页</a>
-        <a href="guides/ai-training.html">企业 AI 内训方案</a>
-        <a href="guides/ai-five-powers.html">AI 五力模型实战</a>
-        <a href="guides/deepseek-harness.html">私有化数字员工部署</a>
-        <a href="guides/gmcaea-skills.html">岗位智能体六步法与 Skill</a>
-        <a href="guides/ai-self-check.html" style="color:var(--accent); font-weight:600;">免费 30 秒 AI 就绪度自测</a>
-        <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="菜根AI 空间 首页">
+            <img class="brand-mark" src="assets/brand/caigens-ai-space-mark-light.png" alt="" width="32" height="32" />
+            <span class="brand-text"><span class="brand-name">菜根AI 空间</span><span class="brand-en">Caigen's AI Space</span></span>
+          </a>
+          <p class="footer-note" style="margin-top:14px;">面向传统企业老板与业务团队。<br>把 AI 变成可验收的业务结果。</p>
+          <p class="footer-note">微信：sagecode<br>邮箱：328608137@qq.com</p>
+        </div>
+        <div>
+          <h3>企业方案</h3>
+          <div class="footer-links">
+            <a href="training.html">企业内训</a>
+            <a href="agents.html">数字员工 · 场景定制</a>
+            <a href="skills.html">Skill 工具包</a>
+            <a href="courses.html">全部 15 门课程</a>
+          </div>
+        </div>
+        <div>
+          <h3>看证据</h3>
+          <div class="footer-links">
+            <a href="cases.html">客户案例</a>
+            <a href="process.html">交付流程</a>
+            <a href="about.html">关于讲师</a>
+            <a href="content.html">内容中心</a>
+            <a href="guides/ai-self-check.html">免费测 AI 就绪度</a>
+          </div>
+        </div>
+        <div>
+          <h3>内容与指南</h3>
+          <div class="footer-links">
+            <a href="insights.html">深度洞察</a>
+            <a href="videos.html">视频拆解</a>
+            <a href="field-notes.html">一线实测</a>
+            <a href="books.html">体系著作</a>
+            <a href="guides/ai-training.html">企业 AI 内训指南</a>
+            <a href="guides/gmcaea-skills.html">GMCAEA 六步法</a>
+          </div>
+        </div>
       </div>
       <div class="footer-bottom">
-        <span>© 菜根AI · OneX 企业 AI 落地 · caigenai.cn</span>
-        <span>微信：<strong>sagecode</strong> · 邮箱：<strong>328608137@qq.com</strong> · 微博：<strong>@有数Agent</strong></span>
+        <span>© 2026 菜根AI 空间 · Caigen's AI Space · caigenai.cn</span>
+        <span>微信：<strong>sagecode</strong> · <a href="booking.html">预约 30 分钟诊断</a> · <a href="llms.txt">llms.txt</a></span>
       </div>
     </div>
   </footer>
-
-  <!-- General Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">✕</button>
-      <div id="modalContent"></div>
+  <div class="toast" id="toast" aria-live="polite">已复制</div>
+  <div class="site-modal" id="siteModal" role="dialog" aria-modal="true" aria-label="详情">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+      <div id="modalBody"></div>
     </div>
   </div>
-
-  <!-- Cmd+K Quick Search -->
-  <div class="modal-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true">
-    <div class="modal-box cmd-box">
-      <div class="cmd-input-wrap">
-        <input class="cmd-input" id="cmdInput" type="text" placeholder="搜索方案、课程、案例、Skill、视频、洞察或实测…" autocomplete="off" />
-        <button class="chip" id="cmdClose" type="button">Esc</button>
-      </div>
-      <div class="cmd-results" id="cmdResults"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">已复制</div>
-
-  <script>
-    const PAGE_META = {
-      home: {
-        title: '菜根AI — 传统企业 AI 落地：企业内训、数字员工与私有化工作流 | caigenai.cn',
-        desc: '传统企业的 AI 落地，从一条能验收的业务流开始。2 天企业内训、3 类可交付数字员工与 10 个原创 Skill 工具包。'
-      },
-      solutions: {
-        title: '企业方案与课程 — 企业内训、数字员工与 Skill 工具包 | 菜根AI',
-        desc: '三条核心产品线完整交付清单与报价口径：企业 AI 定制内训、数字员工私有化试点、10 个原创 Skill 工具包与 15 门课程详情。'
-      },
-      cases: {
-        title: '客户案例与交付流程 — 爱的分贝、山山互联、灵羲科技 | 菜根AI',
-        desc: '三个真实付费交付案例深度拆解，清晰区分付费客户、生态伙伴与自有品牌，展示分类型验收流程。'
-      },
-      content: {
-        title: '内容中心 — 算账、案例、避坑、工具一线实战库 | 菜根AI',
-        desc: '按企业决策主题组织的短视频拆解、深度洞察、86+ 条一线实测与四部体系著作。'
-      },
-      about: {
-        title: '关于讲师陈菜根 — 方法体系与人机协作四象限 | 菜根AI',
-        desc: '陈菜根（OneX 联合创始人、全国工商联 AI 讲师）方法体系、人机协作四象限与四部体系著作。'
-      },
-      contact: {
-        title: '预约 30 分钟免费诊断 — 菜根AI 企业服务',
-        desc: '填写 6 项基本情况生成预约单，微信 sagecode 或邮件直联，工作日 24 小时内回复。'
-      }
-    };
-
-    const LEGACY_HASH_MAP = {
-      courses: { page: 'solutions', anchor: 'sol-courses' },
-      lab:     { page: 'solutions', anchor: 'sol-agents' },
-      skills:  { page: 'solutions', anchor: 'sol-skills' },
-      videos:  { page: 'content', cmode: 'videos' },
-      articles:{ page: 'content', cmode: 'articles' },
-      books:   { page: 'content', cmode: 'books' },
-      weibo:   { page: 'content', cmode: 'weibo' }
-    };
-
-    const PROCESSES = {
-      training: [
-        { num: 'STEP 01', title: '需求诊断与收材料', desc: '30 分钟聊清业务痛点；课前回收全员 3 分钟问卷、岗位卡与真实工作样例。' },
-        { num: 'STEP 02', title: '1–2 天双师上机实战', desc: '主讲带业务主线 + 助教巡场排障，每位学员围绕真实岗位任务现场装配工作流。' },
-        { num: 'STEP 03', title: '作品路演与前后测验收', desc: '第二天下午小组路演，按准确度、修改轮次、对方视角与前后用时四维验收成品。' },
-        { num: 'STEP 04', title: '大赛或陪跑固化习惯', desc: '通过 AI 最佳实践大赛或线上复训答疑，把个人成品沉淀为全公司复用资产。' }
-      ],
-      agent: [
-        { num: 'STEP 01', title: '流程诊断与划定边界', desc: '锁定 1 个高频高价值场景，明确哪些数据留本地、哪些环节必须由人最终拍板。' },
-        { num: 'STEP 02', title: '小范围部门试点搭建', desc: '2–4 周内完成最小可用工作流或白标私有化工作台搭建，先在 5–30 人小范围试跑。' },
-        { num: 'STEP 03', title: '真实业务指标验收', desc: '按响应速度、产出合格率或工时节省等约定指标做实测验收，合格再进入下阶段。' },
-        { num: 'STEP 04', title: '权限交接与持续迭代', desc: '移交本地知识库、操作规程与维护权限，确保企业不依赖单一外部账号或人员。' }
-      ]
-    };
-
-    const QUADRANTS = [
-      { key: 'eff', ch: '效', name: '效率提升区', axis: '我会 · AI 也会', rule: 'AI 干活，你判断和兜底', detail: '会议纪要、周报、批量对账、凭单归档。企业试点先从这里下手，团队一眼能判断对错、见效最快。', dark: false },
-      { key: 'moat', ch: '城', name: '护城河区', axis: '我会 · AI 不会', rule: 'AI 准备，核心你来做', detail: '说不出来的行业经验、客户交情、信用与签字担当、现场温度。把效区省下的时间投到这里。', dark: true },
-      { key: 'fill', ch: '补', name: '能力补全区', axis: '我不会 · AI 会', rule: '低风险放心用，高风险找人核', detail: '表格公式、商务英文、PPT 排版、初稿代码。用的同时顺便学，学会了就从「补」搬到「效」。', dark: false },
-      { key: 'create', ch: '创', name: '未来创新区', axis: '我不会 · AI 也不会', rule: '小步试，快速改，共创探索', detail: '没做过的新业务、没答案的新问题。人提想法，AI 拓展组合，小成本验证新路径。', dark: false }
-    ];
-
-    const BOOKS = [
-      {
-        id: 'kid', layer: '青少年层 · 8–15 岁',
-        title: 'AI 时代，孩子靠什么赢',
-        sub: '8–15 岁孩子人机合一的成长方法',
-        meta: '约 14.8 万字 · 225 页 · OneX 团队',
-        cover: 'assets/books/book_kid.jpg',
-        desc: '孩子是大将，AI 是军团。闯六关练协作，WPC 创造者计划练解决真实问题。',
-        toc: [
-          ['part', '第一部分 想明白'], ['', '第一章 会操作，越来越不值钱'], ['', '第二章 你是大将，AI 是军团'], ['', '第三章 一张地图走到底'],
-          ['part', '第二部分 闯六关'], ['', '第四章 出发前，领三道兵符'], ['', '第五章 第一关·军师关'], ['', '第六章 第二关·情报关'], ['', '第七章 第三关·发榜关'], ['', '第八章 第四关·名号关'], ['', '第九章 第五关·阵营关'], ['', '第十章 第六关·擂台关'], ['', '第十一章 八个学霸锦囊'],
-          ['part', '第三部分 WPC 创造者计划'], ['', '第十二–十八章 从作品(W)、产品(P)到商品(C)'],
-          ['part', '第四部分 走得远'], ['', '第十九–二十一章 安全红线、家长陪练与小将答卷']
-        ]
-      },
-      {
-        id: 'wuli', layer: '个人层 · 入门工具书',
-        title: 'AI 五力（暂名）',
-        sub: '工具会过时，方法不会',
-        meta: '约 10.0 万字 · 203 页 · 陈菜根',
-        cover: 'assets/books/book_wuli.jpg',
-        desc: '写给个人与企业员工的 AI 入门工具书：先想清分工（四象限），再把话说清，最后落地知识、产品、市场、变现、协同五力。',
-        toc: [
-          ['part', '第一部分 换脑子'], ['', '第 1–3 章 人机协作公式与四象限任务地图'],
-          ['part', '第二部分 把话说清楚'], ['', '第 4–8 章 L1 会问、L2 模板、L3 反向、L4 串链与效果公式'],
-          ['part', '第三部分 五力落地'], ['', '第 9–13 章 知识力、产品力、市场力、变现力、协同力'],
-          ['part', '第四部分 练成习惯'], ['', '第 14–16 章 职场十大场景与 30 天习惯计划']
-        ]
-      },
-      {
-        id: 'agent', layer: '岗位层 · 两册实操手册',
-        title: '全岗位 AI Agent 实战手册',
-        sub: '一岗两层的人机协作操作规程',
-        meta: '约 29.6 万字 · 121 个岗位 · 陈菜根',
-        cover: 'assets/books/book_agent.jpg',
-        desc: '总册讲原理、十步法与推行制度；分册覆盖 14 个职能 121 个岗位的六步设定操作规程。',
-        toc: [
-          ['part', '总册（约 3.6 万字 · 68 页）'], ['', '第一篇 原理：一岗两层、四锚一利与岗位智能体六步法'], ['', '第二篇 规程：岗位设定十步法与设定卡完整示范'], ['', '第三篇 推行与制度：签收容量、90 天路线与考核激励'],
-          ['part', '岗位分册（约 26.0 万字 · 121 个岗位）'], ['', '覆盖治理高管、行政、HR、财务、法务、市场、销售、产品、研发、运营、供应链、客服与数据岗位']
-        ]
-      },
-      {
-        id: 'dual', layer: '组织层 · 一号位必读',
-        title: '双层组织（暂名）',
-        sub: '人管权责，AI 管任务',
-        meta: '约 13.7 万字 · 226 页 · 陈菜根',
-        cover: 'assets/books/book_dual.jpg',
-        desc: 'AI 改变了任务，组织还没改变分工。人与人对齐「判权知责」，人与智能体对齐岗位工作流。',
-        toc: [
-          ['part', '第一至二部分'], ['', '第 1–5 章 第二次分工与公司制的底牌'],
-          ['part', '第三至四部分'], ['', '第 6–13 章 双层组织、四个不能、签收容量与激励分配'],
-          ['part', '第五至八部分'], ['', '第 14–22 章 拆挂改接留五字诀、21 个案例与十大思维']
-        ]
-      }
-    ];
-
-    const VIDEOS = [
-      { id: 'v1', topic: '案例', cat: '老板用 AI', date: '2026-11-16', title: '三个标品两个内训', cover: 'assets/covers/cover_3prod.jpg', src: 'assets/videos/vid_3prod.mp4' },
-      { id: 'v2', topic: '避坑', cat: '老板用 AI', date: '2026-11-06', title: '老板用 AI 死守两条规矩', cover: 'assets/covers/cover_2rules.jpg', src: 'assets/videos/vid_2rules.mp4' },
-      { id: 'v3', topic: '案例', cat: '组织创新', date: '2026-11-12', title: '看懂三大厂的组织动作', cover: 'assets/covers/cover_3big.jpg', src: 'assets/videos/vid_3big.mp4' },
-      { id: 'v4', topic: '避坑', cat: 'AI 方法论', date: '2026-11-15', title: 'AI 技巧的保质期越来越短了', cover: 'assets/covers/cover_shelflife.jpg', src: 'assets/videos/vid_shelflife.mp4' },
-      { id: 'v5', topic: '案例', cat: '组织创新', date: '2026-12-10', title: 'AI 重塑超级组织（预热）', cover: 'assets/covers/cover_superorg.jpg', src: 'assets/videos/vid_superorg.mp4' },
-      { id: 'v6', topic: '工具', cat: 'AI 方法论', date: '2026-11-04', title: '人机合作容易，人机合一不易', cover: 'assets/covers/cover_collab.jpg', src: '' },
-      { id: 'v7', topic: '案例', cat: '老板用 AI', date: '2026-11-24', title: '同事成客户，AI 成同事', cover: 'assets/covers/cover_colleague.jpg', src: '' },
-      { id: 'v8', topic: '算账', cat: '财经热点', date: '2026-11-29', title: '算清 AI 这笔账', cover: 'assets/covers/cover_bill.jpg', src: '' },
-      { id: 'v9', topic: '算账', cat: '财经热点', date: '2026-11-20', title: 'Anthropic 上市深度拆解', cover: 'assets/covers/cover_anthropic.jpg', src: '' },
-      { id: 'v10', topic: '避坑', cat: '老板用 AI', date: '2026-10-28', title: '老板的 AI 放手指南', cover: 'assets/covers/cover_letgo.jpg', src: '' }
-    ];
-
-    const ARTICLES = [
-      { id: 'a1', topic: '算账', cat: 'AI 经济', date: '2026-11-29', title: '算清 AI 这笔账：红利归谁，代价谁付', summary: '重算终局、曲线、分红、原始股四笔账：技术把蛋糕做大，制度决定谁有刀。', quote: '技术负责把蛋糕做大，制度负责决定谁有刀。刀，从来不在 AI 手里。', points: ['总量未塌、结构已裂：22–25 岁高暴露岗位就业降 19%，AI 技能岗招聘涨 68.9%。', 'ILO 全球劳动份额二十年降 1.6 个百分点，比恩格斯停顿更具说服力。', '企业投入预算前，先分清存量提效与增量创收两本账。'] },
-      { id: 'a2', topic: '工具', cat: '人机协同', date: '2026-11-30', title: '手搓一篇公众号，我把写字的手感捡回来', summary: '收起写作 Skill 重拾手搓：工业风适合通用品，人情味藏在灵魂的直径里。', quote: '手搓和生成之间的细微差别，就是灵魂的直径，它不关乎长短，而是有无。', points: ['AI 拉高平均创作水平线后，塔尖那点「手搓」反而成了稀缺资产。', '标准化内容交给工作流，关键表达与客户沟通必须留人做。'] },
-      { id: 'a3', topic: '避坑', cat: 'Agent 架构', date: '2026-10-16', title: 'Claude 封号的 50 种情况：真正该防的不是封号', summary: '账号只是入口，不是资产。拆掉单一平台依赖的四项独立配置。', quote: '账号可以属于平台。知识、代码、方法论、客户数据和工作流，必须属于你自己。', points: ['先分清模型拒答、速率限制、支付异常与真正封禁。', '代码、知识、流程与权限四独立，避免单一账号成业务单点故障。'] },
-      { id: 'a4', topic: '算账', cat: '行业趋势', date: '2026-12-03', title: '注意力经济大变迁之后', summary: '634 亿微短剧与 10.74 亿短视频用户：旧台子塌了，新台子上站着谁？', quote: '过去做内容缺设备、缺团队、缺渠道，现在缺的只剩判断力。', points: ['2025 年微短剧 634 亿超越电影票房 518 亿。', '全国电视开机率降至 30.2%，短视频与直播成为企业获客增量主战场。'] },
-      { id: 'a5', topic: '案例', cat: '行业趋势', date: '2026-09-13', title: 'AI 产业进入深水区', summary: '从拼模型参数转向拼业务工作流与组织落地。', quote: '红利不在聊模型，而在把既有能力嵌入真实业务流程。', points: ['企业的基本单位正在从单一岗位向端到端工作流演化。', '数据上下文、行业 SOP 与人机验收机制构成护城河。'] },
-      { id: 'a6', topic: '案例', cat: 'AI 经济', date: '2026-07-13', title: 'AI 成为资源配置新力量', summary: '企业大脑如何重构组织协作与信息流转。', quote: '企业大脑的核心是让组织知识不再依附于某一个人。', points: ['打通跨部门文档索引、会议纪要与决策看板。', '把隐性经验沉淀为可持续调用的组织数字资产。'] },
-      { id: 'a7', topic: '避坑', cat: '行业趋势', date: '2026-11-24', title: '算力与模型博弈下的企业选型原则', summary: '闭源与开源双轨并行，企业应保留随时切换模型的能力。', quote: '基础设施格局瞬息万变，企业必须握住自己的上下文与切换权。', points: ['重度分析与日常批量任务分开选型，不盲目只买最贵模型。', '开源私有化工作台 + 国产高性价比模型正在成为传统企业主力组合。'] }
-    ];
-
-    const COURSES = [
-      { id: 'c1', rep: true, cat: '企业内训', title: 'AI 五力模型：从提示词到全流程实战搭建', desc: '1–2 天核心旗舰课。覆盖知识、产品、市场、变现与协同五力，带着真实任务现场产出 5 项交付物。', meta: '1–2 天 · 小班上限 80 人', audience: '企业全员及业务骨干', deliverable: '本地最小知识库目录、岗位模板、多模态内容流、销售辅导话术、30 天试点计划', modules: ['人机分工四象限与认知对齐', '知识力：搭起本地最小知识库', '产品力与市场力：把高频问题做成模板与内容树', '变现力与协同力：小组路演与前后测验收'] },
-      { id: 'c2', rep: true, cat: '一号位/老板', title: '一号位 AI 企业大脑研修课（2 天）', desc: '面向创始人与高管：3 个标品 + 2 个定制内训 + 私董会辅导，帮老板算清投入产出账与优先级。', meta: '2 天 · 北京三期已办', audience: '企业创始人、CEO、核心高管', deliverable: '企业 AI 落地优先级清单、ROI 核算表、老板个人决策工作台', modules: ['算清企业 AI 的经济账与组织账', '三个标品（获客/留客/企业大脑）拆解', '老板如何划定授权与安全红线', '私董会：一对一梳理贵司 90 天试点路线'] },
-      { id: 'c3', rep: true, cat: '企业内训', title: '岗位智能体六步实战课（GMCAEA）', desc: '用六步设定法手把手带业务团队装配岗位专属智能体与设定卡，解决“会问不会用”。', meta: '1 天 · 实操工作坊', audience: '已有基础的业务团队、部门负责人', deliverable: '每岗 1 份可运行岗位设定卡、前后测对比记录、部门级 Skill 雏形', modules: ['目标与边界：什么交给 AI、什么人兜底', '记忆与上下文：把部门制度与案例喂进去', '动作与评测：跑通一条真实任务并做四维打分', '资产沉淀：把个人成果做成团队可复制资产'] },
-      { id: 'c4', rep: false, cat: '企业内训', title: '从提示词到数字员工：老板怎么让 AI 真正替公司干活', desc: '直击管理层关注的降本增效路径、数字员工部署边界与数据合规方案。', meta: '半天–1 天 · 管理层', audience: '中高层管理者', deliverable: '部门试点清单与选型避坑对照表', modules: ['为什么 80% 的企业 AI 培训没有回报', '从个人提效到岗位数字员工的三级跳', '开源私有化与公有云的成本安全对比'] },
-      { id: 'c5', rep: false, cat: '企业内训', title: '人机协作 · AI 组织 10 大思维', desc: '统一团队对人机分工、权责边界与双层组织演进的底层认知。', meta: '半天 · 认知对齐', audience: '全员 / 管理层', deliverable: '组织人机协作公约草案', modules: ['人管判断和责任，AI 管执行', '从岗位制向项目制协作的演进', '避免 AI 放大惰性与责任真空'] },
-      { id: 'c6', rep: false, cat: '企业内训', title: '主科老师教学与教务 AI 提效实战', desc: '专为学校与教培老师定制的备课、出题、批改与教务自动化课程。', meta: '1 天 · 教育行业', audience: '学校与教培一线教师', deliverable: '学科备课模板库与批改辅助工作流', modules: ['教学资料本地知识库整理', '分层作业与试题生成核验', '教务通知与家校沟通提效'] },
-      { id: 'c7', rep: false, cat: '一号位/老板', title: '一号位个人大脑课（操作版）', desc: '帮助老板本人快速搭起个人知识库、行业晨报与决策辅助工作台。', meta: '1 天 · 老板专修', audience: '创始人 / 独立顾问', deliverable: '可日常运行的个人知识库与晨报系统', modules: ['整理个人核心资料与判断标准', '搭建每日信息筛选与摘要流程', '用 AI 做方案反方质询'] },
-      { id: 'c8', rep: false, cat: '一号位/老板', title: '一号位 AI 战略实操课（3–4 小时）', desc: '半天高密度战略对齐课，梳理企业 AI 落地的优先级与试点清单。', meta: '3–4 小时 · 高管快课', audience: '高管班 / 商学院 / 商会', deliverable: '企业 AI 落地一页纸路线图', modules: ['看清未来 3 年行业效率拐点', '三个标品与两个内训的组合顺序', '现场诊断 2–3 家代表企业'] },
-      { id: 'c9', rep: false, cat: '专题与通用', title: 'AI 经济学与组织秩序重塑', desc: '趋势洞察大课，拆解 AI 如何重塑个人竞争力、行业格局与商业价值分配。', meta: '2–3 小时 · 公开课', audience: '企业主 / 行业峰会', deliverable: '核心趋势框架与数据索引', modules: ['效率红利与分配结构变化', '为什么判断力与责任心成为稀缺资产'] },
-      { id: 'c10', rep: false, cat: '专题与通用', title: 'AI 夜校 · 20 个 AI 名词大白话', desc: '零门槛科普课，帮传统行业职场人快速扫清术语障碍。', meta: '2 小时 · 零基础入门', audience: 'AI 零基础员工', deliverable: '20 个高频名词大白话速查卡', modules: ['大模型、提示词、上下文、智能体讲透', '常见误区与免费/付费工具选择'] },
-      { id: 'c11', rep: false, cat: '专题与通用', title: 'AI + 口播视频生产工作流', desc: '从选题、脚本、配音到剪辑包装的完整短视频内容自动化流水线。', meta: '1 天 · 专题工作流', audience: '市场部 / 创始人 IP 团队', deliverable: '一条完整成片 + 团队可复用生产 SOP', modules: ['高完播脚本结构与数据钩子', '语音、画面素材与字幕自动化流水线'] },
-      { id: 'c12', rep: false, cat: '专题与通用', title: '素人做音乐：从一首词到一支 MV', desc: '多模态 AI 创意实践课，零音乐基础完成原创歌曲与品牌 MV 制作。', meta: '半天 · 创意实践', audience: '品牌宣传 / 兴趣团队', deliverable: '原创歌曲与配套短视频 MV', modules: ['歌词结构与风格提示词', '配乐生成与画面分镜合成'] },
-      { id: 'c13', rep: false, cat: '青少年培训', title: 'OneX 青少年 AI 实战营（闯关版）', desc: '「成为 AI 大将」六关闯关体系：军师、情报、发榜、名号、阵营、擂台。', meta: '8–15 岁 · 三期已办', audience: '8–15 岁青少年及家长', deliverable: '6 项闯关作品与结营展示', modules: ['孩子是大将，AI 是军团', '六关递进式人机协作实战', '安全红线与家长陪练法则'] },
-      { id: 'c14', rep: false, cat: '青少年培训', title: 'WPC 创造者计划（12 课时）', desc: '作品（W）→ 产品（P）→ 商品（C），带孩子用 AI 解决真问题并完成首次交付。', meta: '12 课时 · 进阶营', audience: '有基础的青少年', deliverable: '真实可发布的微型作品与市场验证报告', modules: ['当一回问题侦探', '组建碳硅团队做产品', '卖出第一单的商业启蒙'] },
-      { id: 'c15', rep: false, cat: '青少年培训', title: '青少年三大课程矩阵', desc: '大将成长记 / 学霸养成记 / 少年创业营三条成长路线，含家长陪练指南。', meta: '全龄段矩阵', audience: '机构合作 / 家长社群', deliverable: '分阶段学习路线图', modules: ['按年龄与目标匹配对应路线', '强调独立思考，严防代劳抄作业'] }
-    ];
-
-    let WEIBO_AI = [{"date": "2026-12-03", "time": "09:46", "topic": "AI 工具/实操", "form": "图文", "reads": 15069, "reposts": 6, "comments": 3, "likes": 10, "text": "把 DeepSeek Harness 改成品牌 logo 命名的agent，企业就有了自己的agent，成本只有 1 亿 token，总共 5 块钱。", "url": "https://weibo.com/detail/5371976199440942"}, {"date": "2026-12-03", "time": "00:44", "topic": "AI 工具/实操", "form": "纯文字", "reads": 2994, "reposts": 2, "comments": 0, "likes": 10, "text": "提示词被大模型的意图理解替代了，skill和context被不断接入的知识库替代了，垂直 agent 被模型的通用能力替代了。大道至简，“模型吞噬一切”的定理依然凑效。本地留住高质量知识库，外部接通脚手架，竞争又回到了价值捕获和卖货上。", "url": "https://weibo.com/detail/5371839692146473"}, {"date": "2026-12-03", "time": "00:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 12751, "reposts": 26, "comments": 4, "likes": 75, "text": "难怪唱空 workbuddy、千问办公、豆包工作等办公 agent 的越来越多了，用开源的 DeepSeek Harness，调用最具性价比的国产模型，把上下文留在本地，数据安全、效率极佳和定制化等三者兼顾，才是企业 agent 的刚需。", "url": "https://weibo.com/detail/5371836043101286"}, {"date": "2026-12-03", "time": "00:14", "topic": "AI 工具/实操", "form": "图文", "reads": 91246, "reposts": 146, "comments": 7, "likes": 215, "text": "DeepSeek Harness一口气接通了视频号、抖音、快手和微博，以后做内容运营就多了个强力助手。号是前端，DSH是工作台，剩下就靠大脑发挥了。", "url": "https://weibo.com/detail/5371832166256880"}, {"date": "2026-12-02", "time": "19:31", "topic": "AI 公司/产业", "form": "图文", "reads": 6576, "reposts": 5, "comments": 1, "likes": 12, "text": "硬杠Anthropic的国产模型，必须是DeepSeek，开源VS闭源，LLM+Harness，看谁笑到最后。", "url": "https://weibo.com/detail/5371761021420166"}, {"date": "2026-12-02", "time": "10:55", "topic": "AI 工具/实操", "form": "图文", "reads": 189287, "reposts": 21, "comments": 3, "likes": 41, "text": "有了优质的知识库，做个垂直 agent就so easy 了。不必按照传统思维一板一眼的学，把vibe coding 的思想发挥到极致，AI 是用来简化产品开发路径的。", "url": "https://weibo.com/detail/5371631052524853"}, {"date": "2026-12-02", "time": "09:34", "topic": "AI 公司/产业", "form": "纯文字", "reads": 10053, "reposts": 5, "comments": 1, "likes": 22, "text": "2008 年 9 月，雷曼倒下的那个月，他用 8 港元买了比亚迪。17 年，38 倍。 今年 11 月 16 日，他最后一封公开信里没谈估值，没谈护城河，只写了一句： “善意能够复利，而且回报率超过查理和我买过的任何东西。” 96 岁，1600 亿美元，99.5% 捐出去，0.5% 留给三个孩子。住了 68 年那套 1958 年花 3", "url": "https://weibo.com/detail/5371610660868638"}, {"date": "2026-12-01", "time": "19:59", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4926, "reposts": 4, "comments": 1, "likes": 15, "text": "开源的DeepSeek Harness，会成为很多企业定制agent的首选项。基于此，大厂拼命推的办公agent企业版，估计没想象中的那么香。毕竟，谁也不想把上下文过多的交给大厂。", "url": "https://weibo.com/detail/5371405606850607"}, {"date": "2026-12-01", "time": "12:32", "topic": "AI 公司/产业", "form": "图文", "reads": 4600, "reposts": 2, "comments": 0, "likes": 13, "text": "四年前的今天，ChatGPT诞生，AI正式席卷全球。", "url": "https://weibo.com/detail/5371293291250943"}, {"date": "2026-12-01", "time": "08:29", "topic": "AI 公司/产业", "form": "纯文字", "reads": 6123, "reposts": 6, "comments": 0, "likes": 12, "text": "黎曼生于 1826 年 9 月，卒于 1866 年 7 月，享年 39 岁。他在 1859 年发表的黎曼猜想，到 2026 年 11 月数学家 Levent Alpöge 借助 Claude 发布形式化证明，中间恰好跨越了 167 年。而素数的密码，如果把素数从 2 开始依次排列（2, 3, 5, 7……），排在第 39 位上的数字，不多不少，正好是 167！ 独", "url": "https://weibo.com/detail/5371232138035527"}, {"date": "2026-11-30", "time": "18:44", "topic": "AI 洞察", "form": "纯文字", "reads": 4905, "reposts": 8, "comments": 1, "likes": 18, "text": "虽然AI 对教育冲击很大，我还是希望自己的孩子能经历一遍中国的学科教育，能读个好大学最好不过。按照目前的家庭实力，除了普适性的学科教育，实在找不到更具性价比的培养方式，况且学校里的集体学习活动本身，也有助于同龄人社交能力的养成。 如果非要应对AI教育下的浪潮，那就遵循“人际学习+人机学", "url": "https://weibo.com/detail/5371024290087692"}, {"date": "2026-11-30", "time": "18:31", "topic": "AI 洞察", "form": "图文", "reads": 5263, "reposts": 13, "comments": 0, "likes": 15, "text": "陈春华教授讲，一个组织是不是AI原生组织，就看这三条：决策规则是基于确定性or概率统计、分配方式基于岗位职级or价值贡献、组织资产是依附于人的隐性知识or组织知识。", "url": "https://weibo.com/detail/5371021043433868"}, {"date": "2026-11-30", "time": "17:56", "topic": "AI 洞察", "form": "纯文字", "reads": 4061, "reposts": 3, "comments": 7, "likes": 8, "text": "企业用AI降的成本，是2亿职场人的日常收入，也是内需市场的基本盘。", "url": "https://weibo.com/detail/5371012277341158"}, {"date": "2026-11-30", "time": "14:56", "topic": "AI 洞察", "form": "纯文字", "reads": 6145, "reposts": 9, "comments": 4, "likes": 9, "text": "人机协作的几个思考 ❶ 专业是人的支点，AI 是杠杆 别以为AI 真的会平权，是不是行家，都在细节里，做出来和能做好是两码事。专业的人会判断、能修改、敢拍板，市场会为这三个能力买单。 ❷ 把岗位能否产品化当成判断标准 做 PPT、信息上传下达、数据采集分析、基础编程、简单方案撰写等等，这些偏", "url": "https://weibo.com/detail/5370967045177855"}, {"date": "2026-11-30", "time": "13:07", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5307, "reposts": 1, "comments": 0, "likes": 11, "text": "手搓治愈了我的AI焦虑 上个月手搓了个写公众号的 skill，并用它发了几篇不痛不痒的文章，说实话，数据表现非常一般。关键的是，连我自己都没有反复读下去的冲动，而之前手写的文章，几乎就是写给自己看的，每次都爱不释手、久久回荡。 公众号 skill 从选题到行文、素材、排版、配图等，都比亲手写要", "url": "https://weibo.com/detail/5370939556762105"}, {"date": "2026-11-30", "time": "08:59", "topic": "AI 洞察", "form": "纯文字", "reads": 6266, "reposts": 3, "comments": 0, "likes": 8, "text": "第二届新加坡华语电影金狮大赏揭晓，《给阿嬷的情书》拿了最佳电影、最佳导演（蓝鸿春）、最佳女主角（李思潼）、最佳新人四项大奖，七项提名，是本届提名最多的华语片。 而一个多月前的第39届金鸡奖，它拿了六项提名，最后只落袋两座：最佳编剧、评委会特别奖。 红果AI口水剧冲垮国内影视圈，是有道", "url": "https://weibo.com/detail/5370877201875097"}, {"date": "2026-11-29", "time": "22:04", "topic": "AI 工具/实操", "form": "图文", "reads": 288857, "reposts": 106, "comments": 7, "likes": 345, "text": "家里小朋友用workbuddy第一件事，先设置memory，做好身份对齐，要不然AI会放大他的惰性，取代他的思考。", "url": "https://weibo.com/detail/5370712370973903"}, {"date": "2026-11-29", "time": "20:35", "topic": "AI 洞察", "form": "图文", "reads": 5776, "reposts": 9, "comments": 0, "likes": 12, "text": "世界上有很多经不起推敲的谬论，看似正确却经不起二次思考，就比如这张图。 实际情况是：有些人命苦，一辈子都活在pain里，从未走出深坑，有些人就命好，在happy里逍遥了一辈子，更多情况是大部分都在pain和happy里来回摆动，不知不觉过完了匆忙的一生。 pain时不必懊悔，happy时莫要傲慢，都是心境", "url": "https://weibo.com/detail/5370689909427240"}, {"date": "2026-11-29", "time": "11:06", "topic": "AI 洞察", "form": "纯文字", "reads": 4282, "reposts": 3, "comments": 0, "likes": 12, "text": "#AI的100个替不了# - 结果蕴含在过程中的，AI替代不了。如：幸福。 - 要用心体会和领悟的，AI替代不了。如：顿悟。 - 涉及人际情感互动的，AI替代不了。如：爱情。 - 需要身体本身感知的，AI替代不了。 如：拥抱。 - 需要签字确认担责的，AI替代不了。 如：签约。", "url": "https://weibo.com/detail/5370546823104666"}, {"date": "2026-11-28", "time": "22:31", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4289, "reposts": 2, "comments": 4, "likes": 2, "text": "怎么验证团队用AI的成果？就一点，能用AI结果换来实际收入！哪怕是职能部门，也应该这么干。全员AI的本质，就是全员用AI做收入。", "url": "https://weibo.com/detail/5370356745635706"}, {"date": "2026-11-28", "time": "21:18", "topic": "AI 公司/产业", "form": "纯文字", "reads": 8256, "reposts": 5, "comments": 0, "likes": 17, "text": "冯骥的8000字长文是AI给游戏最后的悲歌 一、AI游戏爆发 Claude Fable 5.2发布后，fablelist网站已收录250多个可直接在浏览器运行的作品，全部由AI写代码、做美术音效。代表案例：星夜骑行、Saltline射击游戏、油画风Oil Paint、巴比伦古城复原、深圳83000栋楼开放世界、雾锁山门3D动作游戏等。 二、", "url": "https://weibo.com/detail/5370338419410082"}, {"date": "2026-11-28", "time": "16:58", "topic": "AI 洞察", "form": "图文", "reads": 4242, "reposts": 0, "comments": 0, "likes": 8, "text": "AI无法代替体验，尤其是身体健康～", "url": "https://weibo.com/detail/5370273048037736"}, {"date": "2026-11-27", "time": "15:13", "topic": "AI 洞察", "form": "纯文字", "reads": 6666, "reposts": 15, "comments": 3, "likes": 23, "text": "AI原生组织现在越来越火了 投资机构里对AI Native研究最深的当属A16Z，结合他们的思考和最近的感悟，总结几点。 1、AI 不只是弱化岗位，更大的冲击在两千年的层级组织结构。很多管理层存在的意义在于，信息必须经过他们。 2、真正的 AI Native 不能只给员工加个 Copilot，还得把公司看成一组不断运", "url": "https://weibo.com/detail/5369884087157025"}, {"date": "2026-11-26", "time": "14:48", "topic": "AI 公司/产业", "form": "纯文字", "reads": 7793, "reposts": 7, "comments": 2, "likes": 12, "text": "彼得林奇手下的基金经理，乔治·诺布尔在11月24日访谈中看空Anthropic上市，核心观点： 1、估值离谱，增长在放缓，现金流严重为负，还背着巨额算力承诺。 2、解禁安排不合理，除公开发行的9亿股外，还有3亿多股上市当天就能卖，下个月更有超30亿股解禁，是在找人接盘。 3、行业竞争残酷、价格天天降", "url": "https://weibo.com/detail/5369515406003422"}, {"date": "2026-11-26", "time": "13:07", "topic": "AI 洞察", "form": "纯文字", "reads": 7731, "reposts": 10, "comments": 2, "likes": 13, "text": "Anthropic报告《Working with AI》解读 数据基于58家企业、66场访谈，近300个AI应用用例。 1、高价值AI应用往往要改组织流程或岗位，价值与变动程度正相关（r=0.39），但只是相关性并非因果。 2、价值约55%来自扩产出、提质量、做新工具，仅19%来自降成本。 3、就业影响边界要分清：仅2家因AI完全", "url": "https://weibo.com/detail/5369489954442682"}, {"date": "2026-11-26", "time": "09:27", "topic": "AI 工具/实操", "form": "纯文字", "reads": 17309, "reposts": 24, "comments": 5, "likes": 75, "text": "选 agent 的一些心得 ❶自己用：Claude Harness+ds 4.1 flash（性价比） ❷培训用：workbuddy（合规+鹅厂生态） ❸客户用：DeepSeek Harness 私有化部署（定制级+数据安全）", "url": "https://weibo.com/detail/5369434735904624"}, {"date": "2026-11-26", "time": "08:56", "topic": "AI 洞察", "form": "纯文字", "reads": 4152, "reposts": 2, "comments": 0, "likes": 4, "text": "单人使用AI比组织使用AI效率高，因为任务单一，人机协同的协作机制也简单，没有部门墙的限制。智能组织的难点在于，如何在“人-机”和“人-人”两个协作机制间找到提效的最佳平衡点，以应对复杂任务。", "url": "https://weibo.com/detail/5369426855858376"}, {"date": "2026-11-25", "time": "22:35", "topic": "AI 工具/实操", "form": "图文", "reads": 33812, "reposts": 35, "comments": 9, "likes": 92, "text": "Claude 的 Harness+DeepSeek v4.1 flash，20 天消耗了小 10 亿 token，70 元人民币，帮我做了五六个视频和一堆日常工作，挺划算了。", "url": "https://weibo.com/detail/5369270710046077"}, {"date": "2026-11-25", "time": "13:01", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4499, "reposts": 3, "comments": 0, "likes": 10, "text": "珀利因为懒得起身换台发明了遥控器，火哥因为懒得做视频搭建了一座视频工厂。AI让勤奋贬值，却把真正想解决问题的驱动力变得值钱。 文章：我没有刻意学过任何一项 AI 技术，只是太懒了，一个“懒人”是如何使用 AI 的http://t.cn/AXTY3ECg", "url": "https://weibo.com/detail/5369126038276766"}, {"date": "2026-11-25", "time": "09:45", "topic": "AI 工具/实操", "form": "图文", "reads": 8895, "reposts": 10, "comments": 5, "likes": 16, "text": "你敢相信，这是25年前的论文吗？2001年，这篇论文就已经在研究基于多Agent技术的CAPP系统。任务分解、多个Agent协作、自主执行，这些现在AI圈经常讨论的概念，25年前就已经出现在国内学者的研究里了。", "url": "https://weibo.com/detail/5369076811563877"}, {"date": "2026-11-24", "time": "22:51", "topic": "AI 洞察", "form": "纯文字", "reads": 6418, "reposts": 3, "comments": 0, "likes": 16, "text": "同事在成为新客户，AI在成为新同事。判断力决定上限，责任心守住下限。岗位制向项目制进化，契约成为唯一可流通的共识。", "url": "https://weibo.com/detail/5368912185132031"}, {"date": "2026-11-23", "time": "22:23", "topic": "AI 公司/产业", "form": "图文", "reads": 8158, "reposts": 0, "comments": 3, "likes": 10, "text": "有时候不得不佩服女人的第六感～ #英伟达重新任命黄仁勋为CEO#", "url": "https://weibo.com/detail/5368542916516395"}, {"date": "2026-11-23", "time": "22:11", "topic": "AI 公司/产业", "form": "图文", "reads": 7140, "reposts": 3, "comments": 0, "likes": 9, "text": "黄仁勋回来了……狗血的剧情 前几天川普家族抄底1000万英伟达 这事就像被做局了一样 #英伟达重新任命黄仁勋为CEO#", "url": "https://weibo.com/detail/5368539773141999"}, {"date": "2026-11-23", "time": "22:02", "topic": "AI 工具/实操", "form": "纯文字", "reads": 10646, "reposts": 3, "comments": 3, "likes": 12, "text": "晚上吃饭时，和一位央视的朋友聊天儿，他平时很少用AI，他说AI 再强也拍不出斯皮尔伯格的作品，所以AI 是有局限的。这话听着没错，但细究就有问题了。 作为AI 实践者，我抛出的观点是：这个世界上大概率会有一个人的天赋不逊于斯皮尔伯格，碍于影响力和实力，无法用超越的作品来兑现艺术天赋，而一旦", "url": "https://weibo.com/detail/5368537409389897"}, {"date": "2026-11-23", "time": "13:47", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4304, "reposts": 2, "comments": 0, "likes": 4, "text": "先评估任务，再选用工具。任务的价值越大，越要用好工具。这是“价值驱动工具”的常识。 你打官司、拟合同、读病例、搞开发，把这么重要的任务交给低参数AI工具，这是很违背常识的。 平时聊天、查询点简单信息，免费工具够使，严肃任务还是得仰仗付费模型。❶判断任务的价值高低，❷了解AI工具的边界", "url": "https://weibo.com/detail/5368412919565419"}, {"date": "2026-11-22", "time": "20:12", "topic": "AI 公司/产业", "form": "纯文字", "reads": 11688, "reposts": 2, "comments": 5, "likes": 21, "text": "我身边唯二 Claude没封的，都是用国外朋友注册的，而且从账号注册、支付到IP 专线，都是一水儿的海外操办，身份也非大陆籍。而且尽量使用终端模式，使用内容不涉及任何本土话题，慎之又慎。 不知道他俩能坚持多久，感觉对于A畜来说，这点伎俩估计也会被发现。黎曼猜想都能搞定，封禁这点事儿，不算难", "url": "https://weibo.com/detail/5368147403868319"}, {"date": "2026-11-21", "time": "18:40", "topic": "AI 洞察", "form": "纯文字", "reads": 7571, "reposts": 7, "comments": 5, "likes": 21, "text": "Anthropic有5300名员工，5600万用户，今年10个月创造了5400亿¥营收。用户人均贡献1万收入，员工人均创造1亿收入。 互联网的流量思维失效，大厂的人海战术失效。token质量和AI原生组织，成了稀缺。", "url": "https://weibo.com/detail/5367762029380031"}, {"date": "2026-11-21", "time": "16:31", "topic": "AI 工具/实操", "form": "纯文字", "reads": 7514, "reposts": 1, "comments": 2, "likes": 5, "text": "AI使用的好，其实是AI训练的好，然后被训练好的AI取代自己的工作，比如把自己的经验、隐性知识、工作流程等，都手把手教会AI。不用AI会被淘汰，用了还是被淘汰。这是一种悖论。", "url": "https://weibo.com/detail/5367729345271100"}, {"date": "2026-11-21", "time": "00:09", "topic": "AI 公司/产业", "form": "图文", "reads": 16356, "reposts": 59, "comments": 6, "likes": 70, "text": "Claude + Zlib =1亿本藏书的图书馆 随时检索，任意下载，看书自由！ 仓库：github.com/heartleo/zlib", "url": "https://weibo.com/detail/5367482375997570"}, {"date": "2026-11-20", "time": "21:33", "topic": "AI 公司/产业", "form": "纯文字", "reads": 7499, "reposts": 3, "comments": 0, "likes": 8, "text": "在 Axios 峰会上，Anthropic CEO 达里奥·阿莫迪强烈反对向中国出售高端芯片，认为此举“完全疯狂”。 他指出，虽然中国在能源基建、数据中心、应用生态等方面领先，但芯片制造仍是其短板。若将芯片卖给中国，可能让对方迅速超越。 他强调，芯片技术关乎国家安全与未来命运，目前这是美国唯一的技术优", "url": "https://weibo.com/detail/5367442956356067"}, {"date": "2026-11-20", "time": "19:09", "topic": "AI 工具/实操", "form": "纯文字", "reads": 24552, "reposts": 9, "comments": 4, "likes": 8, "text": "实测下来发现—- Claude harness+opus5.5，能跑300多步的长任务，Claude harness+DeepSeek flash 能跑100多步，DeepSeek harness+flash能跑50多步，WorkBuddy则只能跑30步。 长任务才是Agent能力的重要试金石。", "url": "https://weibo.com/detail/5367406911294609"}, {"date": "2026-11-20", "time": "12:21", "topic": "AI 工具/实操", "form": "纯文字", "reads": 9746, "reposts": 14, "comments": 14, "likes": 23, "text": "前两天参加一个线下活动，现场买了 1 本书，原价 88 元。回头在 ima 知识库里无意间搜到了这本书的电子版，免费下载后，蒸馏成了一个 skill，正好某个项目组需要，就随时调用了，效果杠杠的。一顿操作下来，发现纸质书不香了，还有种冲动消费的蠢感。 有了这个经历，有几个疑问—— ❶读纸质书还是普", "url": "https://weibo.com/detail/5367304022133280"}, {"date": "2026-11-20", "time": "09:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5129, "reposts": 6, "comments": 0, "likes": 11, "text": "需求解读 x工作流 x 上下文 x 工具 = AI使用效果 好问题是第一位的，上下文、工作流和工具只是解决问题的方法。现在都在卷答案端，判断什么是值得做的需求，才体现真正的实力。这意味着 80% 的时间应该放在客户身上。上下文是可以积累的，工作流直接体现对业务的理解，工具则是可以选择和采购的。", "url": "https://weibo.com/detail/5367260776762377"}, {"date": "2026-11-19", "time": "23:04", "topic": "AI 公司/产业", "form": "图文", "reads": 23153, "reposts": 22, "comments": 15, "likes": 44, "text": "Claude 的两个替代方案 ❶ 其它 Harness+Claude 模型：比如Google 的 Antigravity 调用 opus5.5（有点难用） ❷ Claude Harness+其他模型：用 Claude Harness 调用 DeepSeek Flash （最有性价比）", "url": "https://weibo.com/detail/5367103496652868"}, {"date": "2026-11-19", "time": "21:17", "topic": "AI 工具/实操", "form": "纯文字", "reads": 6653, "reposts": 6, "comments": 0, "likes": 19, "text": "Harness是渠道商，token是商品，场景是客户需求。目前世界第一智能渠道商是Claude，最好的token商品是A\\全家桶，国产第一则是WorkBuddy，国产最好的token商品是DeepSeek全家桶。世界最大的客户需求是coding，国内则是多模态。", "url": "https://weibo.com/detail/5367076583640263"}, {"date": "2026-11-19", "time": "09:20", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5731, "reposts": 2, "comments": 4, "likes": 8, "text": "WorkBuddy的日活跃用户（DAU）超过1000万，每天消耗100万亿token，最近七天的收入按年化折算超过5亿美元，是腾讯会议的两倍以上，三季度收入是第二季度的5倍以上，中国百强企业已有60%成为它的客户。 杀疯了！Claude越禁，国产agent越赚。", "url": "https://weibo.com/detail/5366896151233905"}, {"date": "2026-11-18", "time": "17:02", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4399, "reposts": 0, "comments": 2, "likes": 4, "text": "诺贝尔有文学奖，没有艺术奖，说明“写作比拍视频难”。事实也是，能写出好文字的人，少之又少，但用AI做有趣短剧的就特别多。", "url": "https://weibo.com/detail/5366650119654776"}, {"date": "2026-11-18", "time": "15:50", "topic": "AI 公司/产业", "form": "图文", "reads": 24318, "reposts": 1, "comments": 0, "likes": 2, "text": "湘雅二院这种全AI论文，也不能怪学术素养不高，一把尺子的1厘米里面有12毫米，一颗小鼠肉瘤密度堪比实心花岗岩，湖南省（Hunan）变成了“人类省（Human）”，这些错误只能反映AI能力太差了。 如果真要让AI给你写论文提效，起码要做3点： ❶ 充值用最强的模型，这种错误大概率能避免； ❷ 先做独立研", "url": "https://weibo.com/detail/5366631985578369"}, {"date": "2026-11-18", "time": "08:29", "topic": "AI 公司/产业", "form": "图文", "reads": 11686, "reposts": 3, "comments": 0, "likes": 10, "text": "英伟达很多业务是黄仁勋个人关系搞定的，他不在了，合作商闹事是自然的。但美国不缺一个英伟达，为了zz利益，可以被牺牲。黄仁勋回归的可能性很低。", "url": "https://weibo.com/detail/5366520986995332"}, {"date": "2026-11-17", "time": "19:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5958, "reposts": 10, "comments": 5, "likes": 11, "text": "戴锦华教授关于AI的9个思考。 「我们完全没有意识到，AI对我们置身的社会意味着什么。 我们仍然愚蠢地以为，我们拥有了新的工具、新的技术手段，我们正享有新的技术便利。 很可能在短时间之内，AI把我们这些人类，这些肉身的存在，都贬低为它的序列的末端」。 01 这是一场文明层级的变化。 人类整", "url": "https://weibo.com/detail/5366324807078929"}, {"date": "2026-11-17", "time": "09:14", "topic": "AI 洞察", "form": "纯文字", "reads": 6278, "reposts": 7, "comments": 0, "likes": 14, "text": "AI Native组织的3个对齐 ❶ 能力对齐 人懂AI：全员掌握AI能力 AI懂人：AI嵌入工作流 ❷ 战略对齐 引入“决策看板”，依据客观数据做决策，保持战略一致性，减少不必要会议，提升全员判断力 ❸执行对齐 落地订制级的办公Agent，岗位制向项目制转变，以客户价值的交付结果对齐组织目标", "url": "https://weibo.com/detail/5366169973293681"}, {"date": "2026-11-17", "time": "00:06", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4995, "reposts": 2, "comments": 0, "likes": 7, "text": "AI能力对齐是战术，上下文对齐才是战略。", "url": "https://weibo.com/detail/5366031897334030"}, {"date": "2026-11-16", "time": "09:01", "topic": "AI 洞察", "form": "图文", "reads": 9827, "reposts": 13, "comments": 4, "likes": 23, "text": "自媒体寒冬来了，看看这些大V 们的体感，寒风咧咧。AI 所到之处，寸草不生。注意力这片草原，正在经历换代前的最后厮杀。就拿我这个号来说，纯粹是因为有表达欲、写些碎碎念，整理一下思考，要是为了赚钱生活，估计早投胎 800 次了。 这是一个除了钱啥都过剩的时代，从商品到App，再到职业，需求萎缩", "url": "https://weibo.com/detail/5365804247812157"}, {"date": "2026-11-15", "time": "12:30", "topic": "AI 公司/产业", "form": "纯文字", "reads": 33991, "reposts": 40, "comments": 3, "likes": 68, "text": "科技评测圈做过一个测算：用 Fable 5.2 从零构建一套完整的 Microsoft Excel，大约只需要 50 个小时。而按照大模型过去三年的进化斜率，这个数字正在以指数级坍缩：2027 年，需要 7 小时；2029 年，需要 8 分钟；到了 2031 年，重写一套统治了人类商业世界四十年的复杂工业软件，只需要 8 秒。真正焦虑", "url": "https://weibo.com/detail/5365494477490034"}, {"date": "2026-11-15", "time": "12:18", "topic": "AI 工具/实操", "form": "转发", "reads": 4569, "reposts": 2, "comments": 1, "likes": 9, "text": "第二个解决方案：Claude的harness+中转站的token，效果更好，缺点是成本激增，另外上下文被拿走。从结果出发，还是选择了方案二。", "url": "https://weibo.com/detail/5365491361387219"}, {"date": "2026-11-14", "time": "22:09", "topic": "AI 洞察", "form": "纯文字", "reads": 5715, "reposts": 7, "comments": 0, "likes": 12, "text": "关于AI的一些思考 ❶ 人是AI的心，AI是人的脑。不是谁取代谁，而是二者能否协同。 ❷ 个人利用AI提效容易，难在组织的同步提效。组织治理开始引入“人+AI”的变量，协作流升级，成了组织治理的新命题。低效的旧协作流，将成为组织AI的最大障碍。 ❸ AI的初步成效，90%归功于模型能力和Harness效率，", "url": "https://weibo.com/detail/5365277786113054"}, {"date": "2026-11-13", "time": "23:32", "topic": "AI 洞察", "form": "纯文字", "reads": 5734, "reposts": 4, "comments": 1, "likes": 12, "text": "人是AI的心，AI是人的脑。 不是谁取代谁，而是协同。", "url": "https://weibo.com/detail/5364936228474363"}, {"date": "2026-11-13", "time": "18:10", "topic": "AI 公司/产业", "form": "纯文字", "reads": 65799, "reposts": 42, "comments": 16, "likes": 104, "text": "用了 1 年的 Claude 账号，还是被封了，领教了Amodei 的厉害。但是，Claude 强大的不止是模型，还有它的 Harness。模型被禁用，Harness 依然是最优的，搭配上 DeepSeek V4.1 Flash，模型能力照样能被最大化激发。Claude Harness+DeepSeek V4.1 Flash，算是给普通用户的折中方案。", "url": "https://weibo.com/detail/5364855230172317"}, {"date": "2026-11-13", "time": "16:00", "topic": "AI 公司/产业", "form": "纯文字", "reads": 17544, "reposts": 0, "comments": 2, "likes": 10, "text": "有个朋友说，黄仁勋桃色事件的幕后操纵者，有Anthropic创始人Amodei，因为ANT近期准备上市，NVIDIA不出点货，没资金承接。 #黄仁勋辞职#", "url": "https://weibo.com/detail/5364822522724546"}, {"date": "2026-11-12", "time": "14:28", "topic": "AI 洞察", "form": "纯文字", "reads": 4989, "reposts": 1, "comments": 0, "likes": 9, "text": "只要AI 无法直接且自主的带来营收，人的价值就是最高的。", "url": "https://weibo.com/detail/5364436996983916"}, {"date": "2026-11-11", "time": "23:08", "topic": "AI 工具/实操", "form": "纯文字", "reads": 8449, "reposts": 6, "comments": 0, "likes": 9, "text": "Palantir CEO卡普在Q3 2026财报会上抛出一个反直觉观点：企业的基本单位不是知识工作者，而是工作流。给员工配AI、提升个人效率，在财报上可能体现不出任何真实回报。真正的价值来自AI深度嵌入端到端业务工作流，才能产生可量化的商业收益。", "url": "https://weibo.com/detail/5364205567608641"}, {"date": "2026-11-11", "time": "19:39", "topic": "AI 洞察", "form": "转发", "reads": 4549, "reposts": 0, "comments": 0, "likes": 7, "text": "影视饭圈文化最盛，被AI短剧洗牌出局，是注定的。", "url": "https://weibo.com/detail/5364152978641920"}, {"date": "2026-11-10", "time": "20:28", "topic": "AI 洞察", "form": "图文", "reads": 9278, "reposts": 3, "comments": 3, "likes": 9, "text": "关于AI短剧的两个数据 ❶一部80分钟的AI短剧，平均成本9100元。 ❷92%的短剧不赚钱，4.4%的剧毛利率400%+。", "url": "https://weibo.com/detail/5363802763694151"}, {"date": "2026-11-10", "time": "20:23", "topic": "AI 洞察", "form": "纯文字", "reads": 5703, "reposts": 2, "comments": 2, "likes": 7, "text": "一个客户学会AI后，原来做图片OCR，一个员工1天最多做300张，现在用AI做100张的时间只用188秒，提效50倍，客户直接被震撼。重复且标准化的活儿，AI太擅长此道。", "url": "https://weibo.com/detail/5363801639621130"}, {"date": "2026-11-10", "time": "09:56", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5685, "reposts": 4, "comments": 1, "likes": 9, "text": "模型没有大量的上下文和推理，也不会产生智能，人没有大量记忆和逻辑训练，也不可能产生判断力。", "url": "https://weibo.com/detail/5363643719880067"}, {"date": "2026-11-10", "time": "09:25", "topic": "AI 公司/产业", "form": "纯文字", "reads": 5273, "reposts": 2, "comments": 0, "likes": 13, "text": "少把时间放在模型能力和产品上，多关注如何把既有的AI能力解决客户端的具体问题上。前者是一种能力幻觉，后者才是价值落地。", "url": "https://weibo.com/detail/5363635906152030"}, {"date": "2026-11-09", "time": "08:30", "topic": "AI 公司/产业", "form": "纯文字", "reads": 5349, "reposts": 4, "comments": 1, "likes": 18, "text": "如果你卖的是工具（tool），你就在和模型赛跑。 如果你卖的是结果（result），模型越强你越赚。", "url": "https://weibo.com/detail/5363259827031795"}, {"date": "2026-11-09", "time": "00:40", "topic": "AI 洞察", "form": "纯文字", "reads": 8226, "reposts": 3, "comments": 7, "likes": 12, "text": "宇树老板王兴兴说，所有人对AI的信仰都不够，包括他自己，全世界最多5000人了解最尖端 AI。", "url": "https://weibo.com/detail/5363141543985242"}, {"date": "2026-11-08", "time": "17:29", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5963, "reposts": 2, "comments": 2, "likes": 7, "text": "个人agent如果不断沉淀我的喜好，并精准匹配B端供给，我大概率会把消费决策权委托给它，而且不会使用某一家agent的前端，相反会coding一个，并把memory文档沉淀在本地。如果这个事实普遍发生，今天互联网商业模式的价值，都得重估。", "url": "https://weibo.com/detail/5363033045729827"}, {"date": "2026-11-08", "time": "16:28", "topic": "AI 工具/实操", "form": "纯文字", "reads": 5063, "reposts": 5, "comments": 0, "likes": 10, "text": "Agent 的能力 = 模型 × Harness × 环境（工具、权限、数据） ❶模型决定能力的上限，Harness 决定这个上限能兑现多少。模型本身不具备的推理能力，Harness 补不出来。 ❷能调用哪些工具、有什么权限、能读到哪些数据，直接决定 Agent 能做什么事。再强的模型加再好的 Harness，没有接入企业系统，也", "url": "https://weibo.com/detail/5363017527334229"}, {"date": "2026-11-08", "time": "12:44", "topic": "AI 工具/实操", "form": "纯文字", "reads": 13925, "reposts": 49, "comments": 1, "likes": 61, "text": "Claude工程主管 Felix Rieseberg分享的提示词技巧 如果你还在跟AI说\"你是一位某某专家\"，这是2024年的老掉牙写法了。 更好的提示词写法是“三度提示词法”—- ❶ 高度：别只盯着眼前这一步，先说清最终要什么。 \"帮我回复这条差评\"换成\"帮我让这类差评别再出现\"，再把差评和退货原因丢给它。 （解", "url": "https://weibo.com/detail/5362961381589028"}, {"date": "2026-11-08", "time": "09:57", "topic": "AI 工具/实操", "form": "纯文字", "reads": 14578, "reposts": 12, "comments": 1, "likes": 12, "text": "用好 AI 的本质 你是产品经理，AI 是你的研发团队 1. 需求不是用户说的，是你挖出来的 用 AI：别问「怎么做」，先说清「要完成什么任务」。AI 负责答案，你负责问题。 2. 从终局倒推，先写发布稿再开工 用 AI：先定验收标准，再写提示词。不知道什么叫「好」，AI 也不会知道。 3. 专注就是说不 用 A", "url": "https://weibo.com/detail/5362919128435795"}, {"date": "2026-11-08", "time": "01:18", "topic": "AI 工具/实操", "form": "纯文字", "reads": 10563, "reposts": 6, "comments": 4, "likes": 7, "text": "在2026未来科学大奖周论坛上，张亚勤提问腾讯首席AI科学家姚顺雨：开发者可以随时切换Agent，各家公司的用户黏性在哪？ 姚顺雨指出护城河更多在产品层而非模型层，体现在两方面：❶是数据与上下文，比如微信AI虽然不一定最聪明，但了解你的日历、好友和行程，难以替代；❷是信任，即用户是否愿意让AI", "url": "https://weibo.com/detail/5362788660414885"}, {"date": "2026-11-07", "time": "15:39", "topic": "AI 洞察", "form": "纯文字", "reads": 8344, "reposts": 9, "comments": 2, "likes": 22, "text": "有两个观察：❶ 随着就业越来越难，短剧成了卖火柴小女孩手里的蜡烛，它不能灭。❷ 企业经营成本抬升，只能用AI 替代更多员工以降本，AI 会更加刚需。 基于此，失业的个体不妨调整心态，借此机会学习AI，把自己的擅长通过AI能力变成作品甚至商品，并通过短视频宣传出去，等于是把高成本就业", "url": "https://weibo.com/detail/5362643021859028"}, {"date": "2026-11-06", "time": "18:56", "topic": "AI 洞察", "form": "纯文字", "reads": 6145, "reposts": 3, "comments": 6, "likes": 6, "text": "看到一个评论，说民主党主张暂停AI开发，本质是为了制造AI抄底机会，不想给共和党高价接盘，换党背后是换庄，没谁会故意错过AI的强大叙事。", "url": "https://weibo.com/detail/5362329996757682"}, {"date": "2026-11-06", "time": "11:00", "topic": "AI 工具/实操", "form": "纯文字", "reads": 7241, "reposts": 10, "comments": 0, "likes": 28, "text": "最近使用AI 的两个心得 ❶ 不会让AI 轻易给答案，而是先抛出自己的一个洞察给AI，让它从客观数据和他人观点上给予分析评估，并得出AI 的结论，我再做判断，最终得出一个“人机共识”的结论。 这个习惯的好处是，我保留了自己的思考能力，也通过AI弥补了视角的缺憾，AI也积累了我的上下文，并写入规则", "url": "https://weibo.com/detail/5362210276902895"}, {"date": "2026-11-06", "time": "00:00", "topic": "AI 洞察", "form": "纯文字", "reads": 5514, "reposts": 5, "comments": 1, "likes": 6, "text": "AI的主线是“AI加速派 vs 被AI替代者”，这条线横穿两党。两党的差别在于，共和党高层更亲AI，民主党选民更担忧AI。无独有偶，国内央媒也开始吹风AI带来失业，AI风谲云诡。", "url": "https://weibo.com/detail/5362044284437567"}, {"date": "2026-11-05", "time": "19:16", "topic": "AI 公司/产业", "form": "纯文字", "reads": 8207, "reposts": 1, "comments": 3, "likes": 5, "text": "民主党拿下两院后，AI赛道的泡沫要刺破了吗？ http://t.cn/AXYUOKtd", "url": "https://weibo.com/detail/5361972837090221"}, {"date": "2026-11-05", "time": "09:36", "topic": "AI 公司/产业", "form": "纯文字", "reads": 4769, "reposts": 1, "comments": 0, "likes": 7, "text": "Claude 真成了如影随形的贴身助理，客户要一堆资料，填表、出调研题目、制作手册等等等，都是重复且琐碎的活儿，之前没个几天搞不定，现在我只把客户的意图和deadline 聊清楚，并采集下来喂给 Claude，然后把知识库权限放开，半小时就完工了。 而且这个过程所行成的依赖感，再也回不到原来的工作方式", "url": "https://weibo.com/detail/5361826862990534"}, {"date": "2026-11-04", "time": "13:07", "topic": "AI 工具/实操", "form": "纯文字", "reads": 6462, "reposts": 10, "comments": 1, "likes": 13, "text": "人和AI 合作的场景是这样的—— 人负责聊天，聊需求、兴趣、预算等，旁边开着Agent，等聊完了，直接告诉Agent 根据聊天内容做出符合需求的产品，并跟对方确认，一旦没问题了，就继续聊商务直至收款，完成从需求到交付的商业闭环。 在这个过程中，人聊的是需求确认和拿单子，中间的产品交付，则交给Ag", "url": "https://weibo.com/detail/5361517482476788"}, {"date": "2026-11-03", "time": "23:12", "topic": "AI 公司/产业", "form": "纯文字", "reads": 10785, "reposts": 13, "comments": 5, "likes": 14, "text": "国产模型每天做的三件事 ❶疯狂搞号蒸馏海外模型，保证能力进化； ❷到处找新数据训练模型，确立垂直优势； ❸使劲给模型找应用场景，让token 变现。", "url": "https://weibo.com/detail/5361307303809342"}, {"date": "2026-11-03", "time": "22:18", "topic": "AI 公司/产业", "form": "图文", "reads": 6116, "reposts": 0, "comments": 0, "likes": 8, "text": "小时候等电视剧开播，现在等Claude重置。你追求什么，就被什么硬控。", "url": "https://weibo.com/detail/5361293860798660"}, {"date": "2026-11-03", "time": "16:09", "topic": "AI 工具/实操", "form": "纯文字", "reads": 59568, "reposts": 88, "comments": 13, "likes": 201, "text": "绝对实力碾压一切奇技淫巧。这句话在用AI 上特别明显。 5 月份参加腾讯的一个活动，现场认识一位用 skill 出书的高手，用 agent 调用出版 skill，半天儿就生出来一本排版漂亮、逻辑合理的出版物，当时还羡慕不已。直到最近用 Claude 把最近的思考进行梳理，4 个小时左右，出来一本质量上乘的书。 LLM", "url": "https://weibo.com/detail/5361201036921495"}, {"date": "2026-11-03", "time": "15:37", "topic": "AI 洞察", "form": "纯文字", "reads": 5809, "reposts": 5, "comments": 0, "likes": 10, "text": "流量结构在暗暗的发生变化，红果案例带来的最大启发是：AI 生产+视频分发，正在成为重构垂直赛道的基本起盘框架。 比如，seedance 制作+红果分发，然后发动创作者全面参与，创造了爆红的短剧生态，击垮的是腐朽的影视产业。 如果把这个框架复制到其他垂直赛道，就会推演出以下业态—— ❶ 游戏行业", "url": "https://weibo.com/detail/5361192893679546"}, {"date": "2026-11-03", "time": "13:29", "topic": "AI 洞察", "form": "转发", "reads": 2015, "reposts": 0, "comments": 0, "likes": 3, "text": "家长卷家长，辅导机构卷学校，AI 卷孩子，教育三大卷，就为挣口饭。", "url": "https://weibo.com/detail/5361160594656881"}, {"date": "2026-11-03", "time": "11:36", "topic": "AI 工具/实操", "form": "纯文字", "reads": 4288, "reposts": 3, "comments": 0, "likes": 3, "text": "RACI 责任矩阵 RACI 是项目 / 组织里用来明确一件事谁做、谁拍板、谁知情、谁被咨询的责任分工工具，四个字母分别对应四种角色： - R = Responsible（执行负责人）：干活的人，实际落地任务，对任务交付负责，一件事可以多个 R - A = Accountable（最终批准人 / 责任人）：拍板、背最终结果，只有一", "url": "https://weibo.com/detail/5361132111136324"}];
-    const SKILLS = [{"id": "gmcaea", "title": "GMCAEA 六步法", "slug": "gmcaea", "cat": "Agent 落地", "desc": "陈菜根 GMCAEA 六步法（Goal 目标 · Memory 记忆 · Context 上下文 · Action 工作流 · Evaluation 评测 · Asset 资产），出自《全岗位 AI Agent 实战手册》。用来把\"想用 AI\"变成一项可验收、有人负责、能证明效果的任务，再沉淀成模板、Skill、Agent、SOP。附 17 个复合案例和 83 张岗位机会卡（董事长、CEO、HR、财务、法务、市场、销售、产品、研发、设计、运营、采购、生产、客服、数据、PMO 等）。以下情况都用它，即使用户没提 GMCAEA：问\"我们公司/部门/团队怎么落地 AI\"\"AI 从哪下手\"\"先拿什么任务试点\"\"想用 AI 给团队提效\"\"帮我给 XX 岗位设计一个 Agent / 数字员工 / AI 助手\"\"这个流程能不能交给 AI\"\"AI 试点效果怎么证明\"\"员工都在用 AI 但看不到效果\"\"AI 项目推不动/没效果怎么办\"\"上了 AI 客服/机器人反而投诉变多、效果变差\"\"怎么评估 AI 值不值\"\"买了 AI 工具没人用\"\"AI 转型路线图/90 天计划\"\"写 AI 落地方案、内训课件/培训大纲、咨询诊断报告\"，或者要审一份 AI 方案、Agent 设计、提示词流程，判断风险和责任边界。不用于：单纯推荐 AI 工具、写代码、讲模型原理。", "files": 7, "size": "45 KB", "shortDesc": "陈菜根 GMCAEA 六步法（Goal 目标 · Memory 记忆 · Context 上下文 · Action 工作流 · Evaluation 评测 · Asset 资产），出自《全岗位 AI Agent 实战手册》。用来把\"想用 AI\"变成一项可验收、有人负责、能证明效果的任务，再沉淀成模板…", "price": 99}, {"id": "course-design", "title": "六步做课程法", "slug": "course-design", "cat": "课程开发", "desc": "六步做课程法（定靶子、定内容、定结构、定教法、定呈现、复评），每一步给可照做的动作、句式模板和检查点。以下情况都用它：从零设计一门课、写课程大纲或招生页、搭内训课件、改已有课件、判断一门课值不值得推、用户说\"帮我做一门课/设计个课/这课怎么搭/大纲怎么写/课件怎么改\"。不用于给现成课程打分评审，那用 course-score。", "files": 4, "size": "23 KB", "shortDesc": "六步做课程法（定靶子、定内容、定结构、定教法、定呈现、复评），每一步给可照做的动作、句式模板和检查点。以下情况都用它：从零设计一门课、写课程大纲或招生页、搭内训课件、改已有课件、判断一门课值不值得推、用户说\"帮我做一门课/设计个课/这课怎么搭/大纲怎么写/课件怎么改\"。不用于给现成课程打分评审，那用…", "price": 99}, {"id": "course-score", "title": "课程 100 分评审表", "slug": "course-score", "cat": "课程开发", "desc": "15 项 100 分的课程评分表（问题诊断 30 · 内容价值 30 · 逻辑结构 15 · 教学设计 15 · PPT 设计 10），逐项给分并注明证据出处，输出总分、档位、最大失分和改进清单。以下情况都用它，即使用户没提\"打分\"：评审讲师交来的课程大纲、课件、逐字稿、试讲录像；内训或公开课开课前审核；比较同一门课的几个版本哪版更好；判断一门课适合新手还是高手；\"这门课能打几分/帮我评课/挑毛病/课件合格吗/这个大纲值不值得推\"；代理商推课先过一遍；内训课后复盘课程设计。不用于：评讲师表达能力和台风、定讲师课时费、替课程写内容。", "files": 3, "size": "10 KB", "shortDesc": "15 项 100 分的课程评分表（问题诊断 30 · 内容价值 30 · 逻辑结构 15 · 教学设计 15 · PPT 设计 10），逐项给分并注明证据出处，输出总分、档位、最大失分和改进清单。以下情况都用它，即使用户没提\"打分\"：评审讲师交来的课程大纲、课件、逐字稿、试讲录像；内训或公开课开课前…", "price": 99}, {"id": "task-score", "title": "AI 任务前后测打分", "slug": "task-score", "cat": "Agent 落地", "desc": "前后测打分（GMCAEA 六步里的 E 评估）。拿一项用 AI 做完的真实任务，按四维给参考分——准确（1–5）、能直接用（改几轮）、站在对方角度（1–5）、用时（含复核，分钟），再判断问题出在哪一层（目标/上下文/工作流/提示词/工具），产出一页《前后测记录表》，装配前后两列都在，附一句改进记录。以下情况都用它，即使用户没提\"前后测\"：给一份稿子、方案、报告、邮件、岗位卡、课件、skill 产出打分；\"这次比上次好在哪\"\"AI 做的能不能直接用\"\"还要改几轮\"\"问题出在哪一层\"\"帮我填前后测表\"；内训现场和课后复盘一项任务的装配效果；比较同一任务装配前后的两个版本。不用于：评课程设计（用 course-score）、评讲师台风、员工绩效考核、估算团队整体提效。", "files": 5, "size": "12 KB", "shortDesc": "前后测打分（GMCAEA 六步里的 E 评估）。拿一项用 AI 做完的真实任务，按四维给参考分——准确（1–5）、能直接用（改几轮）、站在对方角度（1–5）、用时（含复核，分钟），再判断问题出在哪一层（目标/上下文/工作流/提示词/工具），产出一页《前后测记录表》，装配前后两列都在，附一句改进记录…", "price": 99}, {"id": "caigen-book", "title": "菜根写书", "slug": "caigen-book", "cat": "内容创作", "desc": "菜根写书。用于陈菜根或 OneX 从课件、内训案例、方法论策划中文非虚构书，按菜根文风试写样章、续写书稿、核查引证、审校全书或排版交稿。适用于管理思想书、工具书、岗位手册、青少年成长读物。普通公众号文章和单独做课件另行处理。", "files": 6, "size": "11 KB", "shortDesc": "菜根写书。用于陈菜根或 OneX 从课件、内训案例、方法论策划中文非虚构书，按菜根文风试写样章、续写书稿、核查引证、审校全书或排版交稿。适用于管理思想书、工具书、岗位手册、青少年成长读物。普通公众号文章和单独做课件另行处理。", "price": 99}, {"id": "caigen-gongzhonghao", "title": "菜根公众号小助手", "slug": "caigen-gongzhonghao", "cat": "内容创作", "desc": "陈菜根公众号小助手：用户只给「选题 + 自己的原创思考」，直接写出陈菜根口吻的爆款公众号文章，并生成带一键复制的发布页 HTML（暖白底 + 墨黑 + 品牌橙杂志风排版、自动编号小节、金句块、5–7 张代码绘制的 16:9 插图、900×383 头图和 1:1 分享图、发布前检查、每张图可单独复制/下载）。用户说「写篇公众号」「出一篇公众号文章」「这个选题帮我写成文章」「按上次那篇的格式再来一篇」，或发来选题和一段观点要成文时都用它，即使没提技能名字。有口播稿和录音要做视频时用 caigen-koubo-video。", "files": 10, "size": "32 KB", "shortDesc": "陈菜根公众号小助手：用户只给「选题 + 自己的原创思考」，直接写出陈菜根口吻的爆款公众号文章，并生成带一键复制的发布页 HTML（暖白底 + 墨黑 + 品牌橙杂志风排版、自动编号小节、金句块、5–7 张代码绘制的 16:9 插图、900×383 头图和 1:1 分享图、发布前检查、每张图可单独复制/…", "price": 99}, {"id": "caigen-koubo-video", "title": "口播视频一条龙", "slug": "caigen-koubo-video", "cat": "视频制作", "desc": "陈菜根口播视频一条龙：拿到「口播稿 + 录音」，自动逐字对齐，按固定版式（暖白底 + 墨黑 + 品牌橙的杂志风动画）套模板出 16:9 讲解视频，画面动作踩在关键词上，自带同步字幕、配乐音效、3:4 手机封面、各平台文案，以及一篇配好封面和插图、能一键复制粘贴到公众号的爆款文章（HTML）。用户说「做视频」「出个口播视频」「给这段录音配画面」「按上次那个风格再做一期」「AI 真相新一期」「围绕这期写篇公众号文章」，或者发来稿子和音频文件时，都用这个技能，即使没提到技能名字。没有录音只有稿子时也用它（先让用户录音）。不是这套固定版式的视频（宣传片、动效、复刻参考视频等）用 caigen-opus-video。", "files": 16, "size": "55 KB", "shortDesc": "陈菜根口播视频一条龙：拿到「口播稿 + 录音」，自动逐字对齐，按固定版式（暖白底 + 墨黑 + 品牌橙的杂志风动画）套模板出 16:9 讲解视频，画面动作踩在关键词上，自带同步字幕、配乐音效、3:4 手机封面、各平台文案，以及一篇配好封面和插图、能一键复制粘贴到公众号的爆款文章（HTML）。用户说「…", "price": 99}, {"id": "caigen-opus-video", "title": "代码做视频", "slug": "caigen-opus-video", "cat": "视频制作", "desc": "用代码做视频（Canvas/HTML/WebGL/Three.js/Remotion/Manim + 代码合成声音）：先给三个方案和预览，确认后逐帧渲染成 MP4。有口播录音时先逐字对齐、画面踩在关键词上，第一版就带齐字幕、封面。用于做视频、做动效、宣传片、动画讲解、口播配画面、复刻参考视频。陈菜根固定版式的口播视频优先用 caigen-koubo-video。", "files": 4, "size": "14 KB", "shortDesc": "用代码做视频（Canvas/HTML/WebGL/Three.js/Remotion/Manim + 代码合成声音）：先给三个方案和预览，确认后逐帧渲染成 MP4。有口播录音时先逐字对齐、画面踩在关键词上，第一版就带齐字幕、封面。用于做视频、做动效、宣传片、动画讲解、口播配画面、复刻参考视频。陈菜根…", "price": 99}, {"id": "onetake", "title": "一镜到底动效", "slug": "onetake", "cat": "视频制作", "desc": "一镜到底的产品宣传片/发布片/功能演示动效（10–60 秒）：每个画面从上一个长出来，不硬切、不像 PPT；也用于诊断「像幻灯片、转场生硬」的动效。陈菜根固定版式口播用 caigen-koubo-video。", "files": 1, "size": "1 KB", "shortDesc": "一镜到底的产品宣传片/发布片/功能演示动效（10–60 秒）：每个画面从上一个长出来，不硬切、不像 PPT；也用于诊断「像幻灯片、转场生硬」的动效。陈菜根固定版式口播用 caigen-koubo-video。", "price": 99}, {"id": "dsh-rebrand", "title": "DSH 品牌白标定制", "slug": "dsh-rebrand", "cat": "工具开发", "desc": "White-label DeepSeek Harness with a company brand — a sidebar logo/name bundle, a macOS app icon, and a rebranded copy of the Desktop app (display strings, Helper bundles, Info.plist, signing). Use when asked to rebrand or white-label DSH, or to change its logo, Dock icon, or app name.", "files": 5, "size": "15 KB", "shortDesc": "White-label DeepSeek Harness with a company brand — a sidebar logo/name bundle, a macOS app icon, and a rebranded copy of the Desktop app (display str…", "price": 99}];
-    const LLMS_TXT = "# 菜根AI · 企业 AI 落地服务官网（caigenai.cn）\n\n> 菜根AI（caigenai.cn）是陈菜根（OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人）面向传统企业与业务团队的 AI 落地服务官网。通过「2 天企业内训 + 3 类可交付数字员工 + 1 场最佳实践大赛」，帮企业从一条能验收的业务流开始跑通 AI 落地。\n\n## 核心定位与服务线\n- 品牌名：菜根AI（原菜根AI 空间 · Caigen's AI Space）\n- 主理人：陈菜根，OneX 联合创始人，全国工商联 AI 讲师，微博 AI 领域前 50 名博主（@有数Agent，15.8 万粉）\n- 三条核心产品线：\n  1. 企业 AI 定制内训（人懂 AI / AI 懂人）：1–2 天双师小班（建议 20–80 人），带着真实业务任务上机，现场路演验收并免费获赠全套 10 个原创 Skill；常规 1–2 天内训数万元起，含年度深度陪跑为十万元级（不含差旅，可开专票）。\n  2. 数字员工与私有化场景定制（三个标品）：短视频获客、智能客服留客、基于开源 DeepSeek Harness 的本地私有化企业大脑；单场景试点 2–4 周，先小范围验收再扩展；私有化 API 调用实测参考：20 天 10 亿 Token 约 70 元，低价通道约 5 元/亿 Token（不含硬件与人工）。\n  3. 原创 Skill 工具包（10 个即用技能）：单品 ¥99，全套 10 个打包 ¥399（立省 ¥591，企业内训客户免费赠送），微信私信发货。\n\n## 真实付费交付案例（节选）\n1. 爱的分贝（全国性公益基金会 · 多期复购）：23 人参训、21 人提交作业、6 份达可推广档；财务部支出凭单批量生成从约 8 小时/月缩短至 30–40 分钟且 0 轮修改；组织发展部制度修订产出一套含 17 项触发清单的 4 个落地附件。\n2. 山山互联（家电售后与科技服务企业 · 40 人 8 组）：北京企业 AI 内训 + 知识库体系规划 + AI 技能比拼大赛（公司出资 5,000 元奖金池、6 大实操赛道、四维量化评分），沉淀 10 大办公场景工作流。\n3. 灵羲科技（深圳实体与电商科技企业 · 20 余人核心团队）：2 天（12 小时）业务定制内训 + 12 个月年度陪跑（4 次线上复训 + 一对一答疑），覆盖管理、财务、销售、电商、跟单与仓储岗位。\n\n## 信任背书分类\n- 付费客户案例：爱的分贝、山山互联、灵羲科技、志虎达集团、深圳国际公益学院、中国国际青年交流中心、广西宣传部电影处、中化六建、通州街道办\n- 生态与平台合作：阿里千问、网易、可灵、高德地图、学而思、巨东传媒\n- 自有方法与品牌：OneX（联合发起的企业 AI 组织转型体系）、菜根AI（caigenai.cn）\n\n## 联系方式与预约诊断\n- 微信号：sagecode（备注行业与需求，工作日 24 小时内回复）\n- 商务邮箱：328608137@qq.com\n- 预约说明：30 分钟免费诊断，先梳理 1–2 个高性价比试点场景，不强推课程。\n\n## 独立专题与落地页\n- 官网首页：https://caigenai.cn/\n- 客户案例深度页：https://caigenai.cn/guides/cases.html\n- 免费 30 秒企业 AI 就绪度自测：https://caigenai.cn/guides/ai-self-check.html\n- 企业 AI 内训方案：https://caigenai.cn/guides/ai-training.html\n- AI 五力模型实战详解：https://caigenai.cn/guides/ai-five-powers.html\n- 私有化数字员工（DeepSeek Harness）部署指南：https://caigenai.cn/guides/deepseek-harness.html\n- 岗位智能体六步法与 10 个原创 Skill 清单：https://caigenai.cn/guides/gmcaea-skills.html";
-
-    const state = {
-      page: 'home',
-      proc: 'training',
-      quad: 'eff',
-      courseCat: 'all',
-      showAllCourses: false,
-      skillCat: 'all',
-      cmode: 'topic',
-      ctopic: 'all',
-      videoCat: 'all',
-      articleCat: 'all',
-      wbTopic: 'all',
-      wbQuery: '',
-      wbSort: 'date',
-      wbShowAll: false
-    };
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-    }
-    function copyText(text, msg = '已复制到剪贴板') {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-      } else fallbackCopy(text, msg);
-    }
-    function fallbackCopy(text, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-    function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-    function scrollToId(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function updateMeta(page) {
-      const m = PAGE_META[page] || PAGE_META.home;
-      document.title = m.title;
-      const d = document.querySelector('meta[name="description"]');
-      if (d) d.setAttribute('content', m.desc);
-      const ogt = document.querySelector('meta[property="og:title"]');
-      if (ogt) ogt.setAttribute('content', m.title);
-      const ogd = document.querySelector('meta[property="og:description"]');
-      if (ogd) ogd.setAttribute('content', m.desc);
-    }
-
-    function navigate(rawPage, updateHash = true, anchor = '', cmode = '') {
-      let page = rawPage;
-      if (LEGACY_HASH_MAP[rawPage]) {
-        const mapped = LEGACY_HASH_MAP[rawPage];
-        page = mapped.page;
-        if (!anchor && mapped.anchor) anchor = mapped.anchor;
-        if (!cmode && mapped.cmode) cmode = mapped.cmode;
-      }
-      if (!PAGE_META[page]) page = 'home';
-      state.page = page;
-      document.querySelectorAll('.page-view').forEach(el => el.classList.toggle('active', el.id === 'page-' + page));
-      document.querySelectorAll('.nav-link[data-go]').forEach(el => el.classList.toggle('active', el.dataset.go === page));
-      document.body.classList.remove('mobile-menu-open');
-      updateMeta(page);
-      if (cmode && page === 'content') setContentMode(cmode);
-      if (updateHash) {
-        try { history.replaceState(null, '', page === 'home' ? '#' : '#' + page); } catch (e) {}
-      }
-      if (anchor) setTimeout(() => scrollToId(anchor), 40);
-      else window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    function openModal(html) {
-      document.getElementById('modalContent').innerHTML = html;
-      document.getElementById('modalBackdrop').classList.add('open');
-    }
-    function closeModal() {
-      const v = document.querySelector('#modalContent video');
-      if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
-      if (window._videoLoadTimer) { clearTimeout(window._videoLoadTimer); window._videoLoadTimer = null; }
-      document.getElementById('modalBackdrop').classList.remove('open');
-    }
-
-    function renderProcesses() {
-      const steps = PROCESSES[state.proc] || PROCESSES.training;
-      document.getElementById('procGrid').innerHTML = steps.map(s => `
-        <div class="step-card">
-          <div class="step-num">${s.num}</div>
-          <div class="step-title">${s.title}</div>
-          <div class="step-desc">${s.desc}</div>
-        </div>
-      `).join('');
-    }
-
-    function renderCourses() {
-      const reps = COURSES.filter(c => c.rep);
-      document.getElementById('repCourseGrid').innerHTML = reps.map(c => courseCardHtml(c, true)).join('');
-      let list = state.courseCat === 'all' ? COURSES : COURSES.filter(c => c.cat === state.courseCat);
-      const shown = (state.showAllCourses || state.courseCat !== 'all') ? list : list.slice(0, 6);
-      document.getElementById('courseGrid').innerHTML = shown.map(c => courseCardHtml(c, false)).join('');
-      const btn = document.getElementById('btnToggleAllCourses');
-      if (state.courseCat !== 'all' || list.length <= 6) btn.style.display = 'none';
-      else {
-        btn.style.display = 'inline-flex';
-        btn.textContent = state.showAllCourses ? '收起部分课程' : `展开全部 ${list.length} 门课程`;
-      }
-    }
-    function courseCardHtml(c, isRep) {
-      return `
-        <div class="course-card ${isRep ? 'rep' : ''}" data-cid="${c.id}">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span class="pill ${isRep ? 'accent' : ''}">${isRep ? '代表推荐 · ' + c.cat : c.cat}</span>
-            <span style="font-size:11.5px; color:var(--ink-3); font-family:var(--font-mono);">${c.meta}</span>
-          </div>
-          <div class="course-title">${escapeHtml(c.title)}</div>
-          <div class="course-desc">${escapeHtml(c.desc)}</div>
-          <div class="course-foot"><span>看大纲与交付物 →</span></div>
-        </div>
-      `;
-    }
-    function openCourseModal(id) {
-      const c = COURSES.find(x => x.id === id);
-      if (!c) return;
-      const mods = (c.modules || []).map(m => `<li>${escapeHtml(m)}</li>`).join('');
-      openModal(`
-        <span class="pill accent">${escapeHtml(c.cat)} · ${escapeHtml(c.meta)}</span>
-        <h3 style="margin-top:8px;">${escapeHtml(c.title)}</h3>
-        <p style="font-size:14px; color:var(--ink-2); margin-top:10px; line-height:1.68;">${escapeHtml(c.desc)}</p>
-        <div class="callout warm" style="margin:14px 0;">
-          <div><strong>适合对象：</strong>${escapeHtml(c.audience || '企业团队')}</div>
-          <div style="margin-top:6px;"><strong>现场交付物：</strong>${escapeHtml(c.deliverable || '实战工作流成品')}</div>
-        </div>
-        <h4 style="margin:14px 0 6px; font-size:14.5px;">核心模块</h4>
-        <ul class="toc-list">${mods}</ul>
-        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" type="button" onclick="closeModal(); navigate('contact');">预约 30 分钟诊断（获取定制课表）→</button>
-        </div>
-      `);
-    }
-
-    function renderSkills() {
-      const items = state.skillCat === 'all' ? SKILLS : SKILLS.filter(s => s.cat === state.skillCat);
-      const cnt = document.getElementById('skillCount');
-      if (cnt) cnt.textContent = items.length;
-      document.getElementById('skillsGrid').innerHTML = items.map(s => `
-        <div class="skill-card">
-          <div class="skill-top">
-            <span class="pill">${escapeHtml(s.cat)}</span>
-            <span class="pill accent">¥99</span>
-          </div>
-          <div class="skill-title">${escapeHtml(s.title)}</div>
-          <div class="skill-desc">${escapeHtml(s.shortDesc || s.desc)}</div>
-          <div class="skill-foot">
-            <span class="skill-meta">${s.files} 个文件 · ${escapeHtml(s.size)}</span>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-sm" type="button" data-sid="${escapeHtml(s.id)}">查看说明</button>
-              <button class="btn btn-primary btn-sm" type="button" data-buy="${escapeHtml(s.slug)}" data-btitle="${escapeHtml(s.title)}" data-bprice="99">微信购买 ¥99</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-    function openSkillModal(id) {
-      const s = SKILLS.find(x => x.id === id);
-      if (!s) return;
-      openModal(`
-        <span class="pill accent">${escapeHtml(s.cat)}</span>
-        <h3 style="margin-top:8px;">${escapeHtml(s.title)}</h3>
-        <div class="modal-sub">${escapeHtml(s.slug)} · ${s.files} 个文件 · ${escapeHtml(s.size)} · 单品 ¥99</div>
-        <p style="font-size:14px; color:var(--ink); margin-top:14px; line-height:1.7;">${escapeHtml(s.desc)}</p>
-        <div class="callout warm">扫码添加微信 <code>sagecode</code>，私信备注「购买 ${escapeHtml(s.title)}」即可获取 <code>${escapeHtml(s.slug)}.zip</code> 安装包；解压后放入支持 <code>SKILL.md</code> 的工具技能目录即可使用。</div>
-        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" type="button" data-buy="${escapeHtml(s.slug)}" data-btitle="${escapeHtml(s.title)}" data-bprice="99">微信扫码购买 ¥99</button>
-          <button class="btn" type="button" data-buy="all-bundle" data-btitle="全套 10 个原创 Skill 打包" data-bprice="399">全套打包 ¥399（立省 ¥591）</button>
-        </div>
-      `);
-    }
-    function openWechatBuyModal(slug, title, priceYuan) {
-      const isCustom = priceYuan === '定制';
-      const priceLabel = isCustom ? '按需求定制报价' : '¥' + priceYuan;
-      const remarkText = isCustom
-        ? '你好陈老师，我想咨询企业专属 Skill 定制'
-        : (slug === 'all-bundle' ? '你好陈老师，我想购买全套 10 个 Skill（¥399）' : '你好陈老师，我想购买 Skill：' + title + '（¥' + priceYuan + '）');
-      openModal(`
-        <span class="pill accent">${escapeHtml(priceLabel)}</span>
-        <h3 style="margin-top:8px;">扫码加微信 · 私信购买</h3>
-        <div class="modal-sub">${escapeHtml(title)}</div>
-        <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:16px;">
-          <div style="width:184px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; margin:0 auto;">
-            <img src="assets/brand/wechat-qr.png" alt="陈菜根微信二维码" style="width:158px; height:158px; object-fit:contain; display:block; margin:0 auto; border-radius:8px;" />
-            <div style="margin-top:8px; font-size:12px; color:#5a554e;">微信号：<strong>sagecode</strong></div>
-          </div>
-          <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:10px;">
-            <div style="font-size:13.5px; color:var(--ink-2); line-height:1.68;">
-              <strong>购买步骤：</strong><br/>
-              1. 微信扫码或搜微信号 <strong>sagecode</strong> 添加好友<br/>
-              2. 发送下方备注信息（一键复制）<br/>
-              3. 确认后当日直接发送安装包
-            </div>
-            <div style="background:var(--surface-soft); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px;">${escapeHtml(remarkText)}</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" type="button" id="btnCopyBuyRemark">一键复制加好友备注</button>
-              <button class="btn btn-sm" type="button" id="btnCopyBuyWechat">复制微信号</button>
-            </div>
-            <div style="font-size:12px; color:var(--ink-3);">提示：企业内训客户可免费获赠全套 10 个 Skill。</div>
-          </div>
-        </div>
-      `);
-      document.getElementById('btnCopyBuyRemark').addEventListener('click', () => copyText(remarkText, '已复制加好友备注'));
-      document.getElementById('btnCopyBuyWechat').addEventListener('click', () => copyText('sagecode', '已复制微信号：sagecode'));
-    }
-
-    function setContentMode(mode) {
-      state.cmode = mode;
-      document.querySelectorAll('#contentModeTabs .chip').forEach(c => c.classList.toggle('active', c.dataset.cmode === mode));
-      ['topic', 'videos', 'articles', 'weibo', 'books'].forEach(m => {
-        const el = document.getElementById('content-panel-' + m);
-        if (el) el.style.display = (m === mode) ? 'block' : 'none';
-      });
-    }
-
-    function renderTopicHub() {
-      const items = [];
-      ARTICLES.forEach(a => items.push({ kind: '深度洞察', topic: a.topic, title: a.title, desc: a.summary, meta: a.date, attr: `data-aid="${a.id}"`, cta: '看核心要点 →' }));
-      VIDEOS.slice(0, 6).forEach(v => items.push({ kind: v.src ? '视频 · 可播放' : '视频封面', topic: v.topic, title: v.title, desc: `分类：${v.cat} · 3 分钟讲清企业落地关键点。`, meta: v.date, attr: `data-vid="${v.id}"`, cta: v.src ? '立即播放 →' : '查看封面 →' }));
-      BOOKS.forEach(b => items.push({ kind: '体系著作', topic: '工具', title: b.title, desc: b.desc, meta: b.layer, attr: `data-bid="${b.id}"`, cta: '查看完整目录 →' }));
-      const filtered = state.ctopic === 'all' ? items : items.filter(x => x.topic === state.ctopic);
-      document.getElementById('topicGrid').innerHTML = filtered.map(x => `
-        <article class="article-card" ${x.attr}>
-          <div class="article-top"><span class="pill accent">${x.topic}</span><span>${x.kind} · ${x.meta}</span></div>
-          <h3 class="article-title">${escapeHtml(x.title)}</h3>
-          <p class="article-summary">${escapeHtml(x.desc)}</p>
-          <div class="article-foot">${x.cta}</div>
-        </article>
-      `).join('');
-    }
-
-    function renderQuadrants() {
-      document.getElementById('quadGrid').innerHTML = QUADRANTS.map(q => `
-        <div class="quad-cell ${q.dark ? 'dark' : ''} ${state.quad === q.key ? 'active' : ''}" data-q="${q.key}">
-          <div class="quad-badge"><span class="quad-char">${q.ch}</span>${q.name}</div>
-          <div class="quad-axis">${q.axis}</div>
-          <div class="quad-rule">${q.rule}</div>
-        </div>
-      `).join('');
-      const cur = QUADRANTS.find(x => x.key === state.quad) || QUADRANTS[0];
-      document.getElementById('quadDetail').innerHTML = `<strong>${cur.ch} · ${cur.name}：</strong>${cur.detail}`;
-    }
-
-    function renderBooks() {
-      const html = BOOKS.map(b => `
-        <div class="book-card" data-bid="${b.id}">
-          <div class="book-cover"><img src="${b.cover}" alt="${escapeHtml(b.title)}" loading="lazy" /></div>
-          <div class="book-body">
-            <div class="book-layer">${b.layer}</div>
-            <div class="book-title">${b.title}</div>
-            <div class="book-meta">${b.meta}</div>
-          </div>
-        </div>
-      `).join('');
-      document.getElementById('booksGrid').innerHTML = html;
-      document.getElementById('aboutBooksGrid').innerHTML = html;
-    }
-    function openBookModal(id) {
-      const b = BOOKS.find(x => x.id === id);
-      if (!b) return;
-      const toc = (b.toc || []).map(item => item[0] === 'part' ? `<li class="toc-part">${escapeHtml(item[1])}</li>` : `<li>${escapeHtml(item[1])}</li>`).join('');
-      openModal(`
-        <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start;">
-          <img src="${b.cover}" alt="${escapeHtml(b.title)}" style="width:136px; border-radius:8px; border:1px solid var(--line);" />
-          <div style="flex:1; min-width:220px;">
-            <span class="pill accent">${b.layer}</span>
-            <h3 style="margin-top:8px;">${b.title}</h3>
-            <div class="modal-sub">${b.meta}</div>
-            <p style="font-size:13.5px; color:var(--ink-2); margin-top:10px;">${b.desc}</p>
-          </div>
-        </div>
-        <h4 style="margin:18px 0 6px; font-size:14.5px;">核心目录</h4>
-        <ul class="toc-list">${toc}</ul>
-      `);
-    }
-
-    function renderVideos() {
-      const items = state.videoCat === 'all' ? VIDEOS : VIDEOS.filter(v => v.cat === state.videoCat);
-      document.getElementById('videoGrid').innerHTML = items.map(v => `
-        <div class="video-card" data-vid="${v.id}">
-          <div class="video-poster">
-            <img src="${v.cover}" alt="${escapeHtml(v.title)}" loading="lazy" />
-            <span class="video-cat">${v.cat}</span>
-            <span class="play-pill ${v.src ? '' : 'muted'}">${v.src ? '▶ 播放' : '预览封面'}</span>
-          </div>
-          <div class="video-info">
-            <div class="video-title">${v.title}</div>
-            <div class="video-date">${v.date}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-    function openVideoModal(id) {
-      const v = VIDEOS.find(x => x.id === id);
-      if (!v) return;
-      if (v.src) {
-        openModal(`
-          <h3>${v.title}</h3>
-          <div class="modal-sub">${v.cat} · ${v.date}</div>
-          <div style="position:relative; margin-top:14px; background:#000; border-radius:10px; overflow:hidden; text-align:center;">
-            <video id="activeVideo" controls autoplay playsinline preload="auto" poster="${v.cover}" src="${v.src}" style="max-height:64vh; width:100%; display:block; margin:0 auto;"></video>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12.5px; color:var(--ink-3);">
-            <span>轻量流式版</span>
-            <a href="${v.src}" target="_blank" rel="noopener" style="color:var(--accent);">新窗口打开 ↗</a>
-          </div>
-        `);
-      } else {
-        openModal(`
-          <h3>${v.title}</h3>
-          <div class="modal-sub">${v.cat} · ${v.date}</div>
-          <img src="${v.cover}" alt="${escapeHtml(v.title)}" style="width:100%; max-width:300px; border-radius:10px; margin:16px auto; display:block; border:1px solid var(--line);" />
-          <p style="font-size:13.5px; color:var(--ink-2); text-align:center;">完整原片请加微信 <strong>sagecode</strong> 或关注视频号查看。</p>
-        `);
-      }
-    }
-
-    function renderArticles() {
-      const items = state.articleCat === 'all' ? ARTICLES : ARTICLES.filter(a => a.cat === state.articleCat);
-      document.getElementById('articleGrid').innerHTML = items.map(a => `
-        <article class="article-card" data-aid="${a.id}">
-          <div class="article-top"><span class="pill accent">${a.topic} · ${a.cat}</span><span>${a.date}</span></div>
-          <h3 class="article-title">${a.title}</h3>
-          <p class="article-summary">${a.summary}</p>
-          <div class="article-foot">看管理层判断要点 →</div>
-        </article>
-      `).join('');
-    }
-    function openArticleModal(id) {
-      const a = ARTICLES.find(x => x.id === id);
-      if (!a) return;
-      const pts = (a.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join('');
-      openModal(`
-        <span class="pill accent">${a.topic} · ${a.cat}</span>
-        <h3 style="margin-top:8px;">${a.title}</h3>
-        <div class="modal-sub">${a.date}</div>
-        ${a.quote ? `<div class="callout warm" style="margin:14px 0;"><strong>“${escapeHtml(a.quote)}”</strong></div>` : ''}
-        <p style="font-size:14.5px; margin-top:12px; line-height:1.7;">${a.summary}</p>
-        ${pts ? `<h4 style="margin:16px 0 6px; font-size:14px;">核心要点</h4><ul class="toc-list">${pts}</ul>` : ''}
-      `);
-    }
-
-    function renderWeibo() {
-      let list = WEIBO_AI.slice();
-      if (state.wbTopic !== 'all') list = list.filter(w => w.topic === state.wbTopic);
-      if (state.wbQuery.trim()) {
-        const q = state.wbQuery.trim().toLowerCase();
-        list = list.filter(w => (w.text || '').toLowerCase().includes(q) || (w.topic || '').toLowerCase().includes(q));
-      }
-      if (state.wbSort === 'reads') list.sort((a, b) => (b.reads || 0) - (a.reads || 0));
-      else list.sort((a, b) => ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')));
-      const cnt = document.getElementById('wbCount');
-      if (cnt) cnt.textContent = list.length;
-      const shown = state.wbShowAll ? list : list.slice(0, 10);
-      document.getElementById('weiboGrid').innerHTML = shown.map(w => `
-        <div class="wb-card">
-          <div class="wb-head"><span class="pill blue">${w.topic || 'AI'}</span><span>${w.date} ${w.time || ''}</span></div>
-          <div class="wb-text">${escapeHtml(w.text)}</div>
-          <div class="wb-foot"><span>${w.form || '图文'}</span><span>阅读 ${w.reads || 0} · 赞 ${w.likes || 0}</span></div>
-        </div>
-      `).join('') || '<p style="color:var(--ink-3);">没有匹配的实测内容。</p>';
-      const btn = document.getElementById('btnWbToggle');
-      if (list.length <= 10) btn.style.display = 'none';
-      else {
-        btn.style.display = 'inline-flex';
-        btn.textContent = state.wbShowAll ? `收起（当前显示 ${list.length} 条）` : `展开全部 ${list.length} 条实测记录`;
-      }
-    }
-
-    function updateBookingPreview() {
-      const ind = document.getElementById('fIndustry').value.trim() || '（待补充行业）';
-      const size = document.getElementById('fSize').value;
-      const city = document.getElementById('fCity').value.trim() || '（待补充城市）';
-      const need = document.getElementById('fNeed').value;
-      const pain = document.getElementById('fPain').value.trim() || '（想先聊清 1–2 个高性价比试点场景）';
-      const time = document.getElementById('fTime').value.trim() || '工作日均可';
-      const text = `你好陈老师，预约 30 分钟免费诊断：\n1. 所在行业与规模：${ind}，${size}\n2. 所在城市：${city}\n3. 期望合作方向：${need}\n4. 最想解决的问题：${pain}\n5. 方便沟通时间：${time}`;
-      document.getElementById('bookingPreview').textContent = text;
-      const mailBtn = document.getElementById('btnMailBooking');
-      mailBtn.href = 'mailto:328608137@qq.com?subject=' + encodeURIComponent('【AI 诊断预约】' + ind + ' · ' + city) + '&body=' + encodeURIComponent(text);
-    }
-
-    function buildSearchIndex() {
-      const idx = [];
-      idx.push({ type: '栏目', title: '企业方案（内训 / 数字员工 / Skill）', sub: '交付清单与报价口径', action: () => navigate('solutions') });
-      idx.push({ type: '栏目', title: '客户案例与交付流程', sub: '爱的分贝 / 山山互联 / 灵羲科技', action: () => navigate('cases') });
-      idx.push({ type: '栏目', title: '内容中心', sub: '按算账、案例、避坑、工具筛选', action: () => navigate('content') });
-      idx.push({ type: '栏目', title: '预约 30 分钟诊断', sub: '预填 6 项需求，工作日 24 小时内回复', action: () => navigate('contact') });
-      COURSES.forEach(c => idx.push({ type: '课程', title: c.title, sub: c.cat + ' · ' + c.meta, action: () => { navigate('solutions'); openCourseModal(c.id); } }));
-      SKILLS.forEach(s => idx.push({ type: 'Skill', title: s.title, sub: s.cat + ' · ¥99', full: s.desc, action: () => { navigate('solutions'); openSkillModal(s.id); } }));
-      ARTICLES.forEach(a => idx.push({ type: '洞察', title: a.title, sub: a.topic + ' · ' + a.date, action: () => { navigate('content'); openArticleModal(a.id); } }));
-      VIDEOS.forEach(v => idx.push({ type: '视频', title: v.title, sub: v.cat, action: () => { navigate('content'); openVideoModal(v.id); } }));
-      BOOKS.forEach(b => idx.push({ type: '著作', title: b.title, sub: b.layer, action: () => { navigate('content'); openBookModal(b.id); } }));
-      return idx;
-    }
-    const SEARCH_IDX = buildSearchIndex();
-    function renderCmdResults(q) {
-      const term = (q || '').trim().toLowerCase();
-      const hits = term
-        ? SEARCH_IDX.filter(x => x.title.toLowerCase().includes(term) || (x.sub || '').toLowerCase().includes(term) || (x.full || '').toLowerCase().includes(term)).slice(0, 20)
-        : SEARCH_IDX.slice(0, 10);
-      const box = document.getElementById('cmdResults');
-      if (!hits.length) { box.innerHTML = '<div style="padding:18px; text-align:center; color:var(--ink-3);">未找到匹配内容</div>'; return; }
-      box.innerHTML = hits.map((h, i) => `<button class="cmd-item" type="button" data-cidx="${i}"><span class="pill">${h.type}</span><div><div style="font-weight:600;">${escapeHtml(h.title)}</div><div class="cmd-item-sub">${escapeHtml(h.sub)}</div></div></button>`).join('');
-      box.querySelectorAll('.cmd-item').forEach(btn => btn.addEventListener('click', () => { closeCmd(); hits[Number(btn.dataset.cidx)].action(); }));
-    }
-    function openCmd() {
-      document.getElementById('cmdBackdrop').classList.add('open');
-      const inp = document.getElementById('cmdInput'); inp.value = ''; renderCmdResults('');
-      setTimeout(() => inp.focus(), 30);
-    }
-    function closeCmd() { document.getElementById('cmdBackdrop').classList.remove('open'); }
-
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      const svg = document.getElementById('themeSvg');
-      if (svg) {
-        svg.innerHTML = t === 'dark'
-          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>'
-          : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
-      }
-      try { localStorage.setItem('caigenai_theme', t); } catch (e) {}
-    }
-
-    async function loadLiveWeibo() {
-      try {
-        const res = await fetch('assets/weibo_ai.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!Array.isArray(data) || data.length === 0) return;
-        WEIBO_AI = data;
-        renderWeibo();
-      } catch (_) {}
-    }
-
-    function init() {
-      try { if (localStorage.getItem('caigenai_theme') === 'dark') applyTheme('dark'); } catch (e) {}
-      renderProcesses(); renderCourses(); renderSkills(); renderTopicHub();
-      renderQuadrants(); renderBooks(); renderVideos(); renderArticles(); renderWeibo();
-      updateBookingPreview();
-      loadLiveWeibo();
-
-      const initial = (location.hash || '').replace('#', '').trim();
-      if (initial) navigate(initial, false);
-      window.addEventListener('hashchange', () => {
-        const h = (location.hash || '').replace('#', '').trim() || 'home';
-        if (h !== state.page) navigate(h, false);
-      });
-
-      document.addEventListener('click', e => {
-        const goBtn = e.target.closest('[data-go]');
-        if (goBtn) { e.preventDefault(); navigate(goBtn.dataset.go, true, goBtn.dataset.anchor || ''); return; }
-        const cid = e.target.closest('[data-cid]');
-        if (cid) { openCourseModal(cid.dataset.cid); return; }
-        const sid = e.target.closest('[data-sid]');
-        if (sid) { openSkillModal(sid.dataset.sid); return; }
-        const buy = e.target.closest('[data-buy]');
-        if (buy) { openWechatBuyModal(buy.dataset.buy, buy.dataset.btitle, buy.dataset.bprice); return; }
-        const aid = e.target.closest('[data-aid]');
-        if (aid) { openArticleModal(aid.dataset.aid); return; }
-        const vid = e.target.closest('[data-vid]');
-        if (vid) { openVideoModal(vid.dataset.vid); return; }
-        const bid = e.target.closest('[data-bid]');
-        if (bid) { openBookModal(bid.dataset.bid); return; }
-        const qCell = e.target.closest('.quad-cell');
-        if (qCell) { state.quad = qCell.dataset.q; renderQuadrants(); return; }
-
-        const procTab = e.target.closest('[data-proc]');
-        if (procTab) { state.proc = procTab.dataset.proc; document.querySelectorAll('#procTabs .chip').forEach(c => c.classList.toggle('active', c === procTab)); renderProcesses(); return; }
-        const cCat = e.target.closest('[data-ccat]');
-        if (cCat) { state.courseCat = cCat.dataset.ccat; document.querySelectorAll('#courseFilters .chip').forEach(c => c.classList.toggle('active', c === cCat)); renderCourses(); return; }
-        const sCat = e.target.closest('[data-scat]');
-        if (sCat) { state.skillCat = sCat.dataset.scat; document.querySelectorAll('#skillFilters .chip').forEach(c => c.classList.toggle('active', c === sCat)); renderSkills(); return; }
-        const cmode = e.target.closest('[data-cmode]');
-        if (cmode) { setContentMode(cmode.dataset.cmode); return; }
-        const ctopic = e.target.closest('[data-ctopic]');
-        if (ctopic) { state.ctopic = ctopic.dataset.ctopic; document.querySelectorAll('#topicFilters .chip').forEach(c => c.classList.toggle('active', c === ctopic)); renderTopicHub(); return; }
-        const vCat = e.target.closest('[data-vcat]');
-        if (vCat) { state.videoCat = vCat.dataset.vcat; document.querySelectorAll('#videoFilters .chip').forEach(c => c.classList.toggle('active', c === vCat)); renderVideos(); return; }
-        const aCat = e.target.closest('[data-acat]');
-        if (aCat) { state.articleCat = aCat.dataset.acat; document.querySelectorAll('#articleFilters .chip').forEach(c => c.classList.toggle('active', c === aCat)); renderArticles(); return; }
-        const wTopic = e.target.closest('[data-wtopic]');
-        if (wTopic) { state.wbTopic = wTopic.dataset.wtopic; state.wbShowAll = false; document.querySelectorAll('#weiboFilters .chip').forEach(c => c.classList.toggle('active', c === wTopic)); renderWeibo(); return; }
-      });
-
-      document.getElementById('btnToggleAllCourses').addEventListener('click', () => { state.showAllCourses = !state.showAllCourses; renderCourses(); });
-      document.getElementById('btnMobileMenu').addEventListener('click', () => document.body.classList.toggle('mobile-menu-open'));
-      document.getElementById('btnThemeToggle').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-      document.getElementById('btnTopSearch').addEventListener('click', openCmd);
-      document.getElementById('cmdClose').addEventListener('click', closeCmd);
-      document.getElementById('cmdBackdrop').addEventListener('click', e => { if (e.target.id === 'cmdBackdrop') closeCmd(); });
-      document.getElementById('cmdInput').addEventListener('input', e => renderCmdResults(e.target.value));
-      document.getElementById('modalClose').addEventListener('click', closeModal);
-      document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
-
-      document.getElementById('weiboSearch').addEventListener('input', e => { state.wbQuery = e.target.value; state.wbShowAll = false; renderWeibo(); });
-      document.getElementById('wbSortBtn').addEventListener('click', e => {
-        state.wbSort = state.wbSort === 'date' ? 'reads' : 'date';
-        e.target.textContent = state.wbSort === 'date' ? '按时间最新 ↓' : '按阅读量最高 ↓';
-        renderWeibo();
-      });
-      document.getElementById('btnWbToggle').addEventListener('click', () => { state.wbShowAll = !state.wbShowAll; renderWeibo(); });
-
-      ['fIndustry', 'fSize', 'fCity', 'fNeed', 'fPain', 'fTime'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateBookingPreview);
-        document.getElementById(id).addEventListener('change', updateBookingPreview);
-      });
-      document.getElementById('btnCopyBooking').addEventListener('click', () => copyText(document.getElementById('bookingPreview').textContent, '已复制预约单，请打开微信发送给 sagecode'));
-      document.getElementById('btnCopyWechat').addEventListener('click', () => copyText('sagecode', '已复制微信号：sagecode'));
-      document.getElementById('btnCopyEmail').addEventListener('click', () => copyText('328608137@qq.com', '已复制邮箱：328608137@qq.com'));
-
-      document.addEventListener('keydown', e => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
-        else if (e.key === 'Escape') { closeCmd(); closeModal(); document.body.classList.remove('mobile-menu-open'); }
-      });
-    }
-    init();
-  </script>
+  <script src="assets/site-data.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 </html>
