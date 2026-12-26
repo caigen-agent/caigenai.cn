@@ -92,7 +92,6 @@
       --shadow-md: 0 14px 36px rgba(36, 33, 30, 0.12);
       --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Helvetica Neue", Arial, sans-serif;
       --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-      --font-calligraphy: "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -246,16 +245,23 @@
     }
     .mobile-drawer .nav-cta { width: 100%; height: 46px; margin-top: 6px; font-size: 15px; }
 
-    /* Brand Calligraphy Signature Banner (Home only) */
+    /* Home banner · Inter Tight Latin 300, SIL OFL 1.1 (assets/fonts/inter-tight/OFL.txt) */
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("assets/fonts/inter-tight/inter-tight-latin-300-normal.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+    }
     .brand-banner {
-      height: 150px;
+      min-height: 150px;
       width: 100%;
       position: relative;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 24px;
+      padding: 16px 24px;
       background: linear-gradient(125deg, #24211e 0%, #3d2c24 52%, #b65336 100%);
     }
     .brand-banner::after {
@@ -270,23 +276,17 @@
     .brand-banner-quote {
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       text-align: center;
-      font-family: var(--font-calligraphy);
-      font-size: clamp(22px, 3vw, 34px);
-      font-weight: 400;
+      font-family: "Inter Tight", "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: clamp(22px, 3.6vw, 40px);
+      font-weight: 300;
       line-height: 1.4;
-      letter-spacing: 0.08em;
+      letter-spacing: -0.055em;
       color: #f7f2ea;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
-      max-width: 960px;
-    }
-    .brand-banner-quote .quote-en {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 0.9em;
-      letter-spacing: 0.04em;
-      padding: 0 0.06em;
     }
 
     /* Main Container */
@@ -1005,8 +1005,8 @@
       .nav-cta.desktop-only { display: none; }
       .mobile-menu-btn { display: inline-flex; width: 44px; height: 44px; }
       .icon-action { width: 44px; height: 44px; }
-      .brand-banner { height: 116px; padding: 0 16px; }
-      .brand-banner-quote { font-size: clamp(18px, 5vw, 24px); letter-spacing: 0.05em; }
+      .brand-banner { min-height: 116px; padding: 16px; }
+      .brand-banner-quote { flex-direction: column; font-size: clamp(18px, 6vw, 28px); }
       .container { padding: 0 16px 64px; }
       .hero-section { padding: 28px 0 26px; }
       .hero-proof-grid, .product-grid, .case-grid, .trust-split, .content-grid,
@@ -1066,7 +1066,7 @@
   <!-- ==================== 1. 首页 ==================== -->
   <section class="page-view active" id="page-home">
     <div class="brand-banner">
-      <span class="brand-banner-quote">工具会过时，方法不会；人管判断和责任，<span class="quote-en">AI</span> 管执行。</span>
+      <span class="brand-banner-quote"><span>工具会过时，方法不会；</span><span>人管判断和责任，AI 管执行。</span></span>
     </div>
 
     <main class="container">
