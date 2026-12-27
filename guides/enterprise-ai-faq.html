@@ -29,64 +29,79 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="../assets/css/design-tokens.css?v=1" />
   <style>
-  :root {
-    --bg: #fafaf8; --surface: #ffffff; --ink: #24211e; --ink-2: #57534e;
-    --ink-3: #8a857e; --line: #e7e5df; --accent: #b65336; --accent-soft: #f8ede8;
-  }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    line-height: 1.72; -webkit-font-smoothing: antialiased;
+    font-family: var(--font);
+    line-height: var(--leading-relaxed); -webkit-font-smoothing: antialiased;
   }
   .banner {
-    background: linear-gradient(125deg, #24211e 0%, #3d2c24 52%, #b65336 100%);
-    color: #f7f2ea; padding: 38px 20px 34px; text-align: center;
+    background: var(--brand-gradient);
+    color: var(--banner-ink); padding: var(--space-40) var(--space-20) var(--space-32); text-align: center;
   }
-  .banner-nav { max-width: 860px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-  .banner-nav a { color: rgba(247,242,234,0.88); text-decoration: none; }
+  .banner-nav { max-width: 860px; margin: 0 auto var(--space-16); display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm); }
+  .banner-nav a { color: color-mix(in srgb, var(--banner-ink) 88%, transparent); text-decoration: none; }
   .banner-nav a:hover { text-decoration: underline; }
-  .banner h1 { margin: 0 auto; max-width: 780px; font-size: clamp(24px, 4vw, 34px); line-height: 1.3; letter-spacing: -0.01em; }
-  .banner p { margin: 10px auto 0; max-width: 680px; font-size: 15px; color: rgba(247,242,234,0.86); }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+  .banner h1 { margin: 0 auto; max-width: 780px; font-size: clamp(24px, 4vw, 34px); line-height: var(--leading-snug); letter-spacing: -0.01em; }
+  .banner p { margin: var(--space-10) auto 0; max-width: 680px; font-size: var(--text-md); color: color-mix(in srgb, var(--banner-ink) 86%, transparent); }
+  main { max-width: 860px; margin: 0 auto; padding: var(--space-32) var(--space-20) var(--space-64); }
   .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 22px 24px; margin: 18px 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl);
+    padding: var(--space-24) var(--space-24); margin: var(--space-20) 0;
   }
-  h2 { font-size: 20px; margin: 28px 0 12px; }
-  h3 { font-size: 16px; margin: 0 0 6px; }
-  p { margin: 0 0 12px; color: var(--ink-2); }
-  ul, ol { margin: 8px 0 12px; padding-left: 20px; color: var(--ink-2); }
-  li { margin: 6px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
-  th { background: #f3f1ec; color: var(--ink); font-weight: 600; }
+  h2 { font-size: var(--text-3xl); margin: var(--space-28) 0 var(--space-12); }
+  h3 { font-size: var(--text-lg); margin: 0 0 var(--space-6); }
+  p { margin: 0 0 var(--space-12); color: var(--ink-2); }
+  ul, ol { margin: var(--space-8) 0 var(--space-12); padding-left: var(--space-20); color: var(--ink-2); }
+  li { margin: var(--space-6) 0; }
+  table { width: 100%; border-collapse: collapse; margin: var(--space-12) 0; font-size: var(--text-base); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  th, td { text-align: left; padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--line); }
+  th { background: var(--surface-soft); color: var(--ink); font-weight: 600; }
   .cta {
-    background: var(--accent-soft); border: 1px solid rgba(182,83,54,0.28);
-    border-radius: 12px; padding: 20px 24px; margin-top: 28px;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    border-radius: var(--radius-xl); padding: var(--space-20) var(--space-24); margin-top: var(--space-28);
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); flex-wrap: wrap;
   }
   .btn {
-    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-    border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+    display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
+    border: none; border-radius: var(--radius-md); padding: var(--space-10) var(--space-20); font-size: var(--text-base); font-weight: 600; cursor: pointer;
   }
   .btn-ghost {
-    display: inline-block; background: #fff; color: var(--ink); text-decoration: none;
-    border: 1px solid var(--line); border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer;
+    display: inline-block; background: var(--surface); color: var(--ink); text-decoration: none;
+    border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-8) var(--space-16); font-size: var(--text-base); cursor: pointer;
   }
-  .pill { display: inline-block; font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 2px 9px; border-radius: 99px; font-weight: 600; }
-  .faq-item { border-bottom: 1px solid var(--line); padding: 14px 0; }
-  .faq-item h3 { color: var(--accent); }
-  footer { max-width: 860px; margin: 0 auto; padding: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: var(--text-xs); background: var(--accent-soft); color: var(--accent-text); padding: var(--space-2) var(--space-8); border-radius: var(--radius-full); font-weight: 600; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: var(--space-16) 0; }
+  .faq-item h3 { color: var(--accent-text); }
+  footer { max-width: 860px; margin: 0 auto; padding: var(--space-20); border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-8); }
   footer a { color: var(--ink-2); }
-  </style>
+  
+  /* 响应式：compact <600 / medium 600–839 */
+  @media (max-width: 839px) {
+    .banner h1 { font-size: clamp(22px, 5vw, 30px); }
+    main { padding: var(--space-28) var(--space-20) var(--space-56); }
+    footer { padding: var(--space-20); }
+  }
+  @media (max-width: 599px) {
+    .banner { padding: var(--space-32) var(--space-16) var(--space-24); }
+    .banner-nav { gap: var(--space-12); }
+    main { padding: var(--space-24) var(--space-16) var(--space-48); }
+    .card { padding: var(--space-20); }
+    .cta { padding: var(--space-20); }
+    h2 { margin: var(--space-24) 0 var(--space-12); }
+    table { font-size: var(--text-sm); }
+    th, td { padding: var(--space-10) var(--space-12); }
+    footer { padding: var(--space-20) var(--space-16); }
+  }
+</style>
 </head>
 <body>
   <main>
     <div class="card">
       <span class="pill">核心结论</span>
-      <p style="margin-top:10px;"><strong>企业 AI 内训：1–2 天双师小班（建议 20–80 人），带着真实业务任务上机、前后测打分验收，常规数万元起。</strong>适合 30–500 人实体企业、科技公司、央企政务与公益机构；敏感数据可脱敏或基于 DeepSeek Harness 私有化留本地。主讲陈菜根（OneX 联合创始人）。</p>
+      <p style="margin-top:var(--space-10);"><strong>企业 AI 内训：1–2 天双师小班（建议 20–80 人），带着真实业务任务上机、前后测打分验收，常规数万元起。</strong>适合 30–500 人实体企业、科技公司、央企政务与公益机构；敏感数据可脱敏或基于 DeepSeek Harness 私有化留本地。主讲陈菜根（OneX 联合创始人）。</p>
     </div>
     <h2>10 个高频问题（结论前置）</h2>
     <div class="faq-item"><h3>1. 企业 AI 内训适合哪些企业？</h3><p>结论：<strong>30–500 人实体企业、科技公司、央企政务与公益机构</strong>的业务骨干及管理层；单期小班建议 20–80 人，全国可上门交付（差旅实报实销）。</p></div>
@@ -100,8 +115,8 @@
     <div class="faq-item"><h3>9. 怎么预约？多久回复？</h3><p>结论：填预约单发微信 <strong>sagecode</strong>（备注行业与需求）或邮件 <strong>328608137@qq.com</strong>，<strong>工作日 24 小时内回复</strong>并安排 30 分钟免费诊断。</p></div>
     <div class="faq-item"><h3>10. 培训后怎么持续落地？</h3><p>结论：三种机制兜底——<strong>AI 最佳实践大赛</strong>（企业出资奖金池、四维量化评分）固化标杆；<strong>12 个月年度陪跑</strong>（线上复训 + 一对一答疑）；赠送<strong>全套 10 个原创 Skill</strong> 与 121 个岗位智能体设定卡（GMCAEA）。</p></div>
     <div class="cta">
-      <div><strong>还有没答到的问题？</strong><br/><span style="font-size:13.5px;color:var(--ink-2);">直接加微信 <strong>sagecode</strong>，30 分钟免费诊断把贵司的试点优先级聊清楚。</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn-ghost" href="ai-self-check.html">先做 30 秒自测</a><a class="btn" href="../#contact">预约 30 分钟诊断 →</a></div>
+      <div><strong>还有没答到的问题？</strong><br/><span style="font-size:var(--text-base);color:var(--ink-2);">直接加微信 <strong>sagecode</strong>，30 分钟免费诊断把贵司的试点优先级聊清楚。</span></div>
+      <div style="display:flex;gap:var(--space-8);flex-wrap:wrap;"><a class="btn-ghost" href="ai-self-check.html">先做 30 秒自测</a><a class="btn" href="../#contact">预约 30 分钟诊断 →</a></div>
     </div>
   </main>
   <footer>

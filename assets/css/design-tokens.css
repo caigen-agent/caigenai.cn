@@ -1,0 +1,193 @@
+/* ==========================================================================
+   菜根AI 空间 · Design Tokens  v1.0 (2026-12-27)
+   唯一来源：DESIGN.md。页面里不要再硬编码颜色、字号、间距。
+   体系：IBM Carbon 间距刻度 + Fluent 2 4px 网格 + Material 3 窗口分级
+        + Apple HIG 视觉层级与可读性
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 色彩 · 浅色 ---------- */
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-soft: #f3efe9;
+  --callout-bg: #f3efe9;
+  --callout-warm: #fbf3df;
+  --callout-accent: #fdf1ec;
+
+  --ink: #24211e;
+  --ink-2: #5a554e;
+  --ink-3: #6f6a62;          /* 三级文字 5.06:1，达 WCAG AA */
+
+  --line: #e8e3db;
+  --line-strong: #d6cfc4;
+
+  --accent: #c4512e;         /* 品牌色，用于填充与大面积色块 */
+  --accent-hover: #ad4424;
+  --accent-text: #ad4424;    /* 浅底上的强调文字 5.46:1 */
+  --accent-soft: #fdf1ec;
+  --on-accent: #ffffff;
+
+  --brand-gradient: linear-gradient(125deg, #1b1917 0%, #c4512e 100%);
+  --banner-ink: #f7f2ea;
+  --inverse-bg: #24211e;
+  --inverse-ink: #f7f2ea;
+  --media-bg: #141517;
+  --scrim: rgba(15, 15, 15, 0.74);
+  --quad-dark-bg: #262320;
+  --quad-dark-line: #3a3632;
+  --quad-dark-accent: #38251e;
+  --focus-color: #236ca8;
+
+  /* ---------- 色彩 · 深色 ---------- */
+  /* 由 html[data-theme="dark"] 覆盖 */
+
+  /* ---------- 字体 ---------- */
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Inter Tight", "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+
+  /* ---------- 字号（13 档，中文正文 14–16px） ---------- */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 16px;
+  --text-xl: 17px;
+  --text-2xl: 18px;
+  --text-3xl: 20px;
+  --text-4xl: 22px;
+  --text-5xl: 26px;
+  --text-6xl: 30px;
+  --text-display: 40px;
+  --text-sub: clamp(26px, 3.4vw, 34px);
+  --text-hero: clamp(30px, 4.2vw, 44px);
+  --text-banner: clamp(22px, 3.6vw, 40px);
+  --text-banner-mobile: clamp(18px, 6vw, 28px);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+  --leading-loose: 1.85;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+
+  /* ---------- 间距（4px 网格，token 名即像素值） ---------- */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-160: 160px;
+
+  /* ---------- 圆角 ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
+  --radius: 10px;            /* 兼容旧引用，等同 --radius-lg */
+
+  /* ---------- 阴影 ---------- */
+  --shadow-sm: 0 1px 3px rgba(36, 33, 30, 0.05);
+  --shadow-md: 0 14px 36px rgba(36, 33, 30, 0.12);
+  --shadow-lg: 0 24px 56px rgba(36, 33, 30, 0.18);
+
+  /* ---------- 栅格与容器 ---------- */
+  --container-max: 1040px;
+  --nav-max: 1100px;
+  --prose-max: 860px;        /* 长文阅读栏宽 */
+  --measure: 720px;          /* 段落最大行宽，约 34 个汉字 */
+  --gutter-page: 24px;
+
+  /* ---------- 组件尺寸 ---------- */
+  --nav-h: 64px;
+  --control-sm: 36px;
+  --control-md: 44px;
+  --control-lg: 48px;
+  --tap-min: 44px;           /* 触控目标下限，Apple HIG / Fluent */
+  --icon-sm: 16px;
+  --icon-md: 18px;
+  --icon-lg: 24px;
+  --logo-size: 28px;
+
+  /* ---------- 动效 ---------- */
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #171614;
+  --surface: #201e1b;
+  --surface-soft: #272420;
+  --callout-bg: #272420;
+  --callout-warm: #332b1c;
+  --callout-accent: #36221b;
+
+  --ink: rgba(255, 250, 244, 0.92);
+  --ink-2: rgba(255, 250, 244, 0.68);
+  --ink-3: rgba(255, 250, 244, 0.48);
+
+  --line: rgba(255, 245, 235, 0.1);
+  --line-strong: rgba(255, 245, 235, 0.2);
+
+  --accent: #e06d4a;
+  --accent-hover: #ea7d5c;
+  --accent-text: #e88a6d;
+  --accent-soft: #36221b;
+  --on-accent: #ffffff;
+
+  --brand-gradient: linear-gradient(125deg, #0f0e0d 0%, #8a3f28 100%);
+  --banner-ink: #f7f2ea;
+  --focus-color: #64a8dc;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.66);
+}
+
+/* 键盘可达性：全站统一焦点环 */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--focus-color) 60%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

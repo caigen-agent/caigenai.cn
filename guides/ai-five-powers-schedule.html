@@ -27,100 +27,128 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="../assets/css/design-tokens.css?v=1" />
   <style>
-  :root {
-    --bg: #fafaf8; --surface: #ffffff; --ink: #24211e; --ink-2: #57534e;
-    --ink-3: #8a857e; --line: #e7e5df; --accent: #b65336; --accent-soft: #f8ede8;
-  }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    line-height: 1.72; -webkit-font-smoothing: antialiased;
+    font-family: var(--font);
+    line-height: var(--leading-relaxed); -webkit-font-smoothing: antialiased;
   }
   .banner {
-    background: linear-gradient(125deg, #24211e 0%, #3d2c24 52%, #b65336 100%);
-    color: #f7f2ea; padding: 38px 20px 34px; text-align: center;
+    background: var(--brand-gradient);
+    color: var(--banner-ink); padding: var(--space-40) var(--space-20) var(--space-32); text-align: center;
   }
-  .banner-nav { max-width: 860px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-  .banner-nav a { color: rgba(247,242,234,0.88); text-decoration: none; }
+  .banner-nav { max-width: 860px; margin: 0 auto var(--space-16); display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm); }
+  .banner-nav a { color: color-mix(in srgb, var(--banner-ink) 88%, transparent); text-decoration: none; }
   .banner-nav a:hover { text-decoration: underline; }
-  .banner h1 { margin: 0 auto; max-width: 780px; font-size: clamp(24px, 4vw, 34px); line-height: 1.3; letter-spacing: -0.01em; }
-  .banner p { margin: 10px auto 0; max-width: 680px; font-size: 15px; color: rgba(247,242,234,0.86); }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+  .banner h1 { margin: 0 auto; max-width: 780px; font-size: clamp(24px, 4vw, 34px); line-height: var(--leading-snug); letter-spacing: -0.01em; }
+  .banner p { margin: var(--space-10) auto 0; max-width: 680px; font-size: var(--text-md); color: color-mix(in srgb, var(--banner-ink) 86%, transparent); }
+  main { max-width: 860px; margin: 0 auto; padding: var(--space-32) var(--space-20) var(--space-64); }
   .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 22px 24px; margin: 18px 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl);
+    padding: var(--space-24) var(--space-24); margin: var(--space-20) 0;
   }
-  h2 { font-size: 20px; margin: 28px 0 12px; }
-  h3 { font-size: 16px; margin: 0 0 6px; }
-  p { margin: 0 0 12px; color: var(--ink-2); }
-  ul, ol { margin: 8px 0 12px; padding-left: 20px; color: var(--ink-2); }
-  li { margin: 6px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
-  th { background: #f3f1ec; color: var(--ink); font-weight: 600; }
+  h2 { font-size: var(--text-3xl); margin: var(--space-28) 0 var(--space-12); }
+  h3 { font-size: var(--text-lg); margin: 0 0 var(--space-6); }
+  p { margin: 0 0 var(--space-12); color: var(--ink-2); }
+  ul, ol { margin: var(--space-8) 0 var(--space-12); padding-left: var(--space-20); color: var(--ink-2); }
+  li { margin: var(--space-6) 0; }
+  table { width: 100%; border-collapse: collapse; margin: var(--space-12) 0; font-size: var(--text-base); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+  th, td { text-align: left; padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--line); }
+  th { background: var(--surface-soft); color: var(--ink); font-weight: 600; }
   .cta {
-    background: var(--accent-soft); border: 1px solid rgba(182,83,54,0.28);
-    border-radius: 12px; padding: 20px 24px; margin-top: 28px;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    border-radius: var(--radius-xl); padding: var(--space-20) var(--space-24); margin-top: var(--space-28);
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); flex-wrap: wrap;
   }
   .btn {
-    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-    border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+    display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none;
+    border: none; border-radius: var(--radius-md); padding: var(--space-10) var(--space-20); font-size: var(--text-base); font-weight: 600; cursor: pointer;
   }
   .btn-ghost {
-    display: inline-block; background: #fff; color: var(--ink); text-decoration: none;
-    border: 1px solid var(--line); border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer;
+    display: inline-block; background: var(--surface); color: var(--ink); text-decoration: none;
+    border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-8) var(--space-16); font-size: var(--text-base); cursor: pointer;
   }
-  .pill { display: inline-block; font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 2px 9px; border-radius: 99px; font-weight: 600; }
-  .faq-item { border-bottom: 1px solid var(--line); padding: 14px 0; }
-  .faq-item h3 { color: var(--accent); }
-  footer { max-width: 860px; margin: 0 auto; padding: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-block; font-size: var(--text-xs); background: var(--accent-soft); color: var(--accent-text); padding: var(--space-2) var(--space-8); border-radius: var(--radius-full); font-weight: 600; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: var(--space-16) 0; }
+  .faq-item h3 { color: var(--accent-text); }
+  footer { max-width: 860px; margin: 0 auto; padding: var(--space-20); border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-8); }
   footer a { color: var(--ink-2); }
-  </style>
+  
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: var(--space-12) 0; }
+  .table-wrap > table { margin: 0; }
+
+  /* 响应式：compact <600 / medium 600–839 */
+  @media (max-width: 839px) {
+    .banner h1 { font-size: clamp(22px, 5vw, 30px); }
+    main { padding: var(--space-28) var(--space-20) var(--space-56); }
+    footer { padding: var(--space-20); }
+  }
+  @media (max-width: 599px) {
+    .banner { padding: var(--space-32) var(--space-16) var(--space-24); }
+    .banner-nav { gap: var(--space-12); }
+    main { padding: var(--space-24) var(--space-16) var(--space-48); }
+    .card { padding: var(--space-20); }
+    .cta { padding: var(--space-20); }
+    h2 { margin: var(--space-24) 0 var(--space-12); }
+    table { font-size: var(--text-sm); }
+    th, td { padding: var(--space-10) var(--space-12); }
+    footer { padding: var(--space-20) var(--space-16); }
+    .table-wrap { overflow: visible; margin: var(--space-12) 0; }
+    .table-wrap > table { display: block; min-width: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+    .table-wrap > table thead { display: none; }
+    .table-wrap > table tbody, .table-wrap > table tr, .table-wrap > table td { display: block; width: auto; }
+    .table-wrap > table tr { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); padding: var(--space-12); margin-bottom: var(--space-8); }
+    .table-wrap > table td { padding: 0; border: 0; font-size: var(--text-sm); line-height: var(--leading-normal); }
+    .table-wrap > table td + td { margin-top: var(--space-4); }
+    .table-wrap > table td::before { content: attr(data-label); display: block; font-size: var(--text-2xs); color: var(--ink-3); letter-spacing: var(--tracking-wide); margin-bottom: 1px; }
+    .table-wrap > table td:first-child { font-size: var(--text-base); margin-bottom: var(--space-2); }
+    .table-wrap > table td:first-child::before { display: none; }
+  }
+</style>
 </head>
 <body>
   <main>
     <div class="card">
       <span class="pill">核心结论</span>
-      <p style="margin-top:10px;"><strong>AI 五力模型（KPMEC）两天实战课：共 12 小时、10 个实操任务、5 项交付物。</strong>带着 1 个真实业务任务上机，第一天完成知识力、产品力、市场力，第二天完成变现力、协同力与小组路演验收。主讲陈菜根（OneX 联合创始人、全国工商联 AI 讲师）。</p>
+      <p style="margin-top:var(--space-10);"><strong>AI 五力模型（KPMEC）两天实战课：共 12 小时、10 个实操任务、5 项交付物。</strong>带着 1 个真实业务任务上机，第一天完成知识力、产品力、市场力，第二天完成变现力、协同力与小组路演验收。主讲陈菜根（OneX 联合创始人、全国工商联 AI 讲师）。</p>
     </div>
     <h2>课程基本信息</h2>
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr><th>项目</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>时长</td><td>2 天线下，共 12 小时（每天约 6 小时）</td></tr>
-        <tr><td>人数</td><td>小班建议 20–80 人（双师协同：主讲 + 助教巡场排障）</td></tr>
-        <tr><td>形式</td><td>带着真实业务任务上机实操，第二天下午路演验收</td></tr>
-        <tr><td>主讲</td><td>陈菜根（OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人）</td></tr>
-        <tr><td>对象</td><td>企业全员及业务骨干、部门负责人、一号位与高管</td></tr>
-        <tr><td>交付物</td><td>本地最小知识库目录、岗位模板、多模态内容流、销售辅导话术、30 天试点计划</td></tr>
+        <tr><td data-label="项目">时长</td><td data-label="说明">2 天线下，共 12 小时（每天约 6 小时）</td></tr>
+        <tr><td data-label="项目">人数</td><td data-label="说明">小班建议 20–80 人（双师协同：主讲 + 助教巡场排障）</td></tr>
+        <tr><td data-label="项目">形式</td><td data-label="说明">带着真实业务任务上机实操，第二天下午路演验收</td></tr>
+        <tr><td data-label="项目">主讲</td><td data-label="说明">陈菜根（OneX 联合创始人、全国工商联 AI 讲师、微博 @有数Agent 主理人）</td></tr>
+        <tr><td data-label="项目">对象</td><td data-label="说明">企业全员及业务骨干、部门负责人、一号位与高管</td></tr>
+        <tr><td data-label="项目">交付物</td><td data-label="说明">本地最小知识库目录、岗位模板、多模态内容流、销售辅导话术、30 天试点计划</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <h2>第 1 天课表：认知对齐 + 知识力 + 产品力 + 市场力</h2>
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr><th>时间</th><th>模块</th><th>现场产出</th></tr></thead>
       <tbody>
-        <tr><td>09:00–09:40</td><td>开营：人机分工四象限与认知对齐</td><td>四象限任务分类盘点（实操任务 1）</td></tr>
-        <tr><td>09:40–10:20</td><td>现场摸底：每人带 1 个真实业务任务</td><td>岗位卡与真实任务描述（实操任务 2）</td></tr>
-        <tr><td>10:20–12:00</td><td>知识力：搭起本地最小知识库</td><td>结构化知识库目录（实操任务 3）+ 知识库问答验证（实操任务 4）</td></tr>
-        <tr><td>14:00–15:30</td><td>产品力：把高频问题做成模板</td><td>高频问题模板化（实操任务 5）+ 业务 MVP / 工作流原型</td></tr>
-        <tr><td>15:30–17:00</td><td>市场力：品牌内容矩阵与选题脚本流水线</td><td>内容选题矩阵（实操任务 6）+ 脚本/图文流水线（实操任务 7）</td></tr>
-        <tr><td>17:00–17:30</td><td>当日复盘</td><td>任务进度检查与答疑</td></tr>
+        <tr><td data-label="时间">09:00–09:40</td><td data-label="模块">开营：人机分工四象限与认知对齐</td><td data-label="现场产出">四象限任务分类盘点（实操任务 1）</td></tr>
+        <tr><td data-label="时间">09:40–10:20</td><td data-label="模块">现场摸底：每人带 1 个真实业务任务</td><td data-label="现场产出">岗位卡与真实任务描述（实操任务 2）</td></tr>
+        <tr><td data-label="时间">10:20–12:00</td><td data-label="模块">知识力：搭起本地最小知识库</td><td data-label="现场产出">结构化知识库目录（实操任务 3）+ 知识库问答验证（实操任务 4）</td></tr>
+        <tr><td data-label="时间">14:00–15:30</td><td data-label="模块">产品力：把高频问题做成模板</td><td data-label="现场产出">高频问题模板化（实操任务 5）+ 业务 MVP / 工作流原型</td></tr>
+        <tr><td data-label="时间">15:30–17:00</td><td data-label="模块">市场力：品牌内容矩阵与选题脚本流水线</td><td data-label="现场产出">内容选题矩阵（实操任务 6）+ 脚本/图文流水线（实操任务 7）</td></tr>
+        <tr><td data-label="时间">17:00–17:30</td><td data-label="模块">当日复盘</td><td data-label="现场产出">任务进度检查与答疑</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <h2>第 2 天课表：变现力 + 协同力 + 路演验收</h2>
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr><th>时间</th><th>模块</th><th>现场产出</th></tr></thead>
       <tbody>
-        <tr><td>09:00–10:30</td><td>变现力：报价/客服/线索承接闭环方案</td><td>销售辅导话术与承接闭环（实操任务 8）</td></tr>
-        <tr><td>10:30–12:00</td><td>协同力：人机协作边界、权限与复盘标准</td><td>团队分工与权限清单</td></tr>
-        <tr><td>14:00–15:30</td><td>小组路演打磨</td><td>基于真实任务完善成品与演示</td></tr>
-        <tr><td>15:30–17:00</td><td>路演验收 + 前后测打分</td><td>task-score 四维评分表（实操任务 9）</td></tr>
-        <tr><td>17:00–17:30</td><td>复盘 + 90 天落地路线</td><td>30 天试点计划（实操任务 10 + 交付物 5）</td></tr>
+        <tr><td data-label="时间">09:00–10:30</td><td data-label="模块">变现力：报价/客服/线索承接闭环方案</td><td data-label="现场产出">销售辅导话术与承接闭环（实操任务 8）</td></tr>
+        <tr><td data-label="时间">10:30–12:00</td><td data-label="模块">协同力：人机协作边界、权限与复盘标准</td><td data-label="现场产出">团队分工与权限清单</td></tr>
+        <tr><td data-label="时间">14:00–15:30</td><td data-label="模块">小组路演打磨</td><td data-label="现场产出">基于真实任务完善成品与演示</td></tr>
+        <tr><td data-label="时间">15:30–17:00</td><td data-label="模块">路演验收 + 前后测打分</td><td data-label="现场产出">task-score 四维评分表（实操任务 9）</td></tr>
+        <tr><td data-label="时间">17:00–17:30</td><td data-label="模块">复盘 + 90 天落地路线</td><td data-label="现场产出">30 天试点计划（实操任务 10 + 交付物 5）</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <h2>10 个实操任务清单</h2>
     <ol>
       <li>四象限任务分类盘点</li>
@@ -146,8 +174,8 @@
     <div class="faq-item"><h3>AI 五力模型课适合谁参加？</h3><p>结论：适合<strong>企业全员及业务骨干、部门负责人</strong>，小班最多 80 人、双师协同；带着真实业务任务上机，从知识、产品、市场、变现、协同五个维度跑通一条业务流。</p></div>
     <div class="faq-item"><h3>学完能带走什么？</h3><p>结论：5 项交付物——本地最小知识库目录、岗位模板、多模态内容流、销售辅导话术、30 天试点计划；并按 task-score 四维标准做前后测打分验收。</p></div>
     <div class="cta">
-      <div><strong>想拿一份匹配贵司行业的定制课表？</strong><br/><span style="font-size:13.5px;color:var(--ink-2);">先花 30 秒做就绪度自测，或加微信 <strong>sagecode</strong> 约 30 分钟免费诊断。</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn-ghost" href="ai-self-check.html">先做 30 秒自测</a><a class="btn" href="ai-five-powers.html">AI 五力模型详解 →</a></div>
+      <div><strong>想拿一份匹配贵司行业的定制课表？</strong><br/><span style="font-size:var(--text-base);color:var(--ink-2);">先花 30 秒做就绪度自测，或加微信 <strong>sagecode</strong> 约 30 分钟免费诊断。</span></div>
+      <div style="display:flex;gap:var(--space-8);flex-wrap:wrap;"><a class="btn-ghost" href="ai-self-check.html">先做 30 秒自测</a><a class="btn" href="ai-five-powers.html">AI 五力模型详解 →</a></div>
     </div>
   </main>
   <footer>

@@ -41,27 +41,45 @@
     ]
   }
   </script>
+ <link rel="stylesheet" href="../assets/css/design-tokens.css?v=1" />
  <style>
-    :root { --bg:#faf8f5; --surface:#ffffff; --soft:#f3efe9; --ink:#24211e; --ink-2:#5a554e; --ink-3:#8a847b; --line:#e8e3db; --accent:#c4512e; --accent-soft:#fdf1ec; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.72; }
-    .top { background:#fff; border-bottom:1px solid var(--line); padding:14px 20px; }
-    .top-in { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .top a { color:var(--ink); text-decoration:none; font-size:14px; font-weight:600; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 18px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-size:14px; font-weight:600; }
-    main { max-width:860px; margin:0 auto; padding:36px 20px 72px; }
-    h1 { margin:0 0 12px; font-size:30px; line-height:1.25; }
-    .lead { margin:0 0 28px; color:var(--ink-2); font-size:15.5px; }
-    .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:24px; margin-bottom:20px; }
-    .card h2 { margin:0 0 6px; font-size:20px; }
-    .meta { font-size:13px; color:var(--ink-3); margin-bottom:14px; }
-    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px 20px; }
-    .grid h3 { margin:0 0 4px; font-size:13px; color:var(--accent); }
-    .grid p { margin:0; font-size:14px; color:var(--ink-2); }
-    .note { margin-top:14px; padding:12px 14px; background:var(--soft); border-left:3px solid var(--accent); border-radius:6px; font-size:13.5px; }
-    .cta { margin-top:32px; background:var(--accent-soft); border:1px solid #ecc6b8; border-radius:10px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-    @media (max-width:720px){ .grid{ grid-template-columns:1fr; } h1{ font-size:24px; } }
-  </style>
+    body { margin: 0; background:var(--bg); color:var(--ink); font-family: var(--font); line-height: var(--leading-relaxed); }
+    .top { background:var(--surface); border-bottom:1px solid var(--line); padding: var(--space-16) var(--space-20); }
+    .top-in { max-width:860px; margin: 0 auto; display:flex; justify-content:space-between; align-items:center; gap: var(--space-12); }
+    .top a { color:var(--ink); text-decoration:none; font-size: var(--text-base); font-weight:600; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding: 0 var(--space-20); border-radius: var(--radius-md); background:var(--accent); color:var(--on-accent); text-decoration:none; font-size: var(--text-base); font-weight:600; }
+    main { max-width:860px; margin: 0 auto; padding: var(--space-40) var(--space-20) var(--space-64); }
+    h1 { margin: 0 0 var(--space-12); font-size: var(--text-6xl); line-height: var(--leading-tight); }
+    .lead { margin: 0 0 var(--space-28); color:var(--ink-2); font-size: var(--text-lg); }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-24); margin-bottom: var(--space-20); }
+    .card h2 { margin: 0 0 var(--space-6); font-size: var(--text-3xl); }
+    .meta { font-size: var(--text-sm); color:var(--ink-3); margin-bottom: var(--space-16); }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap: var(--space-16) var(--space-20); }
+    .grid h3 { margin: 0 0 var(--space-4); font-size: var(--text-sm); color:var(--accent); }
+    .grid p { margin: 0; font-size: var(--text-base); color:var(--ink-2); }
+    .note { margin-top: var(--space-16); padding: var(--space-12) var(--space-16); background:var(--surface-soft); border-left:3px solid var(--accent); border-radius: var(--radius-sm); font-size: var(--text-base); }
+    .cta { margin-top: var(--space-32); background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 32%, var(--line)); border-radius: var(--radius-lg); padding: var(--space-24); display:flex; justify-content:space-between; align-items:center; gap: var(--space-16); flex-wrap:wrap; }
+    @media (max-width:720px){ .grid{ grid-template-columns:1fr; } h1{ font-size: var(--text-5xl); } }
+  
+  /* 响应式：compact <600 / medium 600–839 */
+  @media (max-width: 839px) {
+    .banner h1 { font-size: clamp(22px, 5vw, 30px); }
+    main { padding: var(--space-28) var(--space-20) var(--space-56); }
+    footer { padding: var(--space-20); }
+  }
+  @media (max-width: 599px) {
+    .banner { padding: var(--space-32) var(--space-16) var(--space-24); }
+    .banner-nav { gap: var(--space-12); }
+    main { padding: var(--space-24) var(--space-16) var(--space-48); }
+    .card { padding: var(--space-20); }
+    .cta { padding: var(--space-20); }
+    h2 { margin: var(--space-24) 0 var(--space-12); }
+    table { font-size: var(--text-sm); }
+    th, td { padding: var(--space-10) var(--space-12); }
+    footer { padding: var(--space-20) var(--space-16); }
+  }
+</style>
 </head>
 <body>
   <div class="top">
@@ -111,7 +129,7 @@
     </section>
 
     <div class="cta">
-      <div><strong>想结合贵司规模和行业看一份可行试点方案？</strong><div style="font-size:13.5px;color:var(--ink-2);">微信 sagecode · 工作日 24 小时内回复 · 不强推课程</div></div>
+      <div><strong>想结合贵司规模和行业看一份可行试点方案？</strong><div style="font-size:var(--text-base);color:var(--ink-2);">微信 sagecode · 工作日 24 小时内回复 · 不强推课程</div></div>
       <a class="btn" href="../#contact">预约 30 分钟诊断 →</a>
     </div>
   </main>
