@@ -143,6 +143,75 @@
     .nav-link:hover { background: var(--surface-soft); color: var(--ink); }
     .nav-link.active { color: var(--accent-text); background: var(--accent-soft); font-weight: 600; }
 
+    /* Nav dropdown */
+    .nav-item { position: relative; display: flex; align-items: center; height: var(--nav-h); }
+    .nav-trigger { display: inline-flex; align-items: center; gap: var(--space-6); }
+    .nav-chev {
+      width: 12px; height: 12px;
+      stroke: currentColor; fill: none; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.14s ease;
+    }
+    .nav-item.open .nav-trigger { background: var(--surface-soft); color: var(--ink); }
+    .nav-item.open .nav-chev { transform: rotate(180deg); }
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-12);
+      z-index: 60;
+    }
+    .nav-menu::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      top: calc(-1 * var(--space-8));
+      height: var(--space-8);
+    }
+    .nav-item.open .nav-menu { display: block; animation: navMenuIn 0.14s ease; }
+    @keyframes navMenuIn {
+      from { opacity: 0; transform: translate(-50%, -4px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .nav-menu-grid { display: flex; gap: var(--space-20); }
+    .nav-menu-col { min-width: 176px; }
+    .nav-menu-label {
+      font-size: var(--text-2xs);
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      padding: var(--space-4) var(--space-12) var(--space-6);
+      white-space: nowrap;
+    }
+    .nav-menu-link {
+      display: block;
+      width: 100%;
+      min-height: 36px;
+      padding: var(--space-6) var(--space-12);
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      font-size: var(--text-base);
+      line-height: var(--leading-snug);
+      color: var(--ink-2);
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-menu-link:hover { background: var(--surface-soft); color: var(--ink); }
+
+    #sol-training, #sol-agents, #sol-skills, #sol-courses,
+    #case-aifenbei, #case-shanshan, #case-lingxi, #case-process {
+      scroll-margin-top: calc(var(--nav-h) + var(--space-16));
+    }
+
     .nav-actions { display: flex; align-items: center; gap: var(--space-8); flex: 0 0 auto; }
     .icon-action {
       width: 40px; height: 40px;
@@ -187,6 +256,8 @@
       padding: var(--space-12) var(--space-20) var(--space-20);
       flex-direction: column;
       gap: var(--space-6);
+      max-height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
     }
     body.mobile-menu-open .mobile-drawer { display: flex; }
     .mobile-scrim { display: none; position: fixed; inset: var(--nav-h) 0 0 0; background: rgba(20, 18, 16, 0.32); z-index: 47; }
@@ -202,6 +273,36 @@
       justify-content: space-between;
     }
     .mobile-drawer .nav-cta { width: 100%; height: 46px; margin-top: var(--space-6); font-size: var(--text-md); }
+    .mobile-row { display: flex; align-items: center; gap: var(--space-4); }
+    .mobile-row .nav-link { flex: 1; }
+    .mobile-expand {
+      flex: 0 0 var(--tap-min);
+      width: var(--tap-min); height: var(--tap-min);
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      border-radius: var(--radius-md);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-expand:hover { background: var(--surface-soft); color: var(--ink); }
+    .mobile-group.open .mobile-expand { background: var(--surface-soft); color: var(--ink); }
+    .mobile-group.open .mobile-expand .nav-chev { transform: rotate(180deg); }
+    .mobile-sub { display: none; flex-direction: column; padding: var(--space-4) 0 var(--space-8) var(--space-20); }
+    .mobile-group.open .mobile-sub { display: flex; }
+    .mobile-sub a, .mobile-sub button {
+      display: flex; align-items: center;
+      min-height: var(--tap-min);
+      padding: 0 var(--space-16);
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      font-size: var(--text-base);
+      color: var(--ink-2);
+      text-align: left;
+      cursor: pointer;
+    }
+    .mobile-sub a:hover, .mobile-sub button:hover { background: var(--surface-soft); color: var(--ink); }
 
     /* Home banner · Inter Tight Latin 300, SIL OFL 1.1 (assets/fonts/inter-tight/OFL.txt) */
     @font-face {
@@ -1021,9 +1122,73 @@
       </button>
 
       <nav class="main-nav" aria-label="主导航">
-        <button class="nav-link" type="button" data-go="solutions">企业方案</button>
-        <button class="nav-link" type="button" data-go="cases">客户案例</button>
-        <button class="nav-link" type="button" data-go="content">内容中心</button>
+        <div class="nav-item">
+          <button class="nav-link nav-trigger" type="button" data-go="solutions" aria-expanded="false" aria-controls="navMenuSolutions">企业方案
+            <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="navMenuSolutions">
+            <div class="nav-menu-grid">
+              <div class="nav-menu-col">
+                <div class="nav-menu-label">站内方案</div>
+                <button class="nav-menu-link" type="button" data-go="solutions" data-anchor="sol-training">企业 AI 定制内训</button>
+                <button class="nav-menu-link" type="button" data-go="solutions" data-anchor="sol-agents">数字员工与私有化</button>
+                <button class="nav-menu-link" type="button" data-go="solutions" data-anchor="sol-skills">原创 Skill 工具包</button>
+                <button class="nav-menu-link" type="button" data-go="solutions" data-anchor="sol-courses">代表课与全部课表</button>
+              </div>
+              <div class="nav-menu-col">
+                <div class="nav-menu-label">深度落地页</div>
+                <a class="nav-menu-link" href="guides/ai-training.html">企业内训方案（OneX 3+2+1）</a>
+                <a class="nav-menu-link" href="guides/onex-321.html">OneX 3+2+1 是什么</a>
+                <a class="nav-menu-link" href="guides/deepseek-harness.html">私有化 Agent 部署指南</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link nav-trigger" type="button" data-go="cases" aria-expanded="false" aria-controls="navMenuCases">客户案例
+            <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="navMenuCases">
+            <div class="nav-menu-grid">
+              <div class="nav-menu-col">
+                <div class="nav-menu-label">三个付费案例</div>
+                <button class="nav-menu-link" type="button" data-go="cases" data-anchor="case-aifenbei">爱的分贝（公益基金会）</button>
+                <button class="nav-menu-link" type="button" data-go="cases" data-anchor="case-shanshan">山山互联（家电售后）</button>
+                <button class="nav-menu-link" type="button" data-go="cases" data-anchor="case-lingxi">灵羲科技（深圳电商）</button>
+              </div>
+              <div class="nav-menu-col">
+                <div class="nav-menu-label">交付与自测</div>
+                <button class="nav-menu-link" type="button" data-go="cases" data-anchor="case-process">交付流程与验收标准</button>
+                <a class="nav-menu-link" href="guides/cases.html">案例深度解读</a>
+                <a class="nav-menu-link" href="guides/ai-self-check.html">AI 就绪度自测（30 秒）</a>
+                <a class="nav-menu-link" href="guides/enterprise-ai-faq.html">采购前常见问题</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-link nav-trigger" type="button" data-go="content" aria-expanded="false" aria-controls="navMenuContent">内容中心
+            <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-menu" id="navMenuContent">
+            <div class="nav-menu-grid">
+              <div class="nav-menu-col">
+                <div class="nav-menu-label">按栏目浏览</div>
+                <button class="nav-menu-link" type="button" data-go="content" data-cmode="topic">按决策主题看</button>
+                <button class="nav-menu-link" type="button" data-go="content" data-cmode="videos">视频解读</button>
+                <button class="nav-menu-link" type="button" data-go="content" data-cmode="articles">深度洞察</button>
+                <button class="nav-menu-link" type="button" data-go="content" data-cmode="weibo">我的微博</button>
+                <button class="nav-menu-link" type="button" data-go="content" data-cmode="books">体系著作</button>
+              </div>
+              <div class="nav-menu-col">
+                <div class="nav-menu-label">方法体系</div>
+                <a class="nav-menu-link" href="guides/ai-five-powers.html">AI 五力模型详解</a>
+                <a class="nav-menu-link" href="guides/ai-five-powers-schedule.html">AI 五力 2 天课表</a>
+                <a class="nav-menu-link" href="guides/gmcaea-skills.html">GMCAEA 与 Skill 清单</a>
+              </div>
+            </div>
+          </div>
+        </div>
         <button class="nav-link" type="button" data-go="about">关于讲师</button>
       </nav>
 
@@ -1044,9 +1209,58 @@
 
   <div class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
     <button class="nav-link" type="button" data-go="home">首页</button>
-    <button class="nav-link" type="button" data-go="solutions">企业方案</button>
-    <button class="nav-link" type="button" data-go="cases">客户案例</button>
-    <button class="nav-link" type="button" data-go="content">内容中心</button>
+    <div class="mobile-group">
+      <div class="mobile-row">
+        <button class="nav-link" type="button" data-go="solutions">企业方案</button>
+        <button class="mobile-expand" type="button" data-mtoggle aria-expanded="false" aria-label="展开企业方案子菜单">
+          <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="mobile-sub">
+        <button type="button" data-go="solutions" data-anchor="sol-training">企业 AI 定制内训</button>
+        <button type="button" data-go="solutions" data-anchor="sol-agents">数字员工与私有化</button>
+        <button type="button" data-go="solutions" data-anchor="sol-skills">原创 Skill 工具包</button>
+        <button type="button" data-go="solutions" data-anchor="sol-courses">代表课与全部课表</button>
+        <a href="guides/ai-training.html">企业内训方案（OneX 3+2+1）</a>
+        <a href="guides/onex-321.html">OneX 3+2+1 是什么</a>
+        <a href="guides/deepseek-harness.html">私有化 Agent 部署指南</a>
+      </div>
+    </div>
+    <div class="mobile-group">
+      <div class="mobile-row">
+        <button class="nav-link" type="button" data-go="cases">客户案例</button>
+        <button class="mobile-expand" type="button" data-mtoggle aria-expanded="false" aria-label="展开客户案例子菜单">
+          <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="mobile-sub">
+        <button type="button" data-go="cases" data-anchor="case-aifenbei">爱的分贝（公益基金会）</button>
+        <button type="button" data-go="cases" data-anchor="case-shanshan">山山互联（家电售后）</button>
+        <button type="button" data-go="cases" data-anchor="case-lingxi">灵羲科技（深圳电商）</button>
+        <button type="button" data-go="cases" data-anchor="case-process">交付流程与验收标准</button>
+        <a href="guides/cases.html">案例深度解读</a>
+        <a href="guides/ai-self-check.html">AI 就绪度自测（30 秒）</a>
+        <a href="guides/enterprise-ai-faq.html">采购前常见问题</a>
+      </div>
+    </div>
+    <div class="mobile-group">
+      <div class="mobile-row">
+        <button class="nav-link" type="button" data-go="content">内容中心</button>
+        <button class="mobile-expand" type="button" data-mtoggle aria-expanded="false" aria-label="展开内容中心子菜单">
+          <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="mobile-sub">
+        <button type="button" data-go="content" data-cmode="topic">按决策主题看</button>
+        <button type="button" data-go="content" data-cmode="videos">视频解读</button>
+        <button type="button" data-go="content" data-cmode="articles">深度洞察</button>
+        <button type="button" data-go="content" data-cmode="weibo">我的微博</button>
+        <button type="button" data-go="content" data-cmode="books">体系著作</button>
+        <a href="guides/ai-five-powers.html">AI 五力模型详解</a>
+        <a href="guides/ai-five-powers-schedule.html">AI 五力 2 天课表</a>
+        <a href="guides/gmcaea-skills.html">GMCAEA 与 Skill 清单</a>
+      </div>
+    </div>
     <button class="nav-link" type="button" data-go="about">关于讲师</button>
     <button class="nav-cta" type="button" data-go="contact">预约 30 分钟诊断</button>
   </div>
@@ -1441,7 +1655,7 @@
 
       <div class="case-full-stack">
         <!-- 案例 1：爱的分贝 -->
-        <article class="case-full">
+        <article class="case-full" id="case-aifenbei">
           <div class="case-full-top">
             <div class="case-brand">
               <img src="assets/logos/logo_aifenbei.png" alt="爱的分贝" />
@@ -1476,7 +1690,7 @@
         </article>
 
         <!-- 案例 2：山山互联 -->
-        <article class="case-full">
+        <article class="case-full" id="case-shanshan">
           <div class="case-full-top">
             <div class="case-brand">
               <img src="assets/logos/logo_shanshan.png" alt="山山互联" />
@@ -1511,7 +1725,7 @@
         </article>
 
         <!-- 案例 3：灵羲科技 -->
-        <article class="case-full">
+        <article class="case-full" id="case-lingxi">
           <div class="case-full-top">
             <div class="case-brand">
               <span class="case-mono">灵</span>
@@ -1547,7 +1761,7 @@
       </div>
 
       <!-- 分类型服务流程 -->
-      <div class="sec-head">
+      <div class="sec-head" id="case-process">
         <div>
           <h2>服务流程按类型分开：内训与数字员工各走各的验收标准</h2>
           <div class="sec-sub">不把所有交付都套进同一个模板，每一步明确双方职责与交付物</div>
@@ -2127,6 +2341,7 @@
       document.querySelectorAll('.page-view').forEach(el => el.classList.toggle('active', el.id === 'page-' + page));
       document.querySelectorAll('.nav-link[data-go]').forEach(el => el.classList.toggle('active', el.dataset.go === page));
       document.body.classList.remove('mobile-menu-open');
+      closeNavMenus();
       updateMeta(page);
       if (cmode && page === 'content') setContentMode(cmode);
       if (updateHash) {
@@ -2134,6 +2349,14 @@
       }
       if (anchor) setTimeout(() => scrollToId(anchor), 40);
       else window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function closeNavMenus() {
+      document.querySelectorAll('.nav-item.open').forEach(item => {
+        item.classList.remove('open');
+        const t = item.querySelector('.nav-trigger');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
     }
 
     function openModal(html) {
@@ -2526,8 +2749,9 @@
       });
 
       document.addEventListener('click', e => {
+        if (!e.target.closest('.nav-item')) closeNavMenus();
         const goBtn = e.target.closest('[data-go]');
-        if (goBtn) { e.preventDefault(); navigate(goBtn.dataset.go, true, goBtn.dataset.anchor || ''); return; }
+        if (goBtn) { e.preventDefault(); navigate(goBtn.dataset.go, true, goBtn.dataset.anchor || '', goBtn.dataset.cmode || ''); return; }
         const cid = e.target.closest('[data-cid]');
         if (cid) { openCourseModal(cid.dataset.cid); return; }
         const sid = e.target.closest('[data-sid]');
@@ -2564,6 +2788,26 @@
       document.getElementById('btnToggleAllCourses').addEventListener('click', () => { state.showAllCourses = !state.showAllCourses; renderCourses(); });
       document.getElementById('btnMobileMenu').addEventListener('click', () => document.body.classList.toggle('mobile-menu-open'));
       document.getElementById('menuScrim').addEventListener('click', () => document.body.classList.remove('mobile-menu-open'));
+
+      document.querySelectorAll('.nav-item').forEach(item => {
+        const trigger = item.querySelector('.nav-trigger');
+        const setOpen = open => {
+          item.classList.toggle('open', open);
+          trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        item.addEventListener('pointerenter', () => { if (window.matchMedia('(hover: hover)').matches) setOpen(true); });
+        item.addEventListener('pointerleave', () => setOpen(false));
+        item.addEventListener('focusin', () => setOpen(true));
+        item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) setOpen(false); });
+      });
+
+      document.querySelectorAll('[data-mtoggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.mobile-group');
+          const open = group.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
       document.getElementById('btnThemeToggle').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
       document.getElementById('btnTopSearch').addEventListener('click', openCmd);
       document.getElementById('cmdClose').addEventListener('click', closeCmd);
@@ -2590,7 +2834,7 @@
 
       document.addEventListener('keydown', e => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
-        else if (e.key === 'Escape') { closeCmd(); closeModal(); document.body.classList.remove('mobile-menu-open'); }
+        else if (e.key === 'Escape') { closeCmd(); closeModal(); closeNavMenus(); document.body.classList.remove('mobile-menu-open'); }
       });
     }
     init();
