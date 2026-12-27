@@ -442,6 +442,56 @@
       line-height: var(--leading-relaxed);
     }
 
+    /* Content mode switcher */
+    .mode-switch { position: relative; display: inline-flex; margin-top: var(--space-16); }
+    .mode-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-6);
+      min-height: var(--control-sm);
+      padding: 0 var(--space-12);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      font-size: var(--text-base);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .mode-switch-btn:hover { background: var(--surface-soft); color: var(--ink); }
+    .mode-switch.open .mode-switch-btn { background: var(--surface-soft); color: var(--ink); }
+    .mode-switch.open .nav-chev { transform: rotate(180deg); }
+    .mode-switch-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + var(--space-6));
+      left: 0;
+      min-width: 200px;
+      padding: var(--space-6);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      z-index: 40;
+    }
+    .mode-switch.open .mode-switch-menu { display: block; }
+    .mode-switch-menu button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: var(--control-sm);
+      padding: 0 var(--space-12);
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-base);
+      color: var(--ink-2);
+      text-align: left;
+      cursor: pointer;
+    }
+    .mode-switch-menu button:hover { background: var(--surface-soft); color: var(--ink); }
+    .mode-switch-menu button.active { color: var(--accent-text); background: var(--accent-soft); font-weight: 600; }
+
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -1073,7 +1123,7 @@
       .video-grid { grid-template-columns: repeat(3, 1fr); }
       .books-grid { grid-template-columns: repeat(2, 1fr); }
       .booking-grid { grid-template-columns: 1fr; }
-      .btn-sm, .btn-text, .chip, .cmd-item { min-height: var(--tap-min); }
+      .btn-sm, .btn-text, .chip, .cmd-item, .mode-switch-btn, .mode-switch-menu button { min-height: var(--tap-min); }
       .search-input { height: var(--tap-min); }
       .modal-close { width: var(--tap-min); height: var(--tap-min); }
       /* 奇数个卡片时，最后一个横跨整行，避免落单 */
@@ -1824,6 +1874,19 @@
         <div class="eyebrow">内容中心 · 按老板决策问题组织</div>
         <h1 class="sub-title">算账、案例、避坑、工具：一线实战内容库</h1>
         <p class="sub-desc">先按你关心的问题筛选，也可以按视频、深度文章、86+ 条微博与四部体系著作浏览。</p>
+        <div class="mode-switch" id="modeSwitch">
+          <button class="mode-switch-btn" id="btnModeSwitch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modeSwitchMenu">
+            切换栏目：<span id="modeSwitchLabel">按决策主题看</span>
+            <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mode-switch-menu" id="modeSwitchMenu">
+            <button class="active" type="button" data-cmode="topic">按决策主题看</button>
+            <button type="button" data-cmode="videos">视频解读</button>
+            <button type="button" data-cmode="articles">深度洞察</button>
+            <button type="button" data-cmode="weibo">我的微博</button>
+            <button type="button" data-cmode="books">体系著作</button>
+          </div>
+        </div>
       </div>
 
       <!-- 视图 A：按决策主题（算账 / 案例 / 避坑 / 工具） -->
@@ -2323,6 +2386,7 @@
       document.querySelectorAll('.nav-link[data-go]').forEach(el => el.classList.toggle('active', el.dataset.go === page));
       document.body.classList.remove('mobile-menu-open');
       closeNavMenus();
+      closeModeSwitch();
       updateMeta(page);
       if (cmode && page === 'content') setContentMode(cmode);
       if (updateHash) {
@@ -2480,12 +2544,24 @@
       document.getElementById('btnCopyBuyWechat').addEventListener('click', () => copyText('sagecode', '已复制微信号：sagecode'));
     }
 
+    const MODE_LABELS = { topic: '按决策主题看', videos: '视频解读', articles: '深度洞察', weibo: '我的微博', books: '体系著作' };
+
     function setContentMode(mode) {
       state.cmode = mode;
+      const label = document.getElementById('modeSwitchLabel');
+      if (label) label.textContent = MODE_LABELS[mode] || MODE_LABELS.topic;
+      document.querySelectorAll('#modeSwitchMenu button').forEach(b => b.classList.toggle('active', b.dataset.cmode === mode));
       ['topic', 'videos', 'articles', 'weibo', 'books'].forEach(m => {
         const el = document.getElementById('content-panel-' + m);
         if (el) el.style.display = (m === mode) ? 'block' : 'none';
       });
+    }
+
+    function closeModeSwitch() {
+      const sw = document.getElementById('modeSwitch');
+      if (!sw) return;
+      sw.classList.remove('open');
+      document.getElementById('btnModeSwitch').setAttribute('aria-expanded', 'false');
     }
 
     function renderTopicHub() {
@@ -2753,6 +2829,8 @@
         if (cCat) { state.courseCat = cCat.dataset.ccat; document.querySelectorAll('#courseFilters .chip').forEach(c => c.classList.toggle('active', c === cCat)); renderCourses(); return; }
         const sCat = e.target.closest('[data-scat]');
         if (sCat) { state.skillCat = sCat.dataset.scat; document.querySelectorAll('#skillFilters .chip').forEach(c => c.classList.toggle('active', c === sCat)); renderSkills(); return; }
+        const cmode = e.target.closest('[data-cmode]');
+        if (cmode) { setContentMode(cmode.dataset.cmode); closeModeSwitch(); return; }
         const ctopic = e.target.closest('[data-ctopic]');
         if (ctopic) { state.ctopic = ctopic.dataset.ctopic; document.querySelectorAll('#topicFilters .chip').forEach(c => c.classList.toggle('active', c === ctopic)); renderTopicHub(); return; }
         const vCat = e.target.closest('[data-vcat]');
@@ -2786,6 +2864,12 @@
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
       });
+
+      document.getElementById('btnModeSwitch').addEventListener('click', () => {
+        const open = document.getElementById('modeSwitch').classList.toggle('open');
+        document.getElementById('btnModeSwitch').setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('.mode-switch')) closeModeSwitch(); });
       document.getElementById('btnThemeToggle').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
       document.getElementById('btnTopSearch').addEventListener('click', openCmd);
       document.getElementById('cmdClose').addEventListener('click', closeCmd);
@@ -2812,7 +2896,7 @@
 
       document.addEventListener('keydown', e => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
-        else if (e.key === 'Escape') { closeCmd(); closeModal(); closeNavMenus(); document.body.classList.remove('mobile-menu-open'); }
+        else if (e.key === 'Escape') { closeCmd(); closeModal(); closeNavMenus(); closeModeSwitch(); document.body.classList.remove('mobile-menu-open'); }
       });
     }
     init();
