@@ -441,12 +441,6 @@
       max-width: 740px;
       line-height: var(--leading-relaxed);
     }
-    .sub-anchors {
-      display: flex;
-      gap: var(--space-8);
-      flex-wrap: wrap;
-      margin-top: var(--space-20);
-    }
 
     /* Buttons */
     .btn {
@@ -1504,12 +1498,6 @@
         <div class="eyebrow">企业方案 · 交付与报价口径透明</div>
         <h1 class="sub-title">三条产品线：内训、数字员工与 Skill 工具包</h1>
         <p class="sub-desc">每条服务写清适合谁、交什么、做多久、怎么报价。所有方案均以真实业务可验收为前提，不卖纯概念课。</p>
-        <div class="sub-anchors">
-          <a class="chip" href="#sol-training" onclick="scrollToId('sol-training');return false;">企业内训</a>
-          <a class="chip" href="#sol-agents" onclick="scrollToId('sol-agents');return false;">数字员工与私有化</a>
-          <a class="chip" href="#sol-skills" onclick="scrollToId('sol-skills');return false;">Skill 工具包</a>
-          <a class="chip" href="#sol-courses" onclick="scrollToId('sol-courses');return false;">代表课与全部课表</a>
-        </div>
       </div>
 
       <!-- 三大主线产品完整详情卡 -->
@@ -1836,13 +1824,6 @@
         <div class="eyebrow">内容中心 · 按老板决策问题组织</div>
         <h1 class="sub-title">算账、案例、避坑、工具：一线实战内容库</h1>
         <p class="sub-desc">先按你关心的问题筛选，也可以按视频、深度文章、86+ 条微博与四部体系著作浏览。</p>
-        <div class="sub-anchors" id="contentModeTabs">
-          <button class="chip active" type="button" data-cmode="topic">按决策主题看</button>
-          <button class="chip" type="button" data-cmode="videos">视频解读</button>
-          <button class="chip" type="button" data-cmode="articles">深度洞察</button>
-          <button class="chip" type="button" data-cmode="weibo">我的微博</button>
-          <button class="chip" type="button" data-cmode="books">体系著作</button>
-        </div>
       </div>
 
       <!-- 视图 A：按决策主题（算账 / 案例 / 避坑 / 工具） -->
@@ -2501,7 +2482,6 @@
 
     function setContentMode(mode) {
       state.cmode = mode;
-      document.querySelectorAll('#contentModeTabs .chip').forEach(c => c.classList.toggle('active', c.dataset.cmode === mode));
       ['topic', 'videos', 'articles', 'weibo', 'books'].forEach(m => {
         const el = document.getElementById('content-panel-' + m);
         if (el) el.style.display = (m === mode) ? 'block' : 'none';
@@ -2773,8 +2753,6 @@
         if (cCat) { state.courseCat = cCat.dataset.ccat; document.querySelectorAll('#courseFilters .chip').forEach(c => c.classList.toggle('active', c === cCat)); renderCourses(); return; }
         const sCat = e.target.closest('[data-scat]');
         if (sCat) { state.skillCat = sCat.dataset.scat; document.querySelectorAll('#skillFilters .chip').forEach(c => c.classList.toggle('active', c === sCat)); renderSkills(); return; }
-        const cmode = e.target.closest('[data-cmode]');
-        if (cmode) { setContentMode(cmode.dataset.cmode); return; }
         const ctopic = e.target.closest('[data-ctopic]');
         if (ctopic) { state.ctopic = ctopic.dataset.ctopic; document.querySelectorAll('#topicFilters .chip').forEach(c => c.classList.toggle('active', c === ctopic)); renderTopicHub(); return; }
         const vCat = e.target.closest('[data-vcat]');
