@@ -764,6 +764,20 @@
     .article-summary { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; flex: 1; }
     .article-foot { font-size: 13px; color: var(--accent); font-weight: 600; }
 
+    /* 深度洞察全文流 */
+    .insight-feed { display: flex; flex-direction: column; gap: 18px; max-width: 860px; margin: 0 auto; }
+    .insight-post { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 26px 30px; }
+    .insight-title { margin: 10px 0 8px; font-size: 21px; font-weight: 700; line-height: 1.42; }
+    .insight-summary { margin: 0 0 16px; font-size: 14px; color: var(--ink-2); line-height: 1.72; }
+    .insight-body { font-size: 14.5px; line-height: 1.85; color: var(--ink); }
+    .insight-body p { margin: 0 0 14px; }
+    .insight-body h4 { margin: 26px 0 10px; font-size: 16px; font-weight: 700; line-height: 1.5; }
+    .insight-body blockquote { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface-soft); color: var(--ink-2); font-weight: 600; }
+    .insight-body ol, .insight-body ul { margin: 0 0 14px; padding-left: 22px; }
+    .insight-body li { margin-bottom: 8px; }
+    .insight-body .art-hl { color: var(--accent); }
+    .insight-body code { font-family: var(--font-mono); font-size: 0.92em; background: var(--surface-soft); padding: 1px 5px; border-radius: 4px; }
+
     .video-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     .video-card {
       border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
@@ -1015,6 +1029,8 @@
         grid-template-columns: 1fr;
       }
       .video-grid { grid-template-columns: repeat(2, 1fr); }
+      .insight-post { padding: 20px 18px; }
+      .insight-title { font-size: 18.5px; }
       .hero-actions .btn { width: 100%; }
       .sub-header { padding: 28px 0 20px; }
     }
@@ -1632,12 +1648,12 @@
       <div class="sub-header">
         <div class="eyebrow">内容中心 · 按老板决策问题组织</div>
         <h1 class="sub-title">算账、案例、避坑、工具：一线实战内容库</h1>
-        <p class="sub-desc">先按你关心的问题筛选，也可以按视频、深度文章、86+ 条一线实测与四部体系著作浏览。</p>
+        <p class="sub-desc">先按你关心的问题筛选，也可以按视频、深度文章、86+ 条微博与四部体系著作浏览。</p>
         <div class="sub-anchors" id="contentModeTabs">
           <button class="chip active" type="button" data-cmode="topic">按决策主题看</button>
-          <button class="chip" type="button" data-cmode="videos">视频拆解</button>
+          <button class="chip" type="button" data-cmode="videos">视频解读</button>
           <button class="chip" type="button" data-cmode="articles">深度洞察</button>
-          <button class="chip" type="button" data-cmode="weibo">一线实测</button>
+          <button class="chip" type="button" data-cmode="weibo">我的微博</button>
           <button class="chip" type="button" data-cmode="books">体系著作</button>
         </div>
       </div>
@@ -1656,7 +1672,7 @@
         <div class="article-list" id="topicGrid"></div>
       </div>
 
-      <!-- 视图 B：视频拆解 -->
+      <!-- 视图 B：视频解读 -->
       <div id="content-panel-videos" style="display:none;">
         <div class="callout">前 5 条核心短视频已优化为轻量流式版，支持页面内秒开即播与拖拽；其余 5 条可预览封面。</div>
         <div class="toolbar">
@@ -1682,10 +1698,10 @@
             <button class="chip" type="button" data-acat="行业趋势">行业趋势</button>
           </div>
         </div>
-        <div class="article-list" id="articleGrid"></div>
+        <div class="insight-feed" id="articleGrid"></div>
       </div>
 
-      <!-- 视图 D：一线实测（微博动态同步） -->
+      <!-- 视图 D：我的微博（微博动态同步） -->
       <div id="content-panel-weibo" style="display:none;">
         <div class="callout">来自 <strong>@有数Agent</strong> 的真实付费测试与企业一线踩坑记录，线上自动同步最新动态，当前共 <strong id="wbCount">86</strong> 条。</div>
         <div class="toolbar">
@@ -1701,7 +1717,7 @@
           </div>
         </div>
         <div class="weibo-grid" id="weiboGrid"></div>
-        <div style="text-align:center; margin-top:20px;"><button class="btn" id="btnWbToggle" type="button">展开全部实测记录</button></div>
+        <div style="text-align:center; margin-top:20px;"><button class="btn" id="btnWbToggle" type="button">展开全部微博</button></div>
       </div>
 
       <!-- 视图 E：体系著作 -->
@@ -1896,7 +1912,7 @@
   <div class="modal-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true">
     <div class="modal-box cmd-box">
       <div class="cmd-input-wrap">
-        <input class="cmd-input" id="cmdInput" type="text" placeholder="搜索方案、课程、案例、Skill、视频、洞察或实测…" autocomplete="off" />
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="搜索方案、课程、案例、Skill、视频、洞察或微博…" autocomplete="off" />
         <button class="chip" id="cmdClose" type="button">Esc</button>
       </div>
       <div class="cmd-results" id="cmdResults"></div>
@@ -1921,7 +1937,7 @@
       },
       content: {
         title: '内容中心 — 算账、案例、避坑、工具一线实战库 | 菜根AI',
-        desc: '按企业决策主题组织的短视频拆解、深度洞察、86+ 条一线实测与四部体系著作。'
+        desc: '按企业决策主题组织的短视频解读、深度洞察、86+ 条微博与四部体系著作。'
       },
       about: {
         title: '关于讲师陈菜根 — 方法体系与人机协作四象限 | 菜根AI',
@@ -2043,6 +2059,13 @@
       { id: 'a6', topic: '案例', cat: 'AI 经济', date: '2026-07-13', title: 'AI 成为资源配置新力量', summary: '企业大脑如何重构组织协作与信息流转。', quote: '企业大脑的核心是让组织知识不再依附于某一个人。', points: ['打通跨部门文档索引、会议纪要与决策看板。', '把隐性经验沉淀为可持续调用的组织数字资产。'] },
       { id: 'a7', topic: '避坑', cat: '行业趋势', date: '2026-11-24', title: '算力与模型博弈下的企业选型原则', summary: '闭源与开源双轨并行，企业应保留随时切换模型的能力。', quote: '基础设施格局瞬息万变，企业必须握住自己的上下文与切换权。', points: ['重度分析与日常批量任务分开选型，不盲目只买最贵模型。', '开源私有化工作台 + 国产高性价比模型正在成为传统企业主力组合。'] }
     ];
+
+    const ARTICLE_BODIES = {
+      a1: `<p>2026 年 11 月 19 日，《GTA6》全球发售。第二天，两件事一起炸开。</p><p>11 月 20 日，Take-Two 公布首日全球零售额 37.9 亿美元，一举越过《复仇者联盟4》的全球总票房；同一天，Anthropic 的数学家 Levent Alpöge 宣布，他与 Claude 合作完成了黎曼猜想的证明，提交了 1700 万行 Lean 形式化代码。一个悬了 167 年的数学难题，就这样被宣布攻破。</p><p>一周之后，游戏科学 CEO 冯骥写下八千字长文，题为《后 AI 时代最重要的问题》。他的判断是：当 AI 在生产端大规模取代人类劳动，社会该如何看待人的价值，这是后 AI 时代最重要的问题，没有之一。他的答案是全民分红。</p><p>问题提得好。答案，算得不够。</p><p>人类文明的每一次跃迁，说到底，都是换了一本账。肉身记账，靠口耳相传，一场瘟疫就能抹去一个部落的全部记忆；笔墨记账，靠文字纸张，于是有了史书、律法、账房与科举；计算机记账，靠 0 和 1，于是有了互联网，有了那句“在线即呼吸”。如今，AI 把账本翻到了第四页。</p><p>第四本账与前三本有一处根本的不同：前三本账，记账的人始终是人，账本再厚，也要靠人一页一页地写；第四本账，开始自己写自己。</p><p>冯骥看见的，正是这处不同。他看见得比多数人早，也比多数人准。可惜的是，算到一半，他把算盘放下了。</p><h4>他把账问对了</h4><p>过去十年，关于 AI 的公共讨论，大抵停在两件事上：它能不能干，它会不会失控。冯骥绕开了这两件，径直问了一句：它创造的钱，该归谁。</p><p>这一问，把技术问题拉回了产权问题。问得准，是因为它有账可查。</p><p>国际劳工组织 2024 年 9 月的报告给出了全球口径：劳动收入占全球 GDP 的比重，从 2019 年的 52.9% 降到 2022 年的 52.3%；拉到二十年看，2004 年至 2024 年累计下降 1.6 个百分点。报告还算了一笔账：倘若维持 2004 年的份额，2024 年全球劳动者的收入，会多出 2.4 万亿美元。同期，每小时产出涨了 58%，每小时劳动收入涨了 53%。五个点的缺口，走了二十年。</p><p>这就是冯骥所说的“智力从劳动要素变成资本要素”的宏观版本。方向是对的。</p><p>他还有一句话，我认为是全文最锋利的：“创作工具确实平权了，但分发入口没有平权，算力分配没有平权，分钱的方式更没有平权。”</p><p>这句话有硬账撑着。腾讯音乐研究院《2024 华语数字音乐年度白皮书》显示：2024 年华语新歌 135.1 万首，同比增长 66.2%，主要缘由是 AI 在作词、编曲、混音诸环节提升了效率。同一份报告里，还藏着两个数字：播放量低于 1000 次的新歌，数量同比激增 92.6%；播放量破千万的歌曲，比上一年多了 1095 首。</p><p>中间塌陷，两头隆起。工具越是平权，注意力越是集中。这是白皮书一条一条数出来的，算不得修辞。</p><p>由此可以说，他把账问对了。分配这件事确有病灶，而且正在恶化。</p><p>再往下，算盘就滑了。</p><h4>第一笔账：把终局当成了起跑线</h4><p>冯骥的推演，有一个前提句：“如果有一天没有任何工作需要人了，人该怎么办？”</p><p>这句话本身无碍，它是一个假设。问题在于后文五节，他把这个假设当成了既成事实在推。推到第五节，笔下的世界已经成了“极少数攥着超级算力、流量入口与核心 IP 的节点吸走绝大部分利润”。</p><p>且看 2026 年 11 月的真实账目。</p><p>美国失业率在 4.1% 至 4.3% 之间徘徊。职位空缺约 650 万，是六年来的低点。离职率 1.9%，落在周期低位。市场的状态，用一句话概括，是低招聘、低裁员。</p><p>主流机构的判断，也难得地一致：AI 至今尚未在总量层面造成就业崩塌。美银 2026 年 8 月的报告逐行业拆解后得出结论，AI 暴露度与就业增长之间，几乎没有统计上的相关。耶鲁 Budget Lab、Anthropic 自己的经济研究、晨星的判断，皆持此说。</p><p>真正在裂的，是结构，具体说是入口。</p><p>斯坦福数字经济实验室的论文《Canaries in the Coal Mine》，作者是 Brynjolfsson、Chandar 与 Chen，用 ADP 的全量工资数据算出了一件事：22 至 25 岁、身处高 AI 暴露职业的年轻人，相对就业下降了 13%。这是 2025 年 8 月版。11 月版修订到 16%。2026 年 8 月版，是 19%。另一组数据是，22 至 27 岁的大学毕业生，失业率约 6%，已高于 2019 年的水平。</p><p>还有一个方向，常被人忽略：AI 也在造岗位。2026 年美国的数据中心建设，带动建筑与制造业新增约 12.7 万个岗位，占当年私营部门新增就业的四分之一。普华永道 2026 年 6 月的《全球 AI 就业晴雨表》给出另一组数：要求 AI 技能的岗位，一年里招聘量涨了 68.9%，同期全部岗位只涨 8.6%，快了八倍；具备 AI 技能的员工，平均薪资溢价 62%。</p><p>这些岗位救不了被替代的人，因为手艺不通用。但它们至少说明，AI 的就业效应是双向的，总量上至今未分胜负。</p><p>宏观的量级，争议更大。麻省理工的 Acemoglu，在 2024 年那篇《The Simple Macroeconomics of AI》里给出的上限是：十年之内，全要素生产率提升不超过 0.66%；若把“难学的任务”算进去，低于 0.53%。高盛 2023 年的估算，是十年 9.2%。</p><p>同一个问题，两家顶级机构，差出十四倍。</p><p>IMF 的口径折中一些：全球约四成岗位受 AI 影响，发达经济体约六成；这六成里头，约有一半是效率增益，另一半才可能面临需求下滑、工资走低乃至岗位消失。</p><p>冯骥选的是最激进的那一端，而后从那一端起步推演。他有这个自由。读者需要知道的只是，这是一次选择，背后并无共识。</p><p>账要算得准，得先分清哪一笔是今天的，哪一笔是明天的。老员工的岗位还在，年轻人的入口在收窄；<strong class="art-hl">总量安然，结构生疮</strong>。把这样的现实写成“没有任何工作需要人”，是把明天的账，记在了今天的账本上。</p><h4>第二笔账：一条有争议的曲线</h4><p>他用来论证“产出涨、工资不涨”的核心凭据，是恩格斯停顿。</p><p>图注写得很规范：Robert C. Allen（2009），《Engels' Pause》图 1。数字是：1780 年至 1840 年，人均产出涨 46%，实际工资只涨 12%。</p><p>这个数字是真的。Allen 的论文刊于《Explorations in Economic History》46 卷 4 期，是经济史的标准引用。</p><p>问题出在，这个结论在学界尚有争议，而冯骥只引了一方。</p><p>Crafts 在 2021 年用修正后的平减指数重算，得出：1840 年相对 1770 年，人均实际 GDP 涨 43.9%，实际消费收入涨 27.1%，实际产品工资涨 39.8%。他还认为，劳动份额在长期内并无显著下降，利润份额的抬升主要来自地租的塌陷，本质是一场老地主向新资本的财富转移。Steinsson 等人则给了第三种解释：那几十年英国人口暴增，压低了劳动的边际产出。工资停滞的主因在人口结构，技术替代只是次要角色。</p><p>所以这条凭据的准确状态是：现象成立，幅度有争议，成因至少三种。</p><p>拿一条有争议的曲线，去承托全文的梁柱，这是硬伤。况且大可不必。更稳的证据就在手边：ILO 那份全球劳动份额报告，二十年降 1.6 个百分点，全球口径、长期趋势、多国样本，无人能驳。</p><p>慢，但可靠。写文章与做研究，可靠比震撼值钱。一本书若靠一根不牢的梁撑着，读者翻到那一页，心里是要打鼓的。</p><h4>第三笔账：分红缺一张成本表</h4><p>全文的落点，是全民分红。八千字里，没有一个财政数字。</p><p>我们替他算一算。</p><p>中国十四亿人，每人每月一千元，一年 1.68 万亿元。按 2025 年 GDP 约 140 万亿元计，占 1.2%；按全国财政收入计，占 7% 到 8%。这个量级，在中国是可以坐下来谈的。</p><p>美国三亿三千万人，每人每月一千美元，一年 3.96 万亿美元。按 GDP 约 30 万亿美元计，占 13%。这个数字，已超过美国联邦个人所得税的全部收入。</p><p>同一个主张，落在两个经济体里，是完全不同的两件事。冯骥写的是普遍原理，落地时是国别算术。</p><p>还有一处更要紧的分野：存量与流量。</p><p>中国有一个现成的样本，是把“全民所有的资源”转化为“全民共享的收益”：2017 年启动的划转部分国有资本充实社保基金。到 2020 年末，中央层面完成，93 家央企与中央金融机构划转国有资本 1.68 万亿元。</p><p>数字很巧，恰好等于上文算出的中国版分红一年的钱。可性质截然不同：那是存量划转，一次性把股权划过去，靠分红与运作去补养老金的窟窿；全民分红是流量支出，年年都要发。存量能撑几年，流量要撑几十年，这两笔账，混不得。</p><p>再看一个跑了四十余年的真实样本：阿拉斯加永久基金。1982 年设立，以石油资源租金向全体州民发放年度分红，金额随油价与基金收益起落。它能成立，前提很硬：有一块明确的、可计价的自然资源租金，而全州人口不过七十余万。</p><p>AI 没有这样一块“油田”。它的租金散落在模型权重、算力、数据、分发入口之间，样样难计价，处处难征收。</p><p>那钱从哪来？无非是税。AI 税、数据税、资本利得税、机器人税，学界政界提了一箩筐，至今没有一个跑通过。</p><p>最后看行为证据。冯骥担心“发钱会养出宠物”，这份担心，在数据面前站不稳。</p><p>芬兰 2017 至 2018 年的实验，2000 名长期失业者每月 560 欧元，对照组 5000 人。最终报告给出的结果是：就业几乎未动，一年只多干了 6 天；幸福感、信任度却显著上升。斯托克顿 2019 至 2021 年的 SEED 项目，125 人每月 500 美元，全职比例从 28% 升到 40%，对照组从 32% 升到 37%。OpenAI 资助的最大规模研究，1000 人每月 1000 美元，持续三年，劳动参与率降 4.2 个百分点，年收入少 1500 至 1900 美元，健康指标没有改善。德国 2021 至 2024 年的实验，107 人每月 1200 欧元，没人辞职，没人减工时。美国企业研究所汇总 2017 至 2025 年的 122 个项目，其中 35 个随机对照，平均就业效应是正的 0.8 个百分点；四个最大的项目，是负 3.2 个百分点。</p><p>结论清楚：发钱不会让人变懒，会让人少干一点、更挑工作。这个结论对冯骥有利，他本可以正面赢下这一局，却用一句“黑色幽默”轻轻带过。</p><p>边界也要交代：没有一个实验验证过全国性、永久性、全民发放。实验室里的结论，推不到国家层面。</p><p>于是分红这件事的真实状态是：方向可辩，规模可算，机制无着。他给了方向，欠了一张表。</p><h4>第四笔账：原始股站不住</h4><p>冯骥最动人的一段，是“原始股”的比喻。</p><p>他说，AI 的本事来自五千年人类文明的积累，每个使用语言、承继文明秩序的人，手里都天然攥着这份遗产的原始股。所以分红是股东分红，算不得谁的施舍。</p><p>这个说法，在情感上极有力量，在法理上却站不稳。</p><p>训练数据的使用，全球都还在争议地带。美国多起版权诉讼已进入判决与和解阶段，法院对“合理使用”的认定，因案而异。模型权重是企业的私产，受商业秘密与专利庇护。算力是重资产，按市价买卖。</p><p>现实里的结构，更接近“公共投入、私人捕获”。公共投入是真的：互联网、基础研究、义务教育、语言本身。私人捕获也是真的：资本、工程、运营、分发。这个结构确有问题，可解法是税收、监管、反垄断、公共采购，是一整套制度工具。一句“人人天然持股”，把所有的制度设计都跳了过去，径直抵达了结论。</p><p>冯骥自己其实明白这层。他写过一句很清醒的话：“奖励探路者是一回事，把人类公地圈成永久私产，是另一回事。”</p><p>可惜，他从这句清醒的话，一步跨到了“天然攥着原始股”。中间那段路——怎么定价，怎么征收，怎么分配，怎么防套利——一个字也没有。</p><p>这篇文章的分水岭，就在这里：前半程是分析，后半程是宣言。</p><h4>他的账，在游戏这一行是对的</h4><p>说到这里，得替冯骥说句公道话。</p><p>他的判断，放在游戏行业里，几乎没有一处是臆想。</p><p>游戏是这轮 AI 冲击最直接的内容行业。美术原画、场景资产、程序模块、文案本地化、配音，几乎每一条生产线都在被压缩。一个做了十年的场景美术，眼看模型几分钟出一版概念图，那种虚无感是真实的，不需要谁来论证。</p><p>这一行的结构又极端头部。《GTA6》首日 37.9 亿美元，超过绝大多数工作室一辈子的总收入。塔尖的 IP、发行渠道、平台分成、社交网络，四样东西叠在一处，中间层几乎没有还手之力。</p><p>所以在他的位置上，“中间层消失”是一桩看得见的事实，一套推演。他每天看见的，就是这些。</p><p>问题出在向外推演。</p><p>游戏是“数字交付、边际成本为零、注意力赢家通吃”的行业。三个条件叠在一起，AI 的冲击是乘法。制造业不是这样：设备、场地、供应链、安全责任，样样都要人。医疗不是这样：责任主体必须是执业医师。建筑也不是这样：图纸能生成，工地不能。</p><p><strong class="art-hl">AI 在这些行业里，是任务级的渗透</strong>，一个环节一个环节地吃，吃得很慢。它吃不掉一个完整的岗位，只能吃掉岗位上的一部分动作。</p><p>冯骥把“注意力行业”的规律，推成了“所有脑力行业”的规律。这一步，跨得太大了。</p><h4>这笔账到底该怎么算</h4><p>把冯骥的问题重问一遍，会更准一些：</p><blockquote>在总量未塌、结构已裂的窗口期，怎么把 AI 创造出来的增量，装进普通人的口袋？</blockquote><p>这个问题可以拆成三层，每层都有账可算、有事可做。</p><p><strong>第一层，个人。</strong>斯坦福那篇论文最值得留意的细节是：就业下降集中在“AI 替代型”岗位，集中在入门级；同一批职业里的资深员工，就业稳定甚至增长。IMF 的报告里也藏着一个数字：GPT 类助手对新员工与低技能者的生产率提升是 34%，对有经验者几乎为零。</p><p>两组数据指向同一个结论：AI 对经验丰富的人是放大器，对新入行的人是替代品。于是个人的算盘也就清楚了：把 AI 用在判断、决策、品味上，别用在可以被标准化交付的执行上。前者让你更值钱，后者让你更快被替掉。</p><p><strong>第二层，企业。</strong>Acemoglu 的模型里有个不起眼却要紧的参数：任务层面的成本节约平均是 14.4%，受影响的任务占 GDP 的 4.6%。两个数一乘，就是那 0.66%。</p><p>意思是，AI 的红利在任务层面很实在，在岗位层面很有限。按岗位整体裁人的企业，多半要裁错。正确的做法，是任务级盘点：哪些任务被 AI 吃掉了，哪些任务因 AI 变贵了（比如审核、纠错、把关），哪些任务因 AI 冒出了新需求。这张表做出来，才谈得上组织调整。否则，裁掉的是将来最该留下的那批人。</p><p><strong>第三层，政策。</strong>分红是最激进的一种方案，也是最难落地的一种。更现实的路径，是“锚定服务”加定向转移：把钱花在医保、教育、托育、职业培训上，让普通人以服务的形式领受 AI 红利，绕开现金发放的财政阻力与政治阻力。</p><p>中国其实已有现成的载体：划转国有资本充实社保基金这套制度，天然就是“全民所有资源、全民共享收益”的通道。往这条通道里注入 AI 相关的税收，比另起炉灶搞 UBI，现实得多。</p><h4>还有三笔算不清的账</h4><p>有三件事，冯骥说不清，我们也说不清。谁都不该装作说得清。</p><p>其一，AI 会不会在某个时点跨过“替代绝大多数智力”的门槛。眼下所有的宏观估算，都建立在“以当前能力线性外推”之上，没有一个是可靠的。</p><p>其二，劳动份额的下降会不会加速。ILO 的数据是二十年 1.6 个百分点，慢得几乎看不见。但曲线上有一个信号值得盯住：2020 至 2022 这三年，贡献了近四成的降幅。疫情三年，干了前面十几年的事。倘若 AI 让这个斜率再陡一次，结论会完全不同。</p><p>其三，分红会不会真的让人失去意义感。现有实验只测了就业、收入、健康、幸福感，没测十年尺度的意义感。这个问题，没有数据。</p><p>诚实地说，冯骥画的终局，有可能是对的。但他自己也不知道，他只是在下注。</p><h4>结语</h4><p>我想回到 11 月 19 日那一天。</p><p>一款游戏在当天开卖，第二天交出 37.9 亿美元的首日账单；一个数学难题被机器宣布解开。而造出这台机器的公司，就在游戏开卖的同一天，敲响了纳斯达克的钟。</p><p>三件事并在一处，是一幅很完整的图：技术在前台创造奇迹，资本在后台收割定价，普通人在中间等待通知。</p><p>冯骥想改掉这张图的结局。他的心是热的，他的账是空的。</p><p>AI 不会替我们回答分配的问题。它只是把这个问题的账单，提前寄到了每一张桌子上。</p><blockquote>技术负责把蛋糕做大，制度负责决定谁有刀。刀，从来不在 AI 手里。</blockquote><p>[来源] 冯骥《后 AI 时代最重要的问题》，公众号「冯骥Yocar」· 2026-11-27；IT之家转述 | https://www.ithome.com/0/103/3927.htm[来源] Take-Two Interactive 2026 年 11 月 20 日公告及 SEC 8-K。37.9 亿美元为首日零售额估计值，非审计数字；同日 Sensor Tower 估计为 23.6 亿美元、2460 万套 | https://www.zhitongcaijing.com/content/detail/1526746.html[来源] 央视《新闻1+1》2026 年 11 月 23 日《黎曼猜想，被 AI“证明”之后》；《中国科学报》2026 年 11 月 23 日报道 | https://tv.cctv.cn/2026/11/23/VIDEL7tEQGLhXSmf0B5EfcJH261123.shtml[来源] ILO《World Employment and Social Outlook: September 2024 Update》，2024-09-04 | https://www.ilo.org/resource/news/global-labour-income-share-declines-putting-upward-pressure-inequality-sdg[来源] 腾讯音乐研究院《2024 华语数字音乐年度白皮书》，2025 年 5 月；中国日报报道 | https://cn.chinadaily.com.cn/a/202505/28/WS68368c21a310205377035562.html[来源] Acemoglu, D. (2024), “The Simple Macroeconomics of AI”, NBER Working Paper 32487；《Economic Policy》40(121), 2025 | https://www.nber.org/papers/w32487[来源] Brynjolfsson, E., Chandar, B. &amp; Chen, R. (2025), “Canaries in the Coal Mine?”，2026-08 修订版 | https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/[来源] IMF (2024), “Gen-AI: Artificial Intelligence and the Future of Work”，2024-01-14 | https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379[来源] 美国银行（Bank of America）2026 年 8 月行业就业报告（Stephen Juneau，2026-08-11）；华尔街见闻解读 | https://wallstreetcn.com/articles/3779241[来源] PwC《2026 全球 AI 就业晴雨表》，2026-06-15 | http://wwwold.prnasia.com/story/archive/4978182_ZH78182_1[来源] Allen, R.C. (2009), “Engels' Pause”, Explorations in Economic History 46(4): 418–435 | https://doi.org/10.1016/j.eeh.2009.04.003[来源] Crafts, N. (2021), “Slow Real Wage Growth during the Industrial Revolution”, University of Warwick | https://wrap.warwick.ac.uk/id/eprint/152558/[来源] 财政部、新华社，2021 年 1 月 12 日：中央层面划转部分国有资本充实社保基金全面完成，划转 1.68 万亿元 | http://www.xinhuanet.com/politics/2021-01/12/c_1126974972.htm[来源] 芬兰基本收入实验最终报告（Kela、社会事务与卫生部），2020-05-06 | https://valtioneuvosto.fi/en/-/1271139/perustulokokeilun-tulokset-tyollisyysvaikutukset-vahaisia-toimeentulo-ja-psyykkinen-terveys-koettiin-paremmaksi[来源] 斯托克顿 SEED 项目首年报告，2021 | https://www.weforum.org/stories/2021/03/california-universal-basic-income-trial/[来源] OpenResearch 无条件收入研究（Vivalt 等），2024 | https://www.openresearchlab.org/studies/unconditional-cash-study/[来源] 德国 Mein Grundeinkommen 实验（2021—2024），DIW Berlin 评估报告，2025 | https://www.diw.de/documents/publikationen/73/diw_01.c.945388.de/25-15.pdf[来源] 美国企业研究所（AEI），Corinth &amp; Mayhew《What Can We Learn from Guaranteed Basic Income Pilots in the United States?》，2026-09 | https://cosm.aei.org/wp-content/uploads/2026/09/2026_07-Corinth-and-Mayhew.GBI_.report-1.pdf</p>`,
+      a2: `<p>上个月手搓了个写公众号的 skill，并用它发了几篇不痛不痒的文章，说实话，数据表现非常一般。关键的是，连我自己都没有反复读下去的冲动，而之前手写的文章，几乎就是写给自己看的，每次都爱不释手、久久回荡。</p><p>公众号 skill 从选题到行文、素材、排版、配图等，都比亲手写要厉害的多，但就是“可读性”不够，而且无论怎么“去AI味儿”，还是一股子机械风，读起来味同嚼蜡，更缺少属于自己的文风。</p><p>码字可是我的爱好啊，甚至在某个时间段里充当过吃饭的家伙事，现在盲目信赖AI，把这个手艺拱手相让、自断其臂，现在反思下来，有点莫名其妙。</p><p>于我而言，码字的过程是快乐的，哪怕没有 KPI 激励，过程即结果，洞察闪现、思路泉涌的直觉，咋可能是模型参数能媲美的。作者和读者那种不经意间的意会言传，都藏在字里行间里，这又岂是一个“蒸馏”动作能覆盖的？</p><p>当AI推高创作水平线的时候，创作塔尖儿的那点“手搓”，就成了稀缺。在AI味儿冲溢的作品集里，稍微冒出几篇手工品，就感觉冰冷的世界依然有人高举着最后一捧碳火。</p><p>代码并未垄断注意力，手搓并非落后生产力。</p><p>工业风，适合逻辑强的通用品；人情味，更能引发“人本主义”的共鸣。</p><p>基于此，我开始收敛起炫酷的公众号 skill，重拾码字的老手艺，哪怕慢一点、low 一点，都尽量让它保留住遣词造句的思考过程，让灵感本身做主驱动力，而非模型推理。</p><p>从AI狂热到AI冷静的转变过程，也让我悟出一个道理：AI很好，但它不是全能战士。甚至连表面的 taste 尚且没法演绎，人的感觉藏在细节里，太完美不行、太残缺也不妥，AI在完美和残缺的平衡里依然像个漂亮但笨拙的扳手，无法普适性地激起人的情感，因为后者是一种巧妙的情绪组合，无法被定量定性的工程化。</p><p>冯骥8000 字长文《后AI时代最重要的问题》彻底刷屏，他的个人焦虑被放大成了时代焦虑，他的游戏帝国崩塌被推演成了群体的末法时代降临。大可不必！</p><p>游戏的工程化，当然更容易受到AI工程学的挑战，如果你不把玩家当成孤零零的充值账户，而是在现实生活里诉求无法被充分满足的情绪个体，不把游戏作品当成工程项目，而是玩家情绪的载体，你反而会对AI的平权充满敬意。至于炮制的几条宏论，更像是对“饭碗被砸”的自叹。</p><p>从公众号 skill 的亲历，到冯骥大作的赏析，看起来风马牛不相及，但它都在回答一个问题：AI并非庞然大物，人仍须在生产过程中体验存在，前提是这过程是自驱自洽的，它并非为了满足社会分工向外证明其存在的价值。人是很难像机械那般保持绝对的理性，群体更加不会，相反它放大了这种盲从，有了AI的辅助，理性之困似乎有了新方案。人是感性的，恰恰是这种感性产生了只有动物间才能互通的爱恨情仇。人要享受机械的理性之美，也会沐浴动物间的感性之光。</p><ol><li>宿主的奖赏回路改写，是把用不用的二元竞争升级为能否用好的多样化博弈，都在用却没让商业模式更好，说明AI在商业的正向作用并不究竟，它有缺憾。</li><li>“超脑力工种”的迁移路径看似封死，实则衍生出了一个更广阔的“强心力工种”市场，当下人的种种心理窘境，AI只会强化这个市场的存在性，解铃还须系铃人。</li><li>加速的淘汰时钟是AI赛道的自进化，担忧的是同行而非消费市场，大厂们重金投入，看似豪赌，实则是对AI垄断权的争夺，时钟加速是当今市场要素的数字化渗透率高使然。</li><li>智力脱离肉身从劳动要素变为资本要素，但并未改变智力最本质的“商品属性”，工具一直扮演着智力载体的角色，一台电视就是“影像智力”的集大成者，AI又有什么例外呢？雇人的时间和调用模型的 token，一直都是可流通的智力商品，而交付一个结果，又岂能是单个智力要素就能实现的呢？</li><li>内容行业的塔尖通吃和腰部消失，即使没有AI，内容行业也该“去赘肉”了，尤其是国内的影视圈，如果不是AI的搅局，万万想不到这个行业会有多扭曲，预期花掉千万粗制滥造一个次品，还真不如花 1 万的 token 来搓个 80 分钟的短剧。</li><li>“i 型分化”是对普通人参与分工体系的悲悯，小看了历史规律的作用，没了普通人，又如何凸显“·”的不普通呢？超级算力、流量入口和核心 IP，会不会强大到能轻易的脱离周期律？</li><li>AI接管的丰裕无差别地二次分配给众生，倒不如呼吁全社会正视过度扭曲的功利主义，重新审视人之所以为人的价值和意义，人类公地是事实，即使不做颗粒化的确权，人们已经普遍在享受它的红利，只是没有用账户上的数字来精确衡量。</li><li>人是生产目的而非生产手段的新人本主义，算是对丛林法则的再次拷问，话题并不新鲜。人的价值不应该被过分物化，但工业革命下的分工体系，必须走“人是生产要素之一”这么一遭，否则就没法创造出现代物质文明。而今物质丰裕，“工具人”从分工体系里被一点点解放出来，人本主义有了更现实的讨论必要，这一点值得肯定。</li></ol><p>手搓和生成之间的细微差别，就是灵魂的直径，它不关乎长短，而是有无。只要爱的感性共识还在，就没必要把AI打扮成洪水猛兽吓唬自己，AI不过是人性的又一个外部杠杆罢了。</p>`,
+      a3: `<p>先说一个判断：讨论 Claude 封号，最危险的不是账号被限制，而是把知识、代码、工作流和客户交付，全押在一个平台账号上。账号只是入口，不是资产。真正成熟的 AI 使用者，首先要分清规则，再给能力系统留后路。</p><h4>官方没有“50 条封号标准”，只有三类不同的结果</h4><p>“我被封号了”这句话，常常混进了三件完全不同的事。</p><p>第一种，是模型拒答。Claude 不回答某个请求，官方明确说，这个实时拦截本身<strong>不代表你违反了使用政策</strong>。</p><p>第二种，是额度或技术限制。API 返回 429，官方的解释是超过了请求、输入 Token 或输出 Token 的速率上限；它要求你等 <code>retry-after</code>，不是宣布账号终止。</p><p>第三种，才是警告、限制、暂停或终止访问。Anthropic 说，如果怀疑用户违反使用政策，可能采取这些措施；被封用户可以在登录后提交申诉。</p><p>所以，附件里所谓“50 种情况”，不应被理解为一张官方的自动封号清单。更准确的说法是：它把<strong>明确的政策红线、账号与支付风险、以及常见误判</strong>拆成了 50 个检查点。</p><blockquote>先把问题命名对，才不会在错误的地方用力。</blockquote><h4>真正的红线，集中在五类行为里</h4><p>把 50 个检查点压缩后，真正有官方文本支撑的，是下面五组。</p><p>第一组是<strong class="art-hl">资格和账号</strong>：人在不支持地区使用、实体注册地或总部在不支持地区、被不支持地区主体多数持有或控制；未满最低年龄；资料不实；共享账号、API Key 或凭据；被禁后换号规避。这些不是“IP 换了几次”的都市传说，而是地区政策、消费者条款和平台滥用条款写明的边界。</p><p>第二组是<strong class="art-hl">绕过平台</strong>：批量注册、多账号规避限制、自动化创建账号、绕过登录或产品护栏、盗用或未经授权的支付方式、逃避付费、未经授权转售或代理 Claude。这里的核心不是“技术动作”，而是有没有在规避规则、损害平台或他人。</p><p>第三组是<strong class="art-hl">把 AI 变成攻击工具</strong>：未经授权入侵、恶意代码、钓鱼诈骗、盗取或滥用隐私数据、武器和关键基础设施破坏。要把授权安全研究和攻击分开：官方政策明确保留了系统所有者授权、漏洞赏金范围内的安全研究空间。</p><p>第四组是<strong class="art-hl">真实世界伤害</strong>：儿童性剥削、暴力与仇恨、非自愿私密影像、诈骗、虚假身份和有组织的欺骗传播。2026 年 10 月公布、11 月 12 日生效的新版政策，还把假账号、假媒体、伪造独立来源、操纵搜索或 AI 答案来源等，单独归入“欺骗性活动”。</p><p>第五组是<strong class="art-hl">高风险业务</strong>：当模型给出的建议会影响医疗、法律、金融、信贷、招聘、教育或公共服务，政策要求合格的人类能实质复核、修改决定，并向受影响的人披露 AI 的参与。把 Agent 接上工具也不能转移责任，部署者仍要为它的动作负责。</p><h4>网络切换、付款失败、429，大多不是你以为的“封号”</h4><p>这里需要把最容易制造焦虑的部分讲透。</p><p>我没有找到 Anthropic 公开发布过“切换几次 IP 就封号”“某类代理必封”的固定阈值。因此，频繁跨国登录、多人共用、密钥泄露、异常设备并发，只能称为<strong>需要排查的账号安全或风控信号</strong>，不能写成已经证实的自动封号条件。</p><p>同样，支付失败首先是支付失败；API 的 429 首先是速率限制；企业组织被暂停，也不必然等于每一个成员的个人账号被封。官方帮助中心专门说明：账号正常、但所在组织因异常活动被暂停时，登录页面会标明受影响的组织，并可申请复核。</p><p>拿到异常提示，别急着换号。按这个顺序做：</p><p>Anthropic 的透明度页面给出了一组容易被忽略的数据：2026 年 1—6 月，平台记录了 <strong>1,140 万个被封禁账号、39.8 万次申诉、4.2 万次申诉撤销</strong>。这不能推出“普通用户被误封概率”——官方没有公布这些账号的行为构成或全部分母；但至少说明，平台治理是大规模、持续的系统，而不是社交媒体上的几个故事。</p><ol><li>截图保存账号状态、错误代码、邮件和发生时间；</li><li>判断是拒答、Usage Limit、429、付款问题，还是明确的 suspended / banned；</li><li>检查是否有异常登录、共享凭据或 API Key 泄露；</li><li>对照当前有效的条款、使用政策和支持地区政策；</li><li>若被暂停或终止，登录被禁账号提交申诉；官方说明，部分账户仍可在该页面导出可访问的数据。</li></ol><h4>比避免封号更重要的，是拆掉“单一账号依赖”</h4><p>这才是这篇文章真正想说的。</p><p>Claude Code、API、MCP、Skill、Agent，本身都不是风险。风险发生在：一家企业把项目代码唯一副本放进聊天记录；把知识库只留在供应商工作区；让一个员工的个人账号掌控密钥、提示词和自动化；没有备用模型，也没有人工接管流程。</p><p>我的建议很直接，今天就做四件事：</p><blockquote>不要把自己的 AI 能力，活成某个平台账号的附属品。</blockquote><p>账号可以属于平台。知识、代码、方法论、客户数据和工作流，必须属于你自己。你现在依赖的 AI 工具里，哪一个一旦不能登录，会让你的工作真的停下来？[来源] Anthropic：Usage Policy（2026-11-12 生效）| https://www.anthropic.com/legal/aup[来源] Anthropic：Consumer Terms of Service（2025-10-08 生效）| https://www.anthropic.com/legal/consumer-terms[来源] Anthropic：Supported Regions Policy（2026-05-12 生效）| https://www.anthropic.com/legal/supported-regions[来源] Anthropic Transparency Hub：System Trust and Reporting（2026-07-23 更新）| https://www.anthropic.com/transparency/system-trust-reporting[来源] Claude Help Center：Safeguards warnings and appeals（2026-10 更新）| https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals[来源] Claude Help Center：Our approach to rate limits for the Claude API（2026-10 更新）| https://support.claude.com/en/articles/8243635-our-approach-to-rate-limits-for-the-claude-api[来源] Anthropic：2026 Usage Policy update（2026-10-08）| https://www.anthropic.com/news/2026-usage-policy-update</p><ol><li><strong class="art-hl">代码独立</strong>：用企业可控的版本库和备份保存，AI 会话不是唯一存档；</li><li><strong class="art-hl">知识独立</strong>：原始文件、数据权限和文档索引留在自己可管理的系统；</li><li><strong class="art-hl">流程独立</strong>：把提示词、业务规则、Skill、工具配置、审批点结构化，不要只存在某个人的脑子里；</li><li><strong class="art-hl">权限独立</strong>：企业账号、密钥、支付和管理员权限要有归属、最小授权、轮换和交接机制；关键流程至少演练一次模型不可用时怎么人工接管。</li></ol>`,
+      a4: `<h4>❶传统影视行业被短剧取代</h4><p>短剧题材可以自由发挥，形式多变，个体创意加视频模型就能完成</p><p>这话搁三年前像吹牛，现在像财报。2024 年微短剧 504 亿，头一回把电影票房 425 亿按在地上；2025 年 634 亿对 518 亿，照样赢。六亿多人追着看，一人一天 129 分钟，长视频看了都得让座。竖屏短剧一年小四万部，平均一天一百多部，流水线都没这么密。</p><p>长剧那头，冷得干脆。2025 年前 11 个月备案 956 部，又少 60 部；平均集数从 2017 年的 39.8 集缩到 25.2 集；S+ 大剧只剩 41 部，三年最少。集数越砍越短，故事越讲越薄，观众越跑越快。</p><p>传统的编导、演员，纷纷失业，坐享其成的商业模式再也回不去了</p><p>饭碗没消失，换了张桌子。北大国发院算过，微短剧这条链子卷进 203 万人，直接吃这碗饭的 69 万。横店一年 13.68 万人次进短剧组，比上一年涨了近 9 倍。可这张桌子也分上下席：群演日薪 80 到 150，时薪不到 9 块；顶流一天 3 万，够群演在横店站满一年。旧台子塌得快，新台子搭得更快，站上去的人换了一茬。</p><h4>❷传统出版被智能生成取代</h4><p>越来越少的人靠纸质出版物获取知识，知识获取变得简单且个性化，还能互动成个性化答案</p><p>书还在出，读书的人换了姿势。2025 年图书零售码洋 1104 亿，又降 2.24%，实洋连跌三年；实体书店只剩 13.65% 的份额，一年再退 4.6%。成年人一天摸纸质书 24.68 分钟，摸手机 109.54 分钟。四倍多的差距，不用谁来劝，手已经投票了。</p><p>写书这件事，门槛也在塌。AI 类图书码洋一年涨 266.2%，亚马逊电子书月上新从 10 万种冲到 30 万种，增量几乎全是 AI 的手笔；有声书新书里，两成是 AI 在念。过去写一本书要熬几年，现在生成一本只要一个下午，问题是，谁还记得上一本。</p><p>老派作者和冗长出版流程，再也无法满足即时需要，出版人前途灰暗</p><h4>❸传统电视台被短视频取代</h4><p>电视机被广告打扰过多，老剧重播不胜其烦，一板一眼的文综节目失去年轻人市场</p><p>电视机是真吃灰了。2025 年全国开机率 30.2%，十年前还有 70%，十台里七台黑着。彩电一年卖 2763 万台，跌 10.4%，十年最差。广告最诚实，电视广告发布收入一年掉 16.3%；芒果超媒的广告从 2021 年 54.5 亿缩到 2024 年 34.38 亿，四年缩水三成七。</p><p>人去了哪儿，数字不绕弯。短视频用户 10.74 亿，网民里 95.4% 都在刷；新网民第一次上网，44.6% 一脚踩进短视频，比即时通信高出 32 个百分点。网络视听一人一天 201 分钟，还在涨。电视开着没人看，手机黑着屏还在响，这就是今天的客厅。</p><p>记者、主持人、广告人，被自媒体团队冲击的凌乱不堪，纷纷找出路</p><p>传统内容行业依赖的媒介优势和 IP 势能，集体失守，广泛的民间内容人纷纷登场，媒介成了大厂平台，制作者又有了AI杠杆加持，“新流量+新工具”的内容框架，彻底扭转了这个战局。</p><p>战局翻盘，账本最清楚。2025 年广播电视和网络视听总收入 15464 亿，涨 5.22%，首破 1.5 万亿。可增量全在新桌子上：短视频、网络直播 4795 亿，涨 11.28%；传统广告在行业广告大盘里只剩 15% 上下。老台子还有收入，只是没了增量；新台子一身毛病，却拿走了明天。</p><p>AI 又把杠杆往每个人手里塞了一把。生成式 AI 用户 6.02 亿，一年涨 141.7%，渗透率 42.8%；网络视听用户里，一半以上碰过 AI 生成的视音频。过去做内容缺设备、缺团队、缺渠道，现在缺的只剩判断力。判断力这东西，AI 替不了，平台也不发。</p><p>流量迁移，工具换代，IP 更新，老内容人留下的还有什么？江湖地位是有保质期的，市场需求是最长的河，不变的只有“价值”二字，内容没有价值，内容形式的换皮就是致命一击。这话是说给老内容人听的，也是说给新内容人听的。</p><p>用户注意力追的什么？贴合心理的内容，并低门槛的获取，同时让利给优质创作者。这盘局里，锈迹斑斑的传统内容链条，哪个能比拟？</p><p>低门槛，说穿了就是先把人哄进来。2025 年免费微短剧占 66.3%，三分之二不要钱；红果、河马、繁花三家攥着九成半的月活。免费是门票，垄断才是生意。创作者在门口卖力气，平台在门里收租子，这笔账，老内容人看着眼熟。</p><p>真的变天了，老内容人惶恐旧台子的倒掉，而自己又从心理上抵触新规矩，惯常的俯视视角，还无法一下子调转，平常心看待并主动入轨，这是横亘在很多老内容人心里的一道屏障。时代在变是囧局的表象，老资格的心魔难除才是真因，失去了主动融入的进取心和学习能力，则进一步加重了这份焦虑感。</p><p>短剧这么火，你看哪个老演员热火朝天杀入一线了？智能内容这么火，你看哪个作者“杀死自己”搞蒸馏了？短视频这么火，你看哪个著名主持人真正的松弛入局了？</p><p>看见了，也装作没看见。横店挤满了短剧剧组，台前还是那几张新面孔；群演按小时算钱，顶流按天算，中间那层人连合同都摸不着。AI 书出得越来越多，作者的钱包没跟着鼓。短视频十亿用户，入口大得能跑马，能稳稳站在牌桌上的主持人，还是那几个。</p><p>当然，老内容人不屑于“同流合污”，也是有顾虑的：新内容战场沉渣泛起、鱼龙混杂，大家还不想被泥泞沾湿了华裳。而各种不职业、不专业的新内容人，也在经历一场蹩脚的退潮。新内容战场还没尘埃落定，专业的没大规模躬身入局、不专业的没被大规模清洗出局，属于新内容的春天，远远没有到来。</p><p>退潮的信号已经出来了。2025 年微短剧用户 6.64 亿，比上一年多 200 万，基本原地踏步。拉新拉到头，接下来拼的是谁能让观众多留一分钟。免费占了大头，投流堆量的玩法越来越重。2026 年 12 月，广电总局要求年底前全量取消“看剧送现金”，靠补贴换时长的口子也堵上了。这还只是短剧一个口子，新战场的水，正在慢慢变清。</p><p>旧台子塌了不可怕，可怕的是人还站在废墟上，等它自己长回来。</p><p>这个窗口期到底有多长，没人能精准预测，但春天属于提前播下优质种子的农夫，他们不用刻意等待，也不用精确计算哪个时辰抽芽破土，他们相信播下的种子，相信四季轮回的规律。</p>`,
+    };;
 
     const COURSES = [
       { id: 'c1', rep: true, cat: '企业内训', title: 'AI 五力模型：从提示词到全流程实战搭建', desc: '1–2 天核心旗舰课。覆盖知识、产品、市场、变现与协同五力，带着真实任务现场产出 5 项交付物。', meta: '1–2 天 · 小班上限 80 人', audience: '企业全员及业务骨干', deliverable: '本地最小知识库目录、岗位模板、多模态内容流、销售辅导话术、30 天试点计划', modules: ['人机分工四象限与认知对齐', '知识力：搭起本地最小知识库', '产品力与市场力：把高频问题做成模板与内容树', '变现力与协同力：小组路演与前后测验收'] },
@@ -2293,7 +2316,7 @@
 
     function renderTopicHub() {
       const items = [];
-      ARTICLES.forEach(a => items.push({ kind: '深度洞察', topic: a.topic, title: a.title, desc: a.summary, meta: a.date, attr: `data-aid="${a.id}"`, cta: '看核心要点 →' }));
+      ARTICLES.forEach(a => items.push({ kind: '深度洞察', topic: a.topic, title: a.title, desc: a.summary, meta: a.date, attr: `data-aid="${a.id}"`, cta: '阅读全文 →' }));
       VIDEOS.slice(0, 6).forEach(v => items.push({ kind: v.src ? '视频 · 可播放' : '视频封面', topic: v.topic, title: v.title, desc: `分类：${v.cat} · 3 分钟讲清企业落地关键点。`, meta: v.date, attr: `data-vid="${v.id}"`, cta: v.src ? '立即播放 →' : '查看封面 →' }));
       BOOKS.forEach(b => items.push({ kind: '体系著作', topic: '工具', title: b.title, desc: b.desc, meta: b.layer, attr: `data-bid="${b.id}"`, cta: '查看完整目录 →' }));
       const filtered = state.ctopic === 'all' ? items : items.filter(x => x.topic === state.ctopic);
@@ -2393,28 +2416,34 @@
       }
     }
 
+    function articleBodyHtml(a) {
+      const body = ARTICLE_BODIES[a.id];
+      if (body) return body;
+      const parts = [];
+      if (a.quote) parts.push(`<blockquote>“${escapeHtml(a.quote)}”</blockquote>`);
+      if ((a.points || []).length) parts.push(`<h4>核心要点</h4><ul>${a.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`);
+      return parts.join('');
+    }
     function renderArticles() {
       const items = state.articleCat === 'all' ? ARTICLES : ARTICLES.filter(a => a.cat === state.articleCat);
       document.getElementById('articleGrid').innerHTML = items.map(a => `
-        <article class="article-card" data-aid="${a.id}">
+        <article class="insight-post">
           <div class="article-top"><span class="pill accent">${a.topic} · ${a.cat}</span><span>${a.date}</span></div>
-          <h3 class="article-title">${a.title}</h3>
-          <p class="article-summary">${a.summary}</p>
-          <div class="article-foot">看管理层判断要点 →</div>
+          <h2 class="insight-title">${escapeHtml(a.title)}</h2>
+          <p class="insight-summary">${escapeHtml(a.summary)}</p>
+          <div class="insight-body">${articleBodyHtml(a)}</div>
         </article>
       `).join('');
     }
     function openArticleModal(id) {
       const a = ARTICLES.find(x => x.id === id);
       if (!a) return;
-      const pts = (a.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join('');
       openModal(`
         <span class="pill accent">${a.topic} · ${a.cat}</span>
-        <h3 style="margin-top:8px;">${a.title}</h3>
+        <h3 style="margin-top:8px;">${escapeHtml(a.title)}</h3>
         <div class="modal-sub">${a.date}</div>
-        ${a.quote ? `<div class="callout warm" style="margin:14px 0;"><strong>“${escapeHtml(a.quote)}”</strong></div>` : ''}
-        <p style="font-size:14.5px; margin-top:12px; line-height:1.7;">${a.summary}</p>
-        ${pts ? `<h4 style="margin:16px 0 6px; font-size:14px;">核心要点</h4><ul class="toc-list">${pts}</ul>` : ''}
+        <p style="font-size:14.5px; margin-top:12px; line-height:1.7; color:var(--ink-2);">${escapeHtml(a.summary)}</p>
+        <div class="insight-body" style="margin-top:6px;">${articleBodyHtml(a)}</div>
       `);
     }
 
@@ -2436,12 +2465,12 @@
           <div class="wb-text">${escapeHtml(w.text)}</div>
           <div class="wb-foot"><span>${w.form || '图文'}</span><span>阅读 ${w.reads || 0} · 赞 ${w.likes || 0}</span></div>
         </div>
-      `).join('') || '<p style="color:var(--ink-3);">没有匹配的实测内容。</p>';
+      `).join('') || '<p style="color:var(--ink-3);">没有匹配的微博内容。</p>';
       const btn = document.getElementById('btnWbToggle');
       if (list.length <= 10) btn.style.display = 'none';
       else {
         btn.style.display = 'inline-flex';
-        btn.textContent = state.wbShowAll ? `收起（当前显示 ${list.length} 条）` : `展开全部 ${list.length} 条实测记录`;
+        btn.textContent = state.wbShowAll ? `收起（当前显示 ${list.length} 条）` : `展开全部 ${list.length} 条微博`;
       }
     }
 
