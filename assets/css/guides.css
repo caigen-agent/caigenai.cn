@@ -1,0 +1,48 @@
+/* Shared guide masthead and controls */
+.banner {
+  background: var(--bg);
+  padding: var(--nav-offset) var(--studio-gutter) var(--space-8);
+  text-align: center;
+}
+.banner .banner-nav {
+  max-width: var(--prose-max);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto var(--space-40);
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-24);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-nav);
+  gap: var(--space-8);
+}
+.banner .banner-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  text-decoration: none;
+}
+.banner .banner-nav a:last-child {
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  color: var(--on-accent);
+  padding-inline: var(--space-20);
+}
+.banner .banner-nav a:first-child:hover { color: var(--accent-text); }
+.banner .banner-nav a:last-child:hover { background: var(--accent-hover); }
+.banner h1 { margin: 0 auto; font-size: var(--text-sub); text-wrap: balance; line-height: var(--leading-snug); }
+.banner h1 span { display: inline-block; }
+.banner h1::after { content: ""; display: block; width: var(--space-80); height: var(--space-4); margin: var(--space-12) auto 0; border-radius: var(--radius-full); background: var(--orange); transform: rotate(-2deg); }
+.banner p { color: var(--ink-2); text-wrap: balance; margin: var(--space-16) auto 0; font-size: var(--text-md); }
+.btn, .btn-ghost { min-height: var(--tap-min); border-radius: var(--radius-full); white-space: normal; text-align: center; }
+.btn:hover { background: var(--accent-hover); }
+@media (max-width: 599px) {
+  .banner .banner-nav { margin-bottom: var(--space-28); padding: var(--space-6) var(--space-8) var(--space-6) var(--space-16); }
+  .banner .banner-nav a { font-size: var(--text-sm); }
+  .banner .banner-nav a:last-child { padding-inline: var(--space-12); }
+  .banner h1 { font-size: var(--text-4xl); }
+  .banner p { font-size: var(--text-base); }
+}

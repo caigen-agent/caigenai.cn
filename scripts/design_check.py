@@ -9,7 +9,7 @@
 检查项：
   1. 横向溢出（整页 / 单个元素越界）
   2. 文字被裁切（overflow:hidden 且内容更宽）
-  3. 移动端触控目标过小（< 40px）
+  3. 移动端触控目标过小（< 44px）
   4. 图片加载失败
   5. 移动端字号过小（< 11px）
   6. 颜色对比度（Token 层静态校验，WCAG AA）
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]          # 站点源码/
 REPO = ROOT.parent
 SHOT_DIR = REPO / "文档" / "视觉审查" / dt.date.today().isoformat()
 WIDTHS = [1440, 1024, 768, 390, 320]
-SHOT_WIDTHS = [1440, 768, 390]
+SHOT_WIDTHS = [1440, 768, 390, 320]
 HEIGHTS = {1440: 900, 1024: 1000, 768: 1024, 390: 844, 320: 720}
 
 # 这些元素天然允许内部裁切（多行截断），不计入“文字被裁切”
@@ -81,7 +81,7 @@ AUDIT_JS = r"""
       if (el.matches('input[type=checkbox], input[type=radio]')) continue;
       if (el.tagName === 'A' && !/btn|cta|nav|chip/.test(el.className)) continue;
       const r = el.getBoundingClientRect();
-      if (r.width < 40 || r.height < 40) {
+      if (r.width < 44 || r.height < 44) {
         if (out.small.length < 15) out.small.push({el: desc(el), w: Math.round(r.width), h: Math.round(r.height)});
       }
     }
@@ -132,28 +132,44 @@ def contrast(hex1: str, hex2: str) -> float:
 
 
 CONTRAST_PAIRS = [
-    ("--ink", "#24211e", "--bg", "#faf8f5", 7.0),
-    ("--ink-2", "#5a554e", "--bg", "#faf8f5", 4.5),
-    ("--ink-3", "#6f6a62", "--bg", "#faf8f5", 4.5),
-    ("--accent-text", "#ad4424", "--bg", "#faf8f5", 4.5),
-    ("--accent-text", "#ad4424", "--surface", "#ffffff", 4.5),
-    ("--on-accent", "#ffffff", "--accent", "#c4512e", 4.5),
-    ("--accent", "#e06d4a", "--bg(dark)", "#171614", 4.5),
+    ("--ink", "--bg", 7.0),
+    ("--ink-2", "--bg", 4.5),
+    ("--ink-3", "--bg", 4.5),
+    ("--accent-text", "--bg", 4.5),
+    ("--accent-text", "--surface", 4.5),
+    ("--on-accent", "--accent", 4.5),
+    ("--on-accent", "--accent-hover", 4.5),
+    ("--orange", "--bg", 3.0),  # 大标题
 ]
 
 
 def token_lint():
     errs, warns = [], []
     css = (ROOT / "assets/css/design-tokens.css").read_text(encoding="utf-8")
-    for name, fg, bgname, bg, need in CONTRAST_PAIRS:
-        ratio = contrast(fg, bg)
-        if ratio < need:
-            errs.append(f"对比度不足：{name} {fg} on {bgname} {bg} = {ratio}:1（需 {need}:1）")
+    palette = {}
+    for selector in (":root", 'html[data-theme="dark"]'):
+        block = re.search(re.escape(selector) + r"\s*\{([^}]+)\}", css)
+        if not block:
+            errs.append(f"缺少色板 {selector}")
+            continue
+        palette.update(re.findall(r"(--[\w-]+):\s*([^;]+);", block[1]))
+        for name, bgname, need in CONTRAST_PAIRS:
+            fg, bg = palette.get(name, ""), palette.get(bgname, "")
+            if not all(re.fullmatch(r"#[0-9a-fA-F]{6}", c) for c in (fg, bg)):
+                errs.append(f"{selector}：无法解析 {name} 或 {bgname} 的颜色")
+                continue
+            ratio = contrast(fg, bg)
+            if ratio < need:
+                errs.append(f"{selector} 对比度不足：{name} {fg} on {bgname} {bg} = {ratio}:1（需 {need}:1）")
     files = [ROOT / "index.html"] + sorted((ROOT / "guides").glob("*.html"))
     for f in files:
         html = f.read_text(encoding="utf-8")
         styles = re.findall(r"<style[^>]*>(.*?)</style>", html, re.S)
         inline = re.findall(r'style="([^"]*)"', html)
+        for href in re.findall(r'<link rel="stylesheet" href="([^"?]+)', html):
+            sheet = f.parent / href
+            if sheet.name != "design-tokens.css":
+                styles.append(sheet.read_text(encoding="utf-8"))
         body = "\n".join(styles)
         hexes = re.findall(r"#[0-9a-fA-F]{3,8}\b", body)
         if hexes:

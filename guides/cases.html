@@ -41,13 +41,10 @@
     ]
   }
   </script>
- <link rel="stylesheet" href="../assets/css/design-tokens.css?v=1" />
+ <link rel="stylesheet" href="../assets/css/design-tokens.css?v=2" />
  <style>
     * { box-sizing:border-box; }
     body { margin: 0; background:var(--bg); color:var(--ink); font-family: var(--font); line-height: var(--leading-relaxed); }
-    .top { background:var(--surface); border-bottom:1px solid var(--line); padding: var(--space-16) var(--space-20); }
-    .top-in { max-width:860px; margin: 0 auto; display:flex; justify-content:space-between; align-items:center; gap: var(--space-12); }
-    .top a { color:var(--ink); text-decoration:none; font-size: var(--text-base); font-weight:600; }
     .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding: 0 var(--space-20); border-radius: var(--radius-md); background:var(--accent); color:var(--on-accent); text-decoration:none; font-size: var(--text-base); font-weight:600; }
     main { max-width:860px; margin: 0 auto; padding: var(--space-40) var(--space-20) var(--space-64); }
     h1 { margin: 0 0 var(--space-12); font-size: var(--text-6xl); line-height: var(--leading-tight); }
@@ -80,16 +77,17 @@
     footer { padding: var(--space-20) var(--space-16); }
   }
 </style>
+  <link rel="stylesheet" href="../assets/css/guides.css?v=2" />
 </head>
 <body>
-  <div class="top">
-    <div class="top-in">
-      <a href="../">← 返回菜根AI 官网</a>
-      <a class="btn" href="../#contact">预约 30 分钟诊断</a>
+  <header class="banner">
+    <div class="banner-nav">
+      <a href="../">← 菜根AI 空间</a>
+      <a href="../#contact">预约 30 分钟诊断</a>
     </div>
-  </div>
-  <main>
     <h1>三个真实付费交付案例</h1>
+  </header>
+  <main>
     <p class="lead">所有案例均来自陈菜根 &amp; OneX 的真实付费交付，写清行业规模、原有做法、交付清单与可核验的前后变化。</p>
 
     <section class="card">

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   菜根AI 空间 · Design Tokens  v1.0 (2026-12-27)
+   菜根AI 空间 · Design Tokens  v2.0 (2026-12-30)
    唯一来源：DESIGN.md。页面里不要再硬编码颜色、字号、间距。
    体系：IBM Carbon 间距刻度 + Fluent 2 4px 网格 + Material 3 窗口分级
         + Apple HIG 视觉层级与可读性
@@ -9,28 +9,28 @@
   color-scheme: light;
 
   /* ---------- 色彩 · 浅色 ---------- */
-  --bg: #faf8f5;
+  --bg: #fff6e9;
   --surface: #ffffff;
-  --surface-soft: #f3efe9;
-  --callout-bg: #f3efe9;
-  --callout-warm: #fbf3df;
-  --callout-accent: #fdf1ec;
+  --surface-soft: #f8f5f2;
+  --callout-bg: #fff0dd;
+  --callout-warm: #fff2ce;
+  --callout-accent: #ffefdf;
 
-  --ink: #24211e;
-  --ink-2: #5a554e;
-  --ink-3: #6f6a62;          /* 三级文字 5.06:1，达 WCAG AA */
+  --ink: #241e1a;
+  --ink-2: #5e534c;
+  --ink-3: #756960;
 
-  --line: #e8e3db;
-  --line-strong: #d6cfc4;
+  --line: #ece5dd;
+  --line-strong: #ded2c5;
 
-  --accent: #c4512e;         /* 品牌色，用于填充与大面积色块 */
-  --accent-hover: #ad4424;
-  --accent-text: #ad4424;    /* 浅底上的强调文字 5.46:1 */
-  --accent-soft: #fdf1ec;
+  --accent: #ca4300;
+  --accent-hover: #ad3800;
+  --accent-text: #b83e00;
+  --accent-soft: #fff0e1;
   --on-accent: #ffffff;
 
-  --brand-gradient: linear-gradient(125deg, #1b1917 0%, #c4512e 100%);
-  --banner-ink: #f7f2ea;
+  --brand-gradient: var(--bg);
+  --banner-ink: var(--ink);
   --inverse-bg: #24211e;
   --inverse-ink: #f7f2ea;
   --media-bg: #141517;
@@ -38,7 +38,28 @@
   --quad-dark-bg: #262320;
   --quad-dark-line: #3a3632;
   --quad-dark-accent: #38251e;
-  --focus-color: #236ca8;
+  --focus-color: #994100;
+
+  /* 首页插画与场景 */
+  --orange: #eb5000;
+  --spark: #ff9d32;
+  --compose-line: #ffd1af;
+  --shadow-nav: 0 4px 28px rgb(140 74 18 / 6%);
+  --shadow-compose: 0 12px 40px rgb(169 85 12 / 10%);
+  --art-shadow: 0 16px 14px rgb(147 71 7 / 13%);
+  --photo-shade: rgb(20 14 8 / 64%);
+  --photo-ink: #fff;
+  --radius-compose: 24px;
+  --compose-max: 760px;
+  --art-size: clamp(160px, 18vw, 272px);
+  --nav-offset: var(--space-24);
+  --nav-bottom: calc(var(--nav-h) + var(--nav-offset));
+  --studio-gutter: var(--space-24);
+  --studio-title: clamp(20px, 2vw, 24px);
+  --studio-subtitle: clamp(14px, 1.4vw, 18px);
+  --text-hero-small: clamp(26px, 8.4vw, 40px);
+  --statement-size: clamp(32px, 3.8vw, 56px);
+  --brand-size: clamp(18px, 2vw, 24px);
 
   /* ---------- 色彩 · 深色 ---------- */
   /* 由 html[data-theme="dark"] 覆盖 */
@@ -64,7 +85,7 @@
   --text-6xl: 30px;
   --text-display: 40px;
   --text-sub: clamp(26px, 3.4vw, 34px);
-  --text-hero: clamp(30px, 4.2vw, 44px);
+  --text-hero: clamp(28px, 4vw, 58px);
   --text-banner: clamp(22px, 3.6vw, 40px);
   --text-banner-mobile: clamp(18px, 6vw, 28px);
 
@@ -109,11 +130,11 @@
   /* ---------- 圆角 ---------- */
   --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-full: 999px;
-  --radius: 10px;            /* 兼容旧引用，等同 --radius-lg */
+  --radius: 16px;
 
   /* ---------- 阴影 ---------- */
   --shadow-sm: 0 1px 3px rgba(36, 33, 30, 0.05);
@@ -122,7 +143,7 @@
 
   /* ---------- 栅格与容器 ---------- */
   --container-max: 1040px;
-  --nav-max: 1100px;
+  --nav-max: 1200px;
   --prose-max: 860px;        /* 长文阅读栏宽 */
   --measure: 720px;          /* 段落最大行宽，约 34 个汉字 */
   --gutter-page: 24px;
@@ -136,7 +157,7 @@
   --icon-sm: 16px;
   --icon-md: 18px;
   --icon-lg: 24px;
-  --logo-size: 28px;
+  --logo-size: 36px;
 
   /* ---------- 动效 ---------- */
   --duration-fast: 140ms;
@@ -147,30 +168,36 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
+  --orange: #ff944c;
+  --spark: #ffb363;
+  --compose-line: #845136;
+  --shadow-nav: var(--shadow-sm);
+  --shadow-compose: var(--shadow-md);
+  --art-shadow: 0 16px 16px rgb(0 0 0 / 26%);
 
-  --bg: #171614;
-  --surface: #201e1b;
-  --surface-soft: #272420;
-  --callout-bg: #272420;
-  --callout-warm: #332b1c;
-  --callout-accent: #36221b;
+  --bg: #201b17;
+  --surface: #2c2520;
+  --surface-soft: #382f29;
+  --callout-bg: #382f29;
+  --callout-warm: #44311e;
+  --callout-accent: #492818;
 
-  --ink: rgba(255, 250, 244, 0.92);
-  --ink-2: rgba(255, 250, 244, 0.68);
-  --ink-3: rgba(255, 250, 244, 0.48);
+  --ink: #fff7ed;
+  --ink-2: #eadfd5;
+  --ink-3: #c6b8ac;
 
-  --line: rgba(255, 245, 235, 0.1);
-  --line-strong: rgba(255, 245, 235, 0.2);
+  --line: #4b3d34;
+  --line-strong: #715b4c;
 
-  --accent: #e06d4a;
-  --accent-hover: #ea7d5c;
-  --accent-text: #e88a6d;
-  --accent-soft: #36221b;
-  --on-accent: #ffffff;
+  --accent: #ff9958;
+  --accent-hover: #ffb77f;
+  --accent-text: #ffac75;
+  --accent-soft: #492d1f;
+  --on-accent: #22160f;
 
-  --brand-gradient: linear-gradient(125deg, #0f0e0d 0%, #8a3f28 100%);
-  --banner-ink: #f7f2ea;
-  --focus-color: #64a8dc;
+  --brand-gradient: var(--bg);
+  --banner-ink: var(--ink);
+  --focus-color: #ffb374;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.55);
@@ -189,5 +216,21 @@ html[data-theme="dark"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 959px) {
+  :root {
+    --nav-h: 56px;
+    --nav-offset: var(--space-16);
+    --studio-gutter: var(--space-16);
+    --art-size: var(--space-96);
+    --text-hero: clamp(32px, 5vw, 44px);
+  }
+}
+@media (max-width: 599px) {
+  :root {
+    --art-size: var(--space-80);
+    --text-hero: var(--text-hero-small);
   }
 }

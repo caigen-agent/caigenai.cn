@@ -68,7 +68,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/design-tokens.css?v=1" />
+  <link rel="stylesheet" href="assets/css/design-tokens.css?v=2" />
   <style>
 
     * { box-sizing: border-box; }
@@ -91,41 +91,44 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      height: var(--nav-h);
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      height: var(--nav-bottom);
+      padding: var(--nav-offset) var(--studio-gutter) 0;
+      pointer-events: none;
     }
     .nav-inner {
-      max-width: 1100px;
+      max-width: var(--nav-max);
       height: 100%;
-      margin: 0 auto;
-      padding: 0 var(--space-24);
+      margin: auto;
+      padding: 0 var(--space-16) 0 var(--space-28);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-16);
+      gap: var(--space-12);
+      background: var(--surface);
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-nav);
+      pointer-events: auto;
     }
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-10);
+      gap: var(--space-4);
       border: none;
       background: transparent;
-      padding: var(--space-6) var(--space-4);
+      padding: 0;
       cursor: pointer;
-      min-height: 44px;
+      min-height: var(--tap-min);
+      font-size: var(--brand-size);
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-tight);
+      white-space: nowrap;
     }
-    .brand-logo { width: 28px; height: 28px; border-radius: var(--radius-sm); flex: 0 0 28px; object-fit: contain; }
-    .logo-on-dark { display: none; }
-    .logo-on-light { display: block; }
-    html[data-theme="dark"] .logo-on-light { display: none; }
-    html[data-theme="dark"] .logo-on-dark { display: block; }
-    .brand-text { display: flex; flex-direction: column; align-items: flex-start; line-height: var(--leading-tight); }
-    .brand-name { font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
-    .brand-sub { font-size: var(--text-2xs); color: var(--ink-3); font-weight: 500; }
-
+    .brand-link::before {
+      content: "";
+      width: var(--logo-size); height: var(--logo-size);
+      background: var(--orange);
+      mask: url("assets/brand/caigens-ai-space-mark.png") center/contain no-repeat;
+    }
     .main-nav { display: flex; align-items: center; gap: var(--space-4); }
     .nav-link {
       border: none;
@@ -141,7 +144,11 @@
       white-space: nowrap;
     }
     .nav-link:hover { background: var(--surface-soft); color: var(--ink); }
-    .nav-link.active { color: var(--accent-text); background: var(--accent-soft); font-weight: 600; }
+    .nav-link.active { color: var(--accent-text); font-weight: var(--weight-semibold); position: relative; }
+    .main-nav .nav-link.active::after {
+      content: ""; position: absolute; bottom: var(--space-2); left: 50%;
+      transform: translateX(-50%); width: var(--space-16); height: var(--space-2); background: var(--orange);
+    }
 
     /* Nav dropdown */
     .nav-item { position: relative; display: flex; align-items: center; height: var(--nav-h); }
@@ -209,7 +216,7 @@
 
     #sol-training, #sol-agents, #sol-skills, #sol-courses,
     #case-aifenbei, #case-shanshan, #case-lingxi, #case-process {
-      scroll-margin-top: calc(var(--nav-h) + var(--space-16));
+      scroll-margin-top: calc(var(--nav-bottom) + var(--space-16));
     }
 
     .nav-actions { display: flex; align-items: center; gap: var(--space-8); flex: 0 0 auto; }
@@ -227,9 +234,9 @@
     .icon-action svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     .nav-cta {
-      height: 40px;
-      padding: 0 var(--space-16);
-      border-radius: var(--radius-md);
+      height: var(--space-40);
+      padding: 0 var(--space-20);
+      border-radius: var(--radius-full);
       border: none;
       background: var(--accent);
       color: var(--on-accent);
@@ -247,7 +254,7 @@
     .mobile-drawer {
       display: none;
       position: fixed;
-      top: var(--nav-h);
+      top: var(--nav-bottom);
       left: 0; right: 0;
       background: var(--surface);
       border-bottom: 1px solid var(--line);
@@ -256,11 +263,11 @@
       padding: var(--space-12) var(--space-20) var(--space-20);
       flex-direction: column;
       gap: var(--space-6);
-      max-height: calc(100vh - var(--nav-h));
+      max-height: calc(100dvh - var(--nav-bottom));
       overflow-y: auto;
     }
     body.mobile-menu-open .mobile-drawer { display: flex; }
-    .mobile-scrim { display: none; position: fixed; inset: var(--nav-h) 0 0 0; background: rgba(20, 18, 16, 0.32); z-index: 47; }
+    .mobile-scrim { display: none; position: fixed; inset: var(--nav-bottom) 0 0 0; background: rgba(20, 18, 16, 0.32); z-index: 47; }
     body.mobile-menu-open .mobile-scrim { display: block; }
     .mobile-drawer .nav-link {
       width: 100%;
@@ -304,67 +311,18 @@
     }
     .mobile-sub a:hover, .mobile-sub button:hover { background: var(--surface-soft); color: var(--ink); }
 
-    /* Home banner · Inter Tight Latin 300, SIL OFL 1.1 (assets/fonts/inter-tight/OFL.txt) */
-    @font-face {
-      font-family: "Inter Tight";
-      src: url("assets/fonts/inter-tight/inter-tight-latin-300-normal.woff2") format("woff2");
-      font-style: normal;
-      font-weight: 300;
-      font-display: swap;
-    }
-    .brand-banner {
-      min-height: 150px;
-      width: 100%;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-16) var(--space-24);
-      background: var(--brand-gradient);
-    }
-    .brand-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-      background-size: 22px 22px;
-      opacity: 0.45;
-    }
-    .brand-banner-quote {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      text-align: center;
-      font-family: "Inter Tight", "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-      font-size: clamp(22px, 3.6vw, 40px);
-      font-weight: 300;
-      line-height: var(--leading-snug);
-      letter-spacing: -0.055em;
-      color: var(--banner-ink);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
-    }
-
     /* Main Container */
     .page-view { display: none; animation: fadeIn 0.16s ease; }
     .page-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .container {
-      max-width: 1040px;
+      max-width: var(--container-max);
       width: 100%;
       margin: 0 auto;
       padding: 0 var(--space-24) var(--space-80);
     }
 
-    /* Home Hero */
-    .hero-section {
-      padding: var(--space-48) 0 var(--space-40);
-      border-bottom: 1px solid var(--line);
-    }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -378,49 +336,6 @@
       border-radius: var(--radius-full);
       margin-bottom: var(--space-20);
     }
-    .hero-title {
-      margin: 0 0 var(--space-16);
-      font-size: clamp(30px, 4.2vw, 44px);
-      line-height: var(--leading-tight);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      max-width: 820px;
-    }
-    .hero-desc {
-      margin: 0 0 var(--space-24);
-      font-size: var(--text-xl);
-      line-height: var(--leading-relaxed);
-      color: var(--ink-2);
-      max-width: 720px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--space-12);
-      flex-wrap: wrap;
-      margin-bottom: var(--space-32);
-    }
-    .hero-proof-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-16);
-    }
-    .proof-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: var(--space-16) var(--space-20);
-    }
-    .proof-num {
-      font-size: var(--text-3xl);
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-      margin-bottom: var(--space-4);
-    }
-    .proof-text { font-size: var(--text-sm); color: var(--ink-2); line-height: var(--leading-normal); }
-
     /* Subpage Clean Header */
     .sub-header {
       padding: var(--space-40) 0 var(--space-24);
@@ -594,28 +509,7 @@
     .chip:hover { background: var(--surface-soft); color: var(--ink); }
     .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
 
-    /* Product Line Cards (Home & Solutions) */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-20);
-    }
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: var(--space-24);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-12);
-      transition: border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .product-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
-    .product-card.featured {
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 38%);
-    }
-    .product-tag { font-size: var(--text-xs); font-weight: 700; color: var(--accent-text); letter-spacing: 0.02em; }
+    /* Home offers */
     .product-title { margin: 0; font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-snug); }
     .product-desc { margin: 0; font-size: var(--text-base); color: var(--ink-2); line-height: var(--leading-relaxed); }
     .spec-list {
@@ -815,6 +709,8 @@
     /* Skills */
     .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-16); }
     .skill-card {
+      min-width: 0;
+      overflow-wrap: anywhere;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -823,12 +719,14 @@
       flex-direction: column;
       gap: var(--space-8);
     }
-    .skill-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); }
+    .skill-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-8); }
+    .skill-top .pill { white-space: normal; }
     .skill-title { font-size: var(--text-lg); font-weight: 700; }
     .skill-desc {
       font-size: var(--text-sm); color: var(--ink-2); line-height: var(--leading-normal); flex: 1;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
+    .skill-foot > div { flex-wrap: wrap; }
     .skill-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); flex-wrap: wrap; padding-top: var(--space-10); border-top: 1px solid var(--line); }
     .skill-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-3); }
 
@@ -952,15 +850,17 @@
     /* Interactive Booking Form */
     .booking-grid { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: var(--space-24); align-items: start; }
     .form-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: var(--space-24);
     }
     .form-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-16); }
-    .field { display: flex; flex-direction: column; gap: var(--space-6); margin-bottom: var(--space-16); }
+    .field { min-width: 0; display: flex; flex-direction: column; gap: var(--space-6); margin-bottom: var(--space-16); }
     .field label { font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
     .field input, .field select, .field textarea {
+      min-height: var(--tap-min);
       width: 100%;
       border: 1px solid var(--line-strong);
       border-radius: var(--radius-md);
@@ -974,6 +874,7 @@
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-text); background: var(--surface); }
     .field textarea { min-height: 82px; resize: vertical; }
     .preview-box {
+      overflow-wrap: anywhere;
       background: var(--surface-soft);
       border: 1px dashed var(--line-strong);
       border-radius: var(--radius-md);
@@ -1036,7 +937,7 @@
       margin-top: var(--space-24);
     }
     .footer-inner {
-      max-width: 1040px;
+      max-width: var(--container-max);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -1116,7 +1017,7 @@
       .icon-action { width: var(--tap-min); height: var(--tap-min); }
     }
     @media (max-width: 839px) {
-      .product-grid, .case-grid, .trust-split, .content-grid, .lab-grid, .course-grid,
+      .case-grid, .trust-split, .content-grid, .lab-grid, .course-grid,
       .detail-offer-grid, .step-grid, .case-full-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1127,7 +1028,6 @@
       .search-input { height: var(--tap-min); }
       .modal-close { width: var(--tap-min); height: var(--tap-min); }
       /* 奇数个卡片时，最后一个横跨整行，避免落单 */
-      .product-grid > :last-child:nth-child(odd),
       .case-grid > :last-child:nth-child(odd),
       .trust-split > :last-child:nth-child(odd),
       .content-grid > :last-child:nth-child(odd),
@@ -1137,10 +1037,7 @@
     }
     @media (max-width: 599px) {
       .container { padding: 0 var(--space-16) var(--space-64); }
-      .brand-banner { min-height: 116px; padding: var(--space-16); }
-      .brand-banner-quote { flex-direction: column; font-size: var(--text-banner-mobile); }
-      .hero-section { padding: var(--space-28) 0 var(--space-24); }
-      .hero-proof-grid, .product-grid, .case-grid, .trust-split, .content-grid,
+      .case-grid, .trust-split, .content-grid,
       .detail-offer-grid, .case-full-grid, .step-grid, .course-grid,
       .skills-grid, .lab-grid, .article-list, .weibo-grid, .quad-grid, .form-row-2 {
         grid-template-columns: 1fr;
@@ -1148,24 +1045,20 @@
       .video-grid { grid-template-columns: repeat(2, 1fr); }
       .insight-post { padding: var(--space-20); }
       .insight-title { font-size: var(--text-2xl); }
-      .hero-actions .btn { width: 100%; }
       .sub-header { padding: var(--space-28) 0 var(--space-20); }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/studio.css?v=2" />
 </head>
 <body>
   <header class="site-header">
     <div class="nav-inner">
       <button class="brand-link" type="button" data-go="home" aria-label="返回菜根AI首页">
-        <img class="brand-logo logo-on-light" src="assets/brand/caigens-ai-space-mark.png" alt="菜根AI" />
-        <img class="brand-logo logo-on-dark" src="assets/brand/caigens-ai-space-mark-light.png" alt="菜根AI" />
-        <span class="brand-text">
-          <span class="brand-name">菜根AI</span>
-          <span class="brand-sub">企业 AI 落地 · OneX</span>
-        </span>
+        菜根AI 空间
       </button>
 
       <nav class="main-nav" aria-label="主导航">
+        <button class="nav-link active" type="button" data-go="home">首页</button>
         <div class="nav-item">
           <button class="nav-link nav-trigger" type="button" data-go="solutions" aria-expanded="false" aria-controls="navMenuSolutions">企业方案
             <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -1312,49 +1205,84 @@
 
   <!-- ==================== 1. 首页 ==================== -->
   <section class="page-view active" id="page-home">
-    <div class="brand-banner">
-      <span class="brand-banner-quote"><span>工具会过时，方法不会；</span><span>人管判断和责任，AI 管执行。</span></span>
-    </div>
-
-    <main class="container">
+    <main>
       <div class="hero-section">
-        <div class="eyebrow">陈菜根 &amp; OneX · 面向传统企业与业务团队</div>
-        <h1 class="hero-title">传统企业的 AI 落地，从一条能验收的业务流开始</h1>
-        <p class="hero-desc">2 天企业内训 / 3 类可交付数字员工 / 1 场最佳实践大赛 —— 不讲空泛概念，团队带着真实任务上机，现场交出能直接复用的工作流与本地系统。</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
-          <button class="btn" type="button" data-go="cases">看客户案例</button>
+        <div class="artwork" aria-hidden="true">
+          <div class="figure robot">
+            <svg class="trail" viewBox="0 0 340 220"><path d="M0 196C79 70 180 179 106 200S62 85 171 80Q281 79 339 5"/></svg>
+            <svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> <svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg>
+          </div>
+          <div class="figure brief">
+            <svg class="trail" viewBox="0 0 340 220"><path d="M6 199C28 85 177 171 134 196S83 103 196 70Q246 43 340 58"/></svg>
+            <svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> <svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg>
+          </div>
         </div>
-
-        <div class="hero-proof-grid">
-          <div class="proof-item">
-            <div class="proof-num">12+ 家机构真实交付</div>
-            <div class="proof-text">覆盖实体制造、科技、央企政务与全国性公益基金会，含多期复购客户。</div>
+        <h1 class="hero-title">传统企业的<span>AI 落地助手<svg viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 15Q133 -11 258 14Q154 1 3 18Z"/></svg></span></h1>
+        <p class="hero-desc">写下一个业务难题，和陈菜根一起找出 AI 试点。</p>
+        <form class="composer" id="diagnosis">
+          <textarea id="brief" aria-label="你希望 AI 解决什么业务问题" maxlength="500" placeholder="团队在哪件事上最费时间？比如，每月底都要手动整理上百张凭单…"></textarea>
+          <span class="counter" id="briefCount">0 / 500</span>
+          <div class="compose-tools">
+            <label class="picker">
+              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5Q8 3 10 3H14Q16 3 16 5V7M3 12Q12 16 21 12M12 12V15"/></svg>
+              <span>合作方向</span> <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <select aria-label="合作方向" id="briefNeed">
+                <option value="">合作方向</option>
+                <option>企业内训</option><option>数字员工</option><option>高管培训</option><option>Skill 定制</option><option>先聊聊</option>
+              </select>
+            </label>
+            <label class="picker">
+              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M16 5a4 4 0 0 1 0 7M18 15q4 1 4 6"/></svg>
+              <span>团队规模</span> <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <select aria-label="团队规模" id="briefSize"><option value="">团队规模</option></select>
+            </label>
+            <button class="btn btn-primary" type="submit"><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> 预约诊断</button>
           </div>
-          <div class="proof-item">
-            <div class="proof-num">1,000+ 线下实战学员</div>
-            <div class="proof-text">双师小班教学（上限 80 人），带着公司真任务上机，按作品与前后测验收。</div>
-          </div>
-          <div class="proof-item">
-            <div class="proof-num">数据留本地 · 成本可核</div>
-            <div class="proof-text">支持基于开源框架私有化部署，知识库留企业本地，不把核心资料交给第三方云端。</div>
-          </div>
+        </form>
+        <div class="hero-hint">
+          <a href="guides/ai-self-check.html"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m8 14 3 3 5-6"/></svg>30 秒自测</a>
+          <span>免费诊断 30 分钟</span>
         </div>
       </div>
 
-      <!-- 三条核心产品线 -->
-      <div class="sec-head">
+      <section class="scenarios" aria-labelledby="sceneTitle">
+        <div class="studio-inner">
+          <div class="studio-head">
+            <h2 id="sceneTitle"><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> 业务场景</h2>
+            <button type="button" class="btn-text" data-go="cases">查看客户案例 <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="scene-grid">
+            <button type="button" class="scene" data-example="我们有产品照片和卖点资料，想用 AI 把它们整理成短视频脚本，每周稳定发布新内容。">
+              <span class="scene-image video" aria-hidden="true"><span>营销</span></span>
+              <span class="scene-meta"><strong>短视频获客</strong><small>产品推广</small><span>填入示例</span></span>
+            </button>
+            <button type="button" class="scene" data-example="客服每天重复回答安装、退换货和维修问题，想让 AI 按照售后手册起草回复，疑难问题转给人工。">
+              <span class="scene-image service" aria-hidden="true"><span>客服</span></span>
+              <span class="scene-meta"><strong>智能客服</strong><small>售后答疑</small><span>填入示例</span></span>
+            </button>
+            <button type="button" class="scene" data-example="财务每月要把上百条支出记录复制到凭单里，想按现有模板批量生成，再由财务人员核对。">
+              <span class="scene-image finance" aria-hidden="true"><span>财务</span></span>
+              <span class="scene-meta"><strong>财务凭单生成</strong><small>批量制单</small><span>填入示例</span></span>
+            </button>
+            <button type="button" class="scene" data-example="公司的制度、产品资料和项目记录分散在多个部门，想在内网搭建一个能按权限查询、能查到原文的知识库。">
+              <span class="scene-image brain" aria-hidden="true"><span>协作</span></span>
+              <span class="scene-meta"><strong>企业知识库</strong><small>私有化部署</small><span>填入示例</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="method studio-inner">
         <div>
-          <h2>三条产品线：按企业当下阶段直接选</h2>
-          <div class="sec-sub">先跑通 1–2 个能算清账的试点，再决定是否全面铺开</div>
+          <h2>人管判断和责任，<br/><span>AI 管执行。</span></h2>
+          <button type="button" data-go="solutions" class="btn-text">查看 OneX 企业方案 →</button>
         </div>
-        <button class="btn-text" type="button" data-go="solutions">看完整交付清单与课程 →</button>
-      </div>
-      <div class="product-grid">
-        <div class="product-card featured">
-          <div class="product-tag">产品线 01 · 全员与业务对齐</div>
+        <div class="offers">
+          <div class="offer">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg>
           <h3 class="product-title">企业 AI 定制内训</h3>
-          <p class="product-desc">解决“员工只会聊天、学完不落地”。围绕真实业务场景，两天跑通岗位工作流与本地知识库。</p>
+          <p class="product-desc">带上团队手头的任务，用两天做出可复用的岗位工作流和本地知识库。</p>
+          <details><summary>交付内容与报价</summary>
           <ul class="spec-list">
             <li><span class="spec-k">适合谁</span><span class="spec-v">30–500 人企业、央企政务及公益机构业务团队</span></li>
             <li><span class="spec-k">交付物</span><span class="spec-v">真实任务成品、前后测评估表、全套 10 个原创 Skill</span></li>
@@ -1364,12 +1292,14 @@
           <div class="product-foot">
             <button class="btn btn-sm" type="button" data-go="solutions" data-anchor="sol-training">查看内训详情</button>
           </div>
-        </div>
+          </details>
+          </div>
 
-        <div class="product-card">
-          <div class="product-tag">产品线 02 · 场景与系统交付</div>
+          <div class="offer">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M12 7V3M10 3h4M9 12v2M15 12v2M10 17h4M2 12v4M22 12v4"/></svg>
           <h3 class="product-title">数字员工与私有化定制</h3>
-          <p class="product-desc">聚焦三个高刚需标品：短视频获客、智能客服留客、以及数据留本地的私有化企业大脑。</p>
+          <p class="product-desc">从短视频获客、客服答疑或企业知识库中选一个场景，先用 2–4 周验证效果。</p>
+          <details><summary>交付内容与报价</summary>
           <ul class="spec-list">
             <li><span class="spec-k">适合谁</span><span class="spec-v">有获客/客服痛点，或对数据合规要求高的企业</span></li>
             <li><span class="spec-k">交付物</span><span class="spec-v">可运行工作流或白标私有化工作台 + 岗位操作规程</span></li>
@@ -1379,12 +1309,14 @@
           <div class="product-foot">
             <button class="btn btn-sm" type="button" data-go="solutions" data-anchor="sol-agents">查看数字员工方案</button>
           </div>
-        </div>
+          </details>
+          </div>
 
-        <div class="product-card">
-          <div class="product-tag">产品线 03 · 即买即用工具</div>
+          <div class="offer">
+            <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 3v7M14 6.5h7"/></svg>
           <h3 class="product-title">原创 Skill 工具包</h3>
-          <p class="product-desc">把验证过的方法封装成可复用技能包，覆盖岗位智能体设定、前后测打分、课程研发与内容生产。</p>
+          <p class="product-desc">10 个技能包，覆盖岗位智能体设定、培训测评、课程研发和内容生产。</p>
+          <details><summary>交付内容与报价</summary>
           <ul class="spec-list">
             <li><span class="spec-k">适合谁</span><span class="spec-v">内部 AI 教练、培训师、内容团队与一线实践者</span></li>
             <li><span class="spec-k">交付物</span><span class="spec-v">10 个完整技能安装包（含说明与模板），微信直发</span></li>
@@ -1394,16 +1326,17 @@
           <div class="product-foot">
             <button class="btn btn-sm" type="button" data-go="solutions" data-anchor="sol-skills">查看全部 10 个 Skill</button>
           </div>
-        </div>
+          </details>
+          </div>
       </div>
 
-      <!-- 三个完整交付案例摘要 -->
-      <div class="sec-head">
-        <div>
-          <h2>三个真实付费交付案例</h2>
-          <div class="sec-sub">不拿概念充数，写清行业规模、交付内容与可核验的前后变化</div>
-        </div>
-        <button class="btn-text" type="button" data-go="cases">查看完整案例拆解与交付流程 →</button>
+      </section>
+
+      <div class="home-body">
+      <div class="studio-inner">
+      <div class="studio-head">
+        <h2><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> 客户案例</h2>
+        <button class="btn-text" type="button" data-go="cases">全部案例 →</button>
       </div>
       <div class="case-grid">
         <div class="case-card">
@@ -1419,7 +1352,7 @@
             <div><strong>行业与规模：</strong>全国性公益基金会，二期全员进阶内训 23 人参训</div>
             <div><strong>交付与验收：</strong>21 人提交真实任务作业，6 份达「可推广档」；连续合作一期、二期与组织大脑展示</div>
           </div>
-          <button class="btn-text" type="button" data-go="cases">看完整交付过程 →</button>
+          <button class="btn-text" type="button" data-go="cases" data-anchor="case-aifenbei">看完整交付过程 →</button>
         </div>
 
         <div class="case-card">
@@ -1435,7 +1368,7 @@
             <div><strong>行业与规模：</strong>家电售后与科技服务企业，北京专场 40 名核心员工</div>
             <div><strong>交付与验收：</strong>公司全额出资 5,000 元奖金池办 AI 技能比拼，四维量化打分，避免学完不动</div>
           </div>
-          <button class="btn-text" type="button" data-go="cases">看完整交付过程 →</button>
+          <button class="btn-text" type="button" data-go="cases" data-anchor="case-shanshan">看完整交付过程 →</button>
         </div>
 
         <div class="case-card">
@@ -1451,17 +1384,12 @@
             <div><strong>行业与规模：</strong>深圳实体与电商科技企业，管理/财务/销售/电商/跟单/仓储 20 余人</div>
             <div><strong>交付与验收：</strong>围绕真实商品详情页、年度营销预算与生产跟单流程，现场产出可复用模板</div>
           </div>
-          <button class="btn-text" type="button" data-go="cases">看完整交付过程 →</button>
+          <button class="btn-text" type="button" data-go="cases" data-anchor="case-lingxi">看完整交付过程 →</button>
         </div>
       </div>
 
-      <!-- 三栏分清：付费客户 / 生态伙伴 / 自有品牌 -->
-      <div class="sec-head">
-        <div>
-          <h2>客户、生态伙伴与自有品牌边界清晰</h2>
-          <div class="sec-sub">实事求是区分付费交付客户、平台生态合作与自有发起品牌</div>
-        </div>
-      </div>
+      <div class="studio-head"><h2><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> 客户与合作伙伴</h2></div>
+      <p class="sec-sub">陈菜根与 OneX 已为 12 家以上机构提供服务，线下实战学员超过 1,000 人。</p>
       <div class="trust-split">
         <div class="trust-col">
           <h3>付费交付客户</h3>
@@ -1501,13 +1429,9 @@
         </div>
       </div>
 
-      <!-- 首页精选 3 条促成交内容 -->
-      <div class="sec-head">
-        <div>
-          <h2>拍板前最值得看的 3 条实战内容</h2>
-          <div class="sec-sub">先算清账、避开坑，再决定从哪个部门切入</div>
-        </div>
-        <button class="btn-text" type="button" data-go="content">进入完整内容中心 →</button>
+      <div class="studio-head">
+        <h2><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> 实战精选</h2>
+        <button class="btn-text" type="button" data-go="content">内容中心 →</button>
       </div>
       <div class="content-grid">
         <article class="article-card" data-aid="a1">
@@ -1530,14 +1454,16 @@
         </article>
       </div>
 
-      <!-- 首页底部唯一主行动条 -->
-      <div class="cta-banner">
-        <div class="cta-banner-text">
-          <strong>不确定从哪个部门试点、怎么算投入产出？</strong>
-          <span>先花 30 分钟把业务流程聊透，不强推课程。也可先做 <a href="guides/ai-self-check.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">免费 30 秒企业 AI 就绪度自测</a>。</span>
-        </div>
-        <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
       </div>
+      </div>
+      <section class="home-faq studio-inner">
+        <h2>常见问题</h2>
+        <details class="faq-item"><summary>第一次诊断需要准备什么？</summary><div class="faq-body">选一项重复耗时的工作，说清现在谁来做、每次花多久、最后要交出什么。先用文字描述即可，涉及客户和财务信息的资料请先脱敏。</div></details>
+        <details class="faq-item"><summary>企业内训如何验收？</summary><div class="faq-body">课前收集岗位任务，课上由学员完成并演示作品，课后对照前测复核。也可用 AI 最佳实践大赛筛选适合其他同事复用的流程。</div></details>
+        <details class="faq-item"><summary>内部资料可以留在公司吗？</summary><div class="faq-body">可以。内训可使用脱敏样例，企业知识库和工作台可按需私有化部署。诊断时会先确认资料范围和访问权限。</div></details>
+        <details class="faq-item"><summary>内训和 Skill 工具包如何收费？</summary><div class="faq-body">常规 1–2 天内训数万元起，含 12 个月陪跑的方案为十万元级，差旅另计，可开专票。诊断后提供书面报价。原创 Skill 单品 ¥99，全套 10 个 ¥399，内训客户免费获赠，可通过微信 sagecode 购买。</div></details>
+        <button class="btn btn-primary" type="button" data-go="contact">预约 30 分钟诊断 →</button>
+      </section>
     </main>
   </section>
 
@@ -2015,13 +1941,13 @@
     <main class="container">
       <div class="sub-header">
         <div class="eyebrow">预约 30 分钟免费诊断 · 工作日 24 小时内回复</div>
-        <h1 class="sub-title">先填 6 项基本情况，30 分钟帮你梳理 1–2 个高性价比试点</h1>
-        <p class="sub-desc">继续以微信直接沟通为主，先填好行业、规模和痛点，一键复制发给陈老师或直接发起邮件，沟通不绕弯、不强推课程。</p>
+        <h1 class="sub-title">预约企业 AI 诊断</h1>
+        <p class="sub-desc">补充团队情况，和陈菜根一起选出 1–2 个适合试点的业务场景。</p>
       </div>
 
       <div class="booking-grid">
         <div class="form-card">
-          <h2 style="margin:0 0 var(--space-16); font-size:var(--text-2xl);">诊断需求预填单（选填即可生成）</h2>
+          <h2 style="margin:0 0 var(--space-16); font-size:var(--text-2xl);">诊断需求（选填）</h2>
           <div class="form-row-2">
             <div class="field">
               <label for="fIndustry">所在行业</label>
@@ -2030,8 +1956,9 @@
             <div class="field">
               <label for="fSize">企业或团队规模</label>
               <select id="fSize">
+                <option value="">暂未填写</option>
                 <option value="20 人以内">20 人以内</option>
-                <option value="20–100 人" selected>20–100 人</option>
+                <option value="20–100 人">20–100 人</option>
                 <option value="100–500 人">100–500 人</option>
                 <option value="500 人以上">500 人以上</option>
               </select>
@@ -2045,6 +1972,7 @@
             <div class="field">
               <label for="fNeed">期望合作方向</label>
               <select id="fNeed">
+                <option value="">暂未选择</option>
                 <option value="企业 AI 定制内训（1–2 天）">企业 AI 定制内训（1–2 天）</option>
                 <option value="数字员工 / 私有化工作台试点">数字员工 / 私有化工作台试点</option>
                 <option value="一号位 / 高管战略对齐课">一号位 / 高管战略对齐课</option>
@@ -2055,18 +1983,18 @@
           </div>
           <div class="field">
             <label for="fPain">目前最想解决的 1–2 个具体问题</label>
-            <textarea id="fPain" placeholder="例如：员工只会简单问答、短视频内容断更、内部资料分散不敢传公有云…"></textarea>
+            <textarea id="fPain" maxlength="500" placeholder="例如：员工只会简单问答、短视频内容断更、内部资料分散不敢传公有云…"></textarea>
           </div>
           <div class="field">
             <label for="fTime">希望沟通时间</label>
             <input id="fTime" type="text" placeholder="例如：本周工作日下午 / 下周二上午" />
           </div>
 
-          <div style="font-size:var(--text-xs); font-weight:600; color:var(--ink-2); margin-top:var(--space-6);">实时生成的预约单（可直接发微信或邮件）：</div>
+          <div style="font-size:var(--text-xs); font-weight:600; color:var(--ink-2); margin-top:var(--space-6);">预约单预览 · 请通过微信或邮件发送</div>
           <div class="preview-box" id="bookingPreview"></div>
           <div style="display:flex; gap:var(--space-10); flex-wrap:wrap;">
-            <button class="btn btn-primary" id="btnCopyBooking" type="button">一键复制预约单（去发微信）</button>
-            <a class="btn" id="btnMailBooking" href="mailto:328608137@qq.com">用邮件直接发送 ↗</a>
+            <button class="btn btn-primary" id="btnCopyBooking" type="button">复制预约单发微信</button>
+            <a class="btn" id="btnMailBooking" href="mailto:328608137@qq.com">打开邮件 ↗</a>
           </div>
         </div>
 
@@ -2358,7 +2286,7 @@
     }
     function scrollToId(id) {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     }
 
     function updateMeta(page) {
@@ -2726,9 +2654,9 @@
 
     function updateBookingPreview() {
       const ind = document.getElementById('fIndustry').value.trim() || '（待补充行业）';
-      const size = document.getElementById('fSize').value;
+      const size = document.getElementById('fSize').value || '（待补充规模）';
       const city = document.getElementById('fCity').value.trim() || '（待补充城市）';
-      const need = document.getElementById('fNeed').value;
+      const need = document.getElementById('fNeed').value || '还不确定，先做 30 分钟诊断';
       const pain = document.getElementById('fPain').value.trim() || '（想先聊清 1–2 个高性价比试点场景）';
       const time = document.getElementById('fTime').value.trim() || '工作日均可';
       const text = `你好陈老师，预约 30 分钟免费诊断：\n1. 所在行业与规模：${ind}，${size}\n2. 所在城市：${city}\n3. 期望合作方向：${need}\n4. 最想解决的问题：${pain}\n5. 方便沟通时间：${time}`;
@@ -2790,7 +2718,62 @@
       } catch (_) {}
     }
 
+    function initBrief() {
+      const brief = document.getElementById('brief');
+      const pain = document.getElementById('fPain');
+      const need = document.getElementById('briefNeed');
+      const size = document.getElementById('briefSize');
+      const fNeed = document.getElementById('fNeed');
+      const fSize = document.getElementById('fSize');
+      const count = document.getElementById('briefCount');
+      for (const option of Array.from(fSize.options).slice(1)) size.add(option.cloneNode(true));
+      for (const [i, option] of Array.from(fNeed.options).entries()) {
+        need.options[i].value = option.value;
+      }
+      for (const [short, full] of [[size, fSize], [need, fNeed]]) {
+        const sync = (source, target) => {
+          target.value = source.value;
+          short.parentElement.querySelector('span').textContent = short.selectedOptions[0].textContent;
+          updateBookingPreview();
+        };
+        short.addEventListener('change', () => sync(short, full));
+        full.addEventListener('change', () => sync(full, short));
+      }
+      const syncText = value => {
+        if (brief.value !== value) brief.value = value;
+        if (pain.value !== value) pain.value = value;
+        count.textContent = value.length + ' / ' + brief.maxLength;
+        updateBookingPreview();
+      };
+      brief.addEventListener('input', () => syncText(brief.value));
+      pain.addEventListener('input', () => syncText(pain.value));
+      document.querySelectorAll('[data-example]').forEach(button => {
+        button.addEventListener('click', () => {
+          const example = button.dataset.example;
+          const current = brief.value.trim();
+          const isExample = Array.from(document.querySelectorAll('[data-example]')).some(b => b.dataset.example === current);
+          let next = example;
+          if (current && !isExample) {
+            next = current.includes(example) ? current : current + '\n' + example;
+          }
+          if (next.length > brief.maxLength) {
+            showToast('剩余字数不足，请先缩短需求描述');
+          } else {
+            syncText(next);
+          }
+          window.scrollTo({top: 0, behavior: 'instant'});
+          brief.focus({preventScroll: true});
+        });
+      });
+      document.getElementById('diagnosis').addEventListener('submit', e => {
+        e.preventDefault();
+        navigate('contact');
+        document.getElementById('fIndustry').focus({preventScroll: true});
+      });
+    }
+
     function init() {
+      initBrief();
       try { if (localStorage.getItem('caigenai_theme') === 'dark') applyTheme('dark'); } catch (e) {}
       renderProcesses(); renderCourses(); renderSkills(); renderTopicHub();
       renderQuadrants(); renderBooks(); renderVideos(); renderArticles(); renderWeibo();
