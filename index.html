@@ -1048,7 +1048,7 @@
       .sub-header { padding: var(--space-28) 0 var(--space-20); }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/studio.css?v=2" />
+  <link rel="stylesheet" href="assets/css/studio.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -1218,30 +1218,16 @@
           </div>
         </div>
         <h1 class="hero-title">传统企业的<span>AI 落地助手<svg viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 15Q133 -11 258 14Q154 1 3 18Z"/></svg></span></h1>
-        <p class="hero-desc">写下一个业务难题，和陈菜根一起找出 AI 试点。</p>
-        <form class="composer" id="diagnosis">
-          <textarea id="brief" aria-label="你希望 AI 解决什么业务问题" maxlength="500" placeholder="团队在哪件事上最费时间？比如，每月底都要手动整理上百张凭单…"></textarea>
-          <span class="counter" id="briefCount">0 / 500</span>
-          <div class="compose-tools">
-            <label class="picker">
-              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5Q8 3 10 3H14Q16 3 16 5V7M3 12Q12 16 21 12M12 12V15"/></svg>
-              <span>合作方向</span> <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              <select aria-label="合作方向" id="briefNeed">
-                <option value="">合作方向</option>
-                <option>企业内训</option><option>数字员工</option><option>高管培训</option><option>Skill 定制</option><option>先聊聊</option>
-              </select>
-            </label>
-            <label class="picker">
-              <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M16 5a4 4 0 0 1 0 7M18 15q4 1 4 6"/></svg>
-              <span>团队规模</span> <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              <select aria-label="团队规模" id="briefSize"><option value="">团队规模</option></select>
-            </label>
-            <button class="btn btn-primary" type="submit"><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> 预约诊断</button>
+        <section class="home-videos" aria-labelledby="homeVideoTitle">
+          <div class="studio-head">
+            <h2 id="homeVideoTitle"><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q10.5 11 18 12.5Q10.5 14 9 22Q7.5 14 0 12.5Q7.5 11 9 3M18 0Q18.8 4.2 23 5Q18.8 5.8 18 10Q17.2 5.8 13 5Q17.2 4.2 18 0M21 10Q21.4 12.4 24 13Q21.4 13.6 21 16Q20.5 13.6 18 13Q20.5 12.4 21 10"/></svg> 视频解读</h2>
+            <button type="button" class="btn-text" data-go="content" data-cmode="videos">全部视频 <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></button>
           </div>
-        </form>
+          <div id="homeVideoGrid"></div>
+        </section>
         <div class="hero-hint">
           <a href="guides/ai-self-check.html"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m8 14 3 3 5-6"/></svg>30 秒自测</a>
-          <span>免费诊断 30 分钟</span>
+          <a href="#contact" data-go="contact">免费诊断 30 分钟</a>
         </div>
       </div>
 
@@ -1254,19 +1240,19 @@
           <div class="scene-grid">
             <button type="button" class="scene" data-example="我们有产品照片和卖点资料，想用 AI 把它们整理成短视频脚本，每周稳定发布新内容。">
               <span class="scene-image video" aria-hidden="true"><span>营销</span></span>
-              <span class="scene-meta"><strong>短视频获客</strong><small>产品推广</small><span>填入示例</span></span>
+              <span class="scene-meta"><strong>短视频获客</strong><small>产品推广</small><span>填入预约单</span></span>
             </button>
             <button type="button" class="scene" data-example="客服每天重复回答安装、退换货和维修问题，想让 AI 按照售后手册起草回复，疑难问题转给人工。">
               <span class="scene-image service" aria-hidden="true"><span>客服</span></span>
-              <span class="scene-meta"><strong>智能客服</strong><small>售后答疑</small><span>填入示例</span></span>
+              <span class="scene-meta"><strong>智能客服</strong><small>售后答疑</small><span>填入预约单</span></span>
             </button>
             <button type="button" class="scene" data-example="财务每月要把上百条支出记录复制到凭单里，想按现有模板批量生成，再由财务人员核对。">
               <span class="scene-image finance" aria-hidden="true"><span>财务</span></span>
-              <span class="scene-meta"><strong>财务凭单生成</strong><small>批量制单</small><span>填入示例</span></span>
+              <span class="scene-meta"><strong>财务凭单生成</strong><small>批量制单</small><span>填入预约单</span></span>
             </button>
             <button type="button" class="scene" data-example="公司的制度、产品资料和项目记录分散在多个部门，想在内网搭建一个能按权限查询、能查到原文的知识库。">
               <span class="scene-image brain" aria-hidden="true"><span>协作</span></span>
-              <span class="scene-meta"><strong>企业知识库</strong><small>私有化部署</small><span>填入示例</span></span>
+              <span class="scene-meta"><strong>企业知识库</strong><small>私有化部署</small><span>填入预约单</span></span>
             </button>
           </div>
         </div>
@@ -2332,15 +2318,22 @@
       });
     }
 
+    let modalTrigger = null;
     function openModal(html) {
+      if (!document.getElementById('modalBackdrop').classList.contains('open')) {
+        modalTrigger = document.activeElement;
+      }
       document.getElementById('modalContent').innerHTML = html;
       document.getElementById('modalBackdrop').classList.add('open');
+      document.getElementById('modalClose').focus({preventScroll: true});
     }
     function closeModal() {
       const v = document.querySelector('#modalContent video');
       if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
       if (window._videoLoadTimer) { clearTimeout(window._videoLoadTimer); window._videoLoadTimer = null; }
       document.getElementById('modalBackdrop').classList.remove('open');
+      modalTrigger?.focus({preventScroll: true});
+      modalTrigger = null;
     }
 
     function renderProcesses() {
@@ -2553,7 +2546,21 @@
       `);
     }
 
-    function renderVideos() {
+    function renderHomeVideos() {
+      const featured = VIDEOS.filter(v => v.src).slice(0, 4);
+      document.getElementById('homeVideoGrid').innerHTML = featured.map(v => `
+        <button class="home-video" type="button" data-vid="${v.id}" aria-label="播放《${escapeHtml(v.title)}》" aria-haspopup="dialog">
+          <img src="${v.cover}" alt="" width="405" height="540" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L21 12L7 20Z"/></svg>
+        </button>
+      `).join('');
+    }
+
+    function renderVideos(category = state.videoCat) {
+      state.videoCat = category;
+      document.querySelectorAll('#videoFilters .chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.vcat === category);
+      });
       const items = state.videoCat === 'all' ? VIDEOS : VIDEOS.filter(v => v.cat === state.videoCat);
       document.getElementById('videoGrid').innerHTML = items.map(v => `
         <div class="video-card" data-vid="${v.id}">
@@ -2718,62 +2725,33 @@
       } catch (_) {}
     }
 
-    function initBrief() {
-      const brief = document.getElementById('brief');
+    function initSceneExamples() {
       const pain = document.getElementById('fPain');
-      const need = document.getElementById('briefNeed');
-      const size = document.getElementById('briefSize');
-      const fNeed = document.getElementById('fNeed');
-      const fSize = document.getElementById('fSize');
-      const count = document.getElementById('briefCount');
-      for (const option of Array.from(fSize.options).slice(1)) size.add(option.cloneNode(true));
-      for (const [i, option] of Array.from(fNeed.options).entries()) {
-        need.options[i].value = option.value;
-      }
-      for (const [short, full] of [[size, fSize], [need, fNeed]]) {
-        const sync = (source, target) => {
-          target.value = source.value;
-          short.parentElement.querySelector('span').textContent = short.selectedOptions[0].textContent;
-          updateBookingPreview();
-        };
-        short.addEventListener('change', () => sync(short, full));
-        full.addEventListener('change', () => sync(full, short));
-      }
-      const syncText = value => {
-        if (brief.value !== value) brief.value = value;
-        if (pain.value !== value) pain.value = value;
-        count.textContent = value.length + ' / ' + brief.maxLength;
-        updateBookingPreview();
-      };
-      brief.addEventListener('input', () => syncText(brief.value));
-      pain.addEventListener('input', () => syncText(pain.value));
-      document.querySelectorAll('[data-example]').forEach(button => {
+      const buttons = Array.from(document.querySelectorAll('[data-example]'));
+      buttons.forEach(button => {
         button.addEventListener('click', () => {
           const example = button.dataset.example;
-          const current = brief.value.trim();
-          const isExample = Array.from(document.querySelectorAll('[data-example]')).some(b => b.dataset.example === current);
+          const current = pain.value.trim();
+          const isExample = buttons.some(b => b.dataset.example === current);
           let next = example;
           if (current && !isExample) {
             next = current.includes(example) ? current : current + '\n' + example;
           }
-          if (next.length > brief.maxLength) {
+          navigate('contact');
+          if (next.length > pain.maxLength) {
             showToast('剩余字数不足，请先缩短需求描述');
           } else {
-            syncText(next);
+            pain.value = next;
+            updateBookingPreview();
           }
-          window.scrollTo({top: 0, behavior: 'instant'});
-          brief.focus({preventScroll: true});
+          pain.scrollIntoView({block: 'center', behavior: 'instant'});
         });
-      });
-      document.getElementById('diagnosis').addEventListener('submit', e => {
-        e.preventDefault();
-        navigate('contact');
-        document.getElementById('fIndustry').focus({preventScroll: true});
       });
     }
 
     function init() {
-      initBrief();
+      initSceneExamples();
+      renderHomeVideos();
       try { if (localStorage.getItem('caigenai_theme') === 'dark') applyTheme('dark'); } catch (e) {}
       renderProcesses(); renderCourses(); renderSkills(); renderTopicHub();
       renderQuadrants(); renderBooks(); renderVideos(); renderArticles(); renderWeibo();
@@ -2790,7 +2768,12 @@
       document.addEventListener('click', e => {
         if (!e.target.closest('.nav-item')) closeNavMenus();
         const goBtn = e.target.closest('[data-go]');
-        if (goBtn) { e.preventDefault(); navigate(goBtn.dataset.go, true, goBtn.dataset.anchor || '', goBtn.dataset.cmode || ''); return; }
+        if (goBtn) {
+          e.preventDefault();
+          if (goBtn.closest('.home-videos')) renderVideos('all');
+          navigate(goBtn.dataset.go, true, goBtn.dataset.anchor || '', goBtn.dataset.cmode || '');
+          return;
+        }
         const cid = e.target.closest('[data-cid]');
         if (cid) { openCourseModal(cid.dataset.cid); return; }
         const sid = e.target.closest('[data-sid]');
@@ -2817,7 +2800,7 @@
         const ctopic = e.target.closest('[data-ctopic]');
         if (ctopic) { state.ctopic = ctopic.dataset.ctopic; document.querySelectorAll('#topicFilters .chip').forEach(c => c.classList.toggle('active', c === ctopic)); renderTopicHub(); return; }
         const vCat = e.target.closest('[data-vcat]');
-        if (vCat) { state.videoCat = vCat.dataset.vcat; document.querySelectorAll('#videoFilters .chip').forEach(c => c.classList.toggle('active', c === vCat)); renderVideos(); return; }
+        if (vCat) { renderVideos(vCat.dataset.vcat); return; }
         const aCat = e.target.closest('[data-acat]');
         if (aCat) { state.articleCat = aCat.dataset.acat; document.querySelectorAll('#articleFilters .chip').forEach(c => c.classList.toggle('active', c === aCat)); renderArticles(); return; }
         const wTopic = e.target.closest('[data-wtopic]');
